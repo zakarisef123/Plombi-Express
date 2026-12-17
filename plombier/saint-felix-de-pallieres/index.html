@@ -68,6 +68,38 @@
   .nav { transition: box-shadow .3s, background-color .3s; } .nav.is-scrolled { box-shadow: 0 8px 24px -18px rgb(13 15 18 / .5); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } @view-transition { navigation: none; } }
   .verif__link { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--p-orange-text); text-decoration: underline; text-underline-offset: 3px; }
+  /* bloc confiance unique */
+  .trust__sub { margin-top: clamp(48px, 6vw, 80px); }
+  .verif__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  .verif__card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-5); display: grid; gap: var(--s-2); align-content: start; }
+  .verif__card h4 { font-size: 17px; font-weight: 600; margin: 0; } .verif__card p { color: var(--muted); font-size: var(--t-small); margin: 0; }
+  .verif__card .verif__link { margin-top: var(--s-2); }
+  .douteux { margin-top: var(--s-6); } .douteux__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); }
+  .douteux__list li:nth-child(2) { border-top: 0; padding-top: 4px; }
+  .trust__assur { margin-top: clamp(48px, 6vw, 80px); padding-top: var(--s-6); border-top: 1px solid var(--line); }
+  .trust__assur-label { font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s-4); }
+  @media (max-width: 1023px) { .verif__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .verif__cols, .douteux__list { grid-template-columns: 1fr; } .douteux__list li:nth-child(2) { border-top: 1px solid var(--line); padding-top: 14px; } }
+  /* preuves sous les boutons de l’en-tête */
+  .hero__proof { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 28px; font-size: 15px; font-weight: 500; color: var(--ink); }
+  .hero__proof li { display: flex; align-items: center; gap: 8px; } .hero__proof svg { color: var(--p-accent); flex: none; }
+  @media (max-width: 479px) { .hero__proof { grid-template-columns: 1fr 1fr; gap: 10px 14px; font-size: 14px; } }
+  /* barre d’appel sur téléphone */
+  .callbar { display: none; }
+  @media (max-width: 1023px) { .nav:not(.is-open) .nav__actions { display: none !important; } .nav:not(.is-open) .nav__toggle { margin-left: 0; } }
+  @media (max-width: 639px) {
+    body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+    .callbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px;
+      padding: 10px var(--gut, 16px) calc(10px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / .94); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line); box-shadow: 0 -10px 30px -20px rgb(13 15 18 / .4); transform: translateY(110%); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+    .callbar.is-on { transform: none; }
+    .callbar .btn { width: 100%; height: 50px; justify-content: center; }
+    .actionbar__call { gap: 8px; animation: none !important; }
+  }
+  @media (max-width: 639px) and (prefers-reduced-motion: reduce) { .callbar { transition: none; } }
+  :root:has(#demande) .closing__cta { display: none; }
+  :root:has(#demande) footer.closing { padding-top: clamp(40px, 5vw, 64px) !important; border-top: 1px solid var(--line); }
+  .nav__actions .btn-urg { justify-content: center; }
   /* bouton urgence dans le menu */
   .btn-urg { display: inline-flex; align-items: center; gap: 8px; height: var(--btn-h); padding-inline: 16px; border-radius: var(--r-sm, 4px);
     background: var(--p-urgence); color: #fff; font-weight: 700; animation: urg-glow 2.4s ease-out infinite, urg-beat 2.4s ease-in-out infinite; font-size: 15px; text-decoration: none; white-space: nowrap; flex: none; }
@@ -328,6 +360,7 @@
           <a class="btn btn--primary" href="/contact/#demande">Demander une intervention<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="tel:+33754864939">Appeler le 07 54 86 49 39</a>
         </div>
+        <ul class="hero__proof"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>Devis gratuit</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>7j/7, week-end compris</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>Assurance décennale</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg>Facture pour l’assurance</li></ul>
       </div>
       <div class="hero__media span-6 start-7">
         <img class="" src="/assets/img/hero.jpg" alt="Un plombier remplace le siphon en PVC sous un évier" fetchpriority="high" data-source="library" data-subject="Un plombier remplace le siphon en PVC sous un évier" style="--ly-pos: 55% 50%">
@@ -337,32 +370,6 @@
         </div>
       </div>
     </div></div>
-  </section>
-  <section class="band-assur" id="assurances" aria-labelledby="assurances-h">
-    <div class="wrap"><div class="assur__head">
-      <h2 id="assurances-h">Une facture reconnue par votre assureur</h2>
-      <p>En cas de sinistre (dégât des eaux, fuite...), nos factures détaillées ont déjà été prises en charge par les assureurs suivants :</p>
-    </div></div>
-    <div class="assur__rows">
-      <div class="assur__row"><div class="assur__move"><span class="assur__logo"><img src="/assets/img/assurances/euro-assurance.png" alt="Euro Assurance" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/mgen.png" alt="MGEN" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/allianz.png" alt="Allianz" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/sogessur.png" alt="Sogessur" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/assu-2000.png" alt="Assu 2000" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/april.png" alt="April" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/hiscox-assurances.png" alt="Hiscox Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/lolivier-assurance.png" alt="L’olivier Assurance" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/acheel.png" alt="Acheel" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/lovys.png" alt="Lovys" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/luko.png" alt="Luko" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/leocare.png" alt="Leocare" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/amaguiz.png" alt="Amaguiz" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/direct-assurance.png" alt="Direct Assurance" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/gan-assurances.png" alt="Gan Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/euro-assurance.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/mgen.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/allianz.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/sogessur.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/assu-2000.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/april.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/hiscox-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/lolivier-assurance.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/acheel.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/lovys.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/luko.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/leocare.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/amaguiz.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/direct-assurance.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/gan-assurances.png" alt="" loading="lazy" width="156" height="56"></span></div></div>
-      <div class="assur__row assur__row--rev"><div class="assur__move"><span class="assur__logo"><img src="/assets/img/assurances/macsf.png" alt="MACSF" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/la-mae.png" alt="La MAE" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/thelem-assurances.png" alt="Thélem assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/ag2r-la-mondiale.png" alt="AG2R La Mondiale" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/swiss-life.png" alt="Swiss Life" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/abeille-assurances.png" alt="Abeille Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/covea.png" alt="Covéa" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/banque-populaire.png" alt="Banque Populaire" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/caisse-epargne.png" alt="Caisse d’Épargne" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/la-banque-postale-assurances.png" alt="La Banque Postale Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/cic-assurances.png" alt="CIC Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/credit-mutuel.png" alt="Crédit Mutuel" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/lcl.png" alt="LCL" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/societe-generale-assurances.png" alt="Société Générale Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/bnp-paribas.png" alt="BNP Paribas" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/macsf.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/la-mae.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/thelem-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/ag2r-la-mondiale.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/swiss-life.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/abeille-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/covea.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/banque-populaire.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/caisse-epargne.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/la-banque-postale-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/cic-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/credit-mutuel.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/lcl.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/societe-generale-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/bnp-paribas.png" alt="" loading="lazy" width="156" height="56"></span></div></div>
-    </div>
-    <div class="wrap"><p class="assur__note">La prise en charge dépend de votre contrat : vérifiez vos garanties auprès de votre assureur.</p></div>
-  </section>
-  <section class="alert-strip" aria-label="Urgence plomberie">
-    <div class="wrap alert__layout">
-      <div class="alert__text">
-        <p class="alert__title"><span class="alert__pulse" aria-hidden="true"></span>Une urgence plomberie ?</p>
-        <div class="alert__chips"><a class="alert__chip" href="/urgence-plombier/">Fuite d’eau</a><a class="alert__chip" href="/degat-des-eaux/">Dégât des eaux</a><a class="alert__chip" href="/debouchage-canalisation/">WC bouché</a><a class="alert__chip" href="/chauffe-eau/">Chauffe-eau qui fuit</a></div>
-      </div>
-      <div class="alert__actions">
-        <a class="alert__link" href="/urgence-plombier/">Que faire maintenant<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-        <a class="btn alert__call" href="tel:+33754864939"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg> Appeler</a>
-      </div>
-    </div>
-  </section>
-  <section class="gar-strip" aria-label="Garanties et engagements">
-    <div class="wrap gar__grid"><div class="gar__pt"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"></path></svg><span>10 ans d’expérience en plomberie</span></div><div class="gar__pt"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg><span>Assurance décennale &amp; RC professionnelle</span></div><div class="gar__pt"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg><span>Devis annoncé avant toute intervention</span></div><div class="gar__pt"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>Disponible 7j/7, y compris le week-end</span></div><div class="gar__pt"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Entreprise assurée, plombiers expérimentés</span></div><div class="gar__pt"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle></svg><span>Devis gratuit, sans engagement</span></div><div class="gar__pt"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"></path></svg><span>Intervention à Nîmes et dans tout le Gard (30)</span></div><div class="gar__pt"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg><span>Facture détaillée pour votre assurance</span></div></div>
   </section>
   <section class="section section--prose" id="services" aria-labelledby="services-h">
     <div class="wrap">
@@ -464,6 +471,18 @@
         </article>
       </div>
       <p class="prix-note">Tarifs indicatifs TTC, main-d’œuvre, hors pièces. Le prix exact est annoncé après le diagnostic, avant les travaux.</p>
+    </div>
+  </section>
+  <section class="alert-strip" aria-label="Urgence plomberie">
+    <div class="wrap alert__layout">
+      <div class="alert__text">
+        <p class="alert__title"><span class="alert__pulse" aria-hidden="true"></span>Une urgence plomberie ?</p>
+        <div class="alert__chips"><a class="alert__chip" href="/urgence-plombier/">Fuite d’eau</a><a class="alert__chip" href="/degat-des-eaux/">Dégât des eaux</a><a class="alert__chip" href="/debouchage-canalisation/">WC bouché</a><a class="alert__chip" href="/chauffe-eau/">Chauffe-eau qui fuit</a></div>
+      </div>
+      <div class="alert__actions">
+        <a class="alert__link" href="/urgence-plombier/">Que faire maintenant<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn alert__call" href="tel:+33754864939"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg> Appeler</a>
+      </div>
     </div>
   </section>
   <section class="band-reel" id="intervention" aria-labelledby="intervention-h">
@@ -590,14 +609,18 @@
     </div>
   </div>
 </footer>
-<nav class="actionbar" aria-label="Actions rapides">
-  <a class="btn btn--secondary" href="tel:+33754864939">Appeler</a>
-  <a class="btn btn--primary" href="/contact/#demande">Intervention</a>
+<nav class="callbar" aria-label="Contact rapide">
+  <a class="btn btn-urg actionbar__call" href="tel:+33754864939"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg> Appeler</a>
+  <a class="btn btn--primary" href="/contact/#demande">Devis en 1 minute</a>
 </nav>
 <script type="module" src="/assets/system.js"></script>
 <script>(() => {
   const nav = document.querySelector('header.nav');
-  const onScroll = () => nav && nav.classList.toggle('is-scrolled', scrollY > 8);
+  const bar = document.querySelector('.callbar'), hero = document.querySelector('main > .hero'), form = document.getElementById('demande');
+  let formOn = false;
+  if (bar && form && 'IntersectionObserver' in window) new IntersectionObserver(es => { formOn = es[0].isIntersecting; onScroll(); }).observe(form);
+  const onScroll = () => { nav && nav.classList.toggle('is-scrolled', scrollY > 8);
+    if (bar) bar.classList.toggle('is-on', scrollY > (hero ? hero.offsetHeight * 0.6 : 300) && !formOn); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const SEL = '.section-head, .assur__head, .reel__head, .bento > .tile, .cards-grid > *, .gar__grid > *, .faq-acc > .qa, .rows > li, .promesse__non, .promesse__id, .promesse__sign, .links-cols, .zones-teaser, form';

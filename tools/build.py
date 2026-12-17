@@ -224,6 +224,38 @@ HEAD_CSS = """
   .nav { transition: box-shadow .3s, background-color .3s; } .nav.is-scrolled { box-shadow: 0 8px 24px -18px rgb(13 15 18 / .5); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } @view-transition { navigation: none; } }
   .verif__link { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--p-orange-text); text-decoration: underline; text-underline-offset: 3px; }
+  /* bloc confiance unique */
+  .trust__sub { margin-top: clamp(48px, 6vw, 80px); }
+  .verif__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  .verif__card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-5); display: grid; gap: var(--s-2); align-content: start; }
+  .verif__card h4 { font-size: 17px; font-weight: 600; margin: 0; } .verif__card p { color: var(--muted); font-size: var(--t-small); margin: 0; }
+  .verif__card .verif__link { margin-top: var(--s-2); }
+  .douteux { margin-top: var(--s-6); } .douteux__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); }
+  .douteux__list li:nth-child(2) { border-top: 0; padding-top: 4px; }
+  .trust__assur { margin-top: clamp(48px, 6vw, 80px); padding-top: var(--s-6); border-top: 1px solid var(--line); }
+  .trust__assur-label { font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s-4); }
+  @media (max-width: 1023px) { .verif__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .verif__cols, .douteux__list { grid-template-columns: 1fr; } .douteux__list li:nth-child(2) { border-top: 1px solid var(--line); padding-top: 14px; } }
+  /* preuves sous les boutons de l’en-tête */
+  .hero__proof { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 28px; font-size: 15px; font-weight: 500; color: var(--ink); }
+  .hero__proof li { display: flex; align-items: center; gap: 8px; } .hero__proof svg { color: var(--p-accent); flex: none; }
+  @media (max-width: 479px) { .hero__proof { grid-template-columns: 1fr 1fr; gap: 10px 14px; font-size: 14px; } }
+  /* barre d’appel sur téléphone */
+  .callbar { display: none; }
+  @media (max-width: 1023px) { .nav:not(.is-open) .nav__actions { display: none !important; } .nav:not(.is-open) .nav__toggle { margin-left: 0; } }
+  @media (max-width: 639px) {
+    body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+    .callbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px;
+      padding: 10px var(--gut, 16px) calc(10px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / .94); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line); box-shadow: 0 -10px 30px -20px rgb(13 15 18 / .4); transform: translateY(110%); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+    .callbar.is-on { transform: none; }
+    .callbar .btn { width: 100%; height: 50px; justify-content: center; }
+    .actionbar__call { gap: 8px; animation: none !important; }
+  }
+  @media (max-width: 639px) and (prefers-reduced-motion: reduce) { .callbar { transition: none; } }
+  :root:has(#demande) .closing__cta { display: none; }
+  :root:has(#demande) footer.closing { padding-top: clamp(40px, 5vw, 64px) !important; border-top: 1px solid var(--line); }
+  .nav__actions .btn-urg { justify-content: center; }
   /* bouton urgence dans le menu */
   .btn-urg { display: inline-flex; align-items: center; gap: 8px; height: var(--btn-h); padding-inline: 16px; border-radius: var(--r-sm, 4px);
     background: var(--p-urgence); color: #fff; font-weight: 700; animation: urg-glow 2.4s ease-out infinite, urg-beat 2.4s ease-in-out infinite; font-size: 15px; text-decoration: none; white-space: nowrap; flex: none; }
@@ -578,14 +610,18 @@ def footer(close_h, close_line, photo="sdb-vasque"):
     </div>
   </div>
 </footer>
-<nav class="actionbar" aria-label="Actions rapides">
-  <a class="btn btn--secondary" href="{TEL}">Appeler</a>
-  <a class="btn btn--primary" href="{MAIN_HREF}">Intervention</a>
+<nav class="callbar" aria-label="Contact rapide">
+  <a class="btn btn-urg actionbar__call" href="{TEL}">{PHONE_ICO} Appeler</a>
+  <a class="btn btn--primary" href="{MAIN_HREF}">Devis en 1 minute</a>
 </nav>
 <script type="module" src="/assets/system.js"></script>
 <script>(() => {{
   const nav = document.querySelector('header.nav');
-  const onScroll = () => nav && nav.classList.toggle('is-scrolled', scrollY > 8);
+  const bar = document.querySelector('.callbar'), hero = document.querySelector('main > .hero'), form = document.getElementById('demande');
+  let formOn = false;
+  if (bar && form && 'IntersectionObserver' in window) new IntersectionObserver(es => {{ formOn = es[0].isIntersecting; onScroll(); }}).observe(form);
+  const onScroll = () => {{ nav && nav.classList.toggle('is-scrolled', scrollY > 8);
+    if (bar) bar.classList.toggle('is-on', scrollY > (hero ? hero.offsetHeight * 0.6 : 300) && !formOn); }};
   addEventListener('scroll', onScroll, {{ passive: true }}); onScroll();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const SEL = '.section-head, .assur__head, .reel__head, .bento > .tile, .cards-grid > *, .gar__grid > *, .faq-acc > .qa, .rows > li, .promesse__non, .promesse__id, .promesse__sign, .links-cols, .zones-teaser, form';
@@ -621,6 +657,7 @@ def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}",
           <a class="btn btn--primary" href="{main[1]}">{E(main[0])}{ARROW}</a>
           <a class="btn btn--secondary" href="{second[1]}">{E(second[0])}</a>
         </div>
+        {hero_proof() if video else ""}
       </div>
       <div class="hero__media span-6 start-7">
         {img(photo, cls="", lazy=False, extra=' style="--ly-pos: 55% 50%"')}
@@ -1042,6 +1079,70 @@ def verifier_section(sid="verifier"):
   </section>
 """
 
+def assur_logos():
+    """Une rangée de logos d’assureurs qui défile (arrêt au survol)."""
+    items = ASSUREURS[0] + ASSUREURS[1]
+    logos = "".join(f'<span class="assur__logo"{" aria-hidden=\"true\"" if dup else ""}><img src="/assets/img/assurances/{f}.png" alt="{"" if dup else E(n)}" loading="lazy" width="156" height="56"></span>'
+                    for dup in (False, True) for f, n in items)
+    return f'<div class="assur__rows"><div class="assur__row"><div class="assur__move">{logos}</div></div></div>'
+
+def confiance_block(sid="confiance", douteux=False):
+    """Bloc confiance unique : engagements, ce qu’on ne fait jamais, ce que vous pouvez vérifier, assureurs (et, au besoin, les signes d’un dépanneur douteux)."""
+    oui = "\n".join(f'          <li><span class="rows__name">{E(t)}</span><p>{E(p)}</p></li>' for t, p in PROMESSE_OUI)
+    x = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+    non = "\n".join(f'          <li>{x}<span>{E(t)}</span></li>' for t in PROMESSE_NON)
+    verif = "\n".join(f"""          <div class="verif__card"><h4>{E(t)}</h4><p>{E(p)}</p>{f'<a class="verif__link" href="{l[1]}" rel="noopener">{E(l[0])}</a>' if l else ""}</div>"""
+                      for t, p, l in (VERIF[0], VERIF[1], VERIF[2], VERIF[4]))
+    bad = ""
+    if douteux:
+        items = "\n".join(f'            <li>{WARN_ICO}<span>{E(t)}</span></li>' for t in DOUTEUX)
+        bad = f"""
+      <div class="promesse__non-box douteux">
+        <h3 class="promesse__label">Les signes d’un dépanneur douteux</h3>
+        <ul class="promesse__non douteux__list">
+{items}
+        </ul>
+        <p class="promesse__sign">Le bon réflexe : ne rien signer sur le pas de la porte. Un vrai professionnel accepte que vous preniez le temps de comparer.</p>
+      </div>"""
+    LAST["ground"] = ""
+    return f"""  <section class="section section--prose band-trust" id="{sid}" aria-labelledby="{sid}-h">
+    <div class="wrap">
+      <div class="section-head promesse__head">
+        <h2 id="{sid}-h">Pourquoi nous faire confiance</h2>
+        <p>Le dépannage à domicile a mauvaise réputation, et souvent à raison : prix gonflés, travaux inutiles, paiement exigé d’avance. Voici, par écrit, ce que vous pouvez attendre de nous, et comment le vérifier.</p>
+      </div>
+      <div class="grid grid--top promesse__grid">
+        <div class="span-7">
+          <h3 class="promesse__label">Ce que nous faisons, à chaque fois</h3>
+          <ul class="rows promesse__oui">
+{oui}
+          </ul>
+        </div>
+        <div class="span-5 promesse__non-box">
+          <h3 class="promesse__label">Ce que nous ne ferons jamais</h3>
+          <ul class="promesse__non">
+{non}
+          </ul>
+          <p class="promesse__sign">Si l’une de ces règles n’est pas respectée chez vous, appelez-nous : la direction reprend le dossier.</p>
+        </div>
+      </div>
+      <h3 class="promesse__label trust__sub">Ne nous croyez pas sur parole : vérifiez</h3>
+      <div class="verif__cols">
+{verif}
+      </div>{bad}
+    </div>
+    <div class="trust__assur">
+      <p class="wrap trust__assur-label">Nos factures ont déjà été prises en charge par ces assureurs</p>
+      {assur_logos()}
+    </div>
+  </section>
+"""
+
+GARANTIES_HERO = [("Devis gratuit", 2), ("7j/7, week-end compris", 3), ("Assurance décennale", 1), ("Facture pour l’assurance", 7)]
+def hero_proof():
+    items = "".join(f'<li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{GARANTIES[k][1]}</svg>{E(t)}</li>' for t, k in GARANTIES_HERO)
+    return f'<ul class="hero__proof">{items}</ul>'
+
 def confiance_section(sid="confiance", ground=None, h2="Pourquoi nous faire confiance"):
     if ground is None:
         ground = "" if LAST["ground"] == "ground-surface" else "ground-surface"
@@ -1184,13 +1285,11 @@ def page_home():
             + hero("Plombier à Nîmes et dans tout le Gard, 7 jours sur 7",
                    "Fuite d’eau, canalisation bouchée, chauffe-eau en panne : un seul numéro, et c’est le plombier de notre équipe le plus proche de chez vous qui intervient. Prix annoncé avant travaux.",
                    "hero", "Devis gratuit, prix annoncé avant travaux", video=True)
-            + confiance_strip()
             + services_section(h2="De quoi avez-vous besoin ?")
+            + urgence_strip()
             + chapters_section()
-            + promesse_section()
+            + confiance_block()
             + realisations_section()
-            + verifier_section()
-            + zones_teaser()
             + faq_section(HOME_FAQ[:6], h2="Avant d’appeler", line="Les questions qu’on nous pose le plus souvent.", more=True)
             + form_section()
             + "</main>\n" + footer(*CLOSE))
@@ -1218,11 +1317,10 @@ def page_service(s):
             + nav("/prestations/") + '<main id="top">\n'
             + hero(t["h1"], t["lead"], "svc-" + s["slug"], f"{prix_ttc(s['slug'])}, prix exact annoncé avant travaux" if PRIX[s['slug']][0] else "Sur devis, visite et chiffrage gratuits", crumbs_html(crumbs), main=("Demander un devis gratuit", "#demande"))
             + page_index(toc)
-            + confiance_strip()
+            + urgence_strip()
             + prose
-            + promesse_section()
+            + confiance_block()
             + faq_section(faq, h2="Vos questions fréquentes", line=f"{s['nom']} : les réponses courtes avant de nous appeler.")
-            + verifier_section()
             + form_section(service=s["slug"], h2="Demande de devis gratuit") + autres
             + "</main>\n" + footer(*CLOSE))
     write(f"/{s['slug']}/", body)
@@ -1251,8 +1349,8 @@ def page_prestations():
             + hero("Prestations de plomberie dans le Gard",
                    "Sept métiers de la plomberie, du dépannage urgent à la salle de bain refaite. Chaque prestation a sa page : les signes à surveiller, comment intervient le plombier, le prix et l’assurance.",
                    "cles", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), second=("Voir les zones", "/zones-intervention/"))
-            + confiance_strip()
-            + services_section(photo="robinet", h2="Nos sept prestations", all_link=False) + tarifs_section() + chapters_section() + promesse_section() + form_section()
+            + urgence_strip()
+            + services_section(photo="robinet", h2="Nos sept prestations", all_link=False) + tarifs_section() + chapters_section() + confiance_block() + form_section()
             + "</main>\n" + footer(*CLOSE))
     write("/prestations/", body)
 
@@ -1270,10 +1368,8 @@ def page_urgence():
                    "fuite", "Prix annoncé, même en urgence", crumbs_html(crumbs))
             + page_index([("u-1", "4 gestes"), ("u-2", "Votre urgence"), ("u-3", "Intervention"), ("u-4", "Prix"), ("questions", "Questions"), ("demande", "Demande")])
             + prose
-            + promesse_section()
-            + assurances_band() + garanties_strip()
+            + confiance_block(douteux=True)
             + faq_section(faq, h2="Questions fréquentes sur les urgences", line="Délai, prix le week-end, robinet d’arrêt, assurance.")
-            + verifier_section()
             + form_section()
             + "</main>\n" + footer("Une urgence plomberie ?", f"Conseils immédiats au {PHONE}, puis le plombier le plus proche, partout dans le Gard."))
     write("/urgence-plombier/", body)
@@ -1289,10 +1385,8 @@ def page_entreprise():
                    "Un seul numéro, et c’est le plombier de notre équipe le plus proche de chez vous qui intervient. 10 ans d’expérience, une entreprise assurée, les mêmes engagements partout dans le Gard.",
                    "cles", "Une seule entreprise, sans sous-traitant", crumbs_html(crumbs))
             + prose_sections(secs, {"cycle": ["devis", "tuyaux", "cles"]}, "e")
-            + confiance_strip()
-            + promesse_section()
+            + confiance_block(douteux=True)
             + faq_section(faq, h2="Vos questions sur l’entreprise", line="Qui intervient, sous-traitance, assurance, suivi.")
-            + verifier_section()
             + form_section()
             + "</main>\n" + footer(*CLOSE))
     write("/notre-entreprise/", body)
@@ -1326,7 +1420,7 @@ def page_realisations():
                    "sdb-grise", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs))
             + realisations_section(h2="Avant / après", ks=(0, 1, 2, 3, 4, 5), line="Six chantiers réalisés par nos plombiers.").replace(
                 '<a class="btn btn--secondary" href="/realisations/">Voir tous nos chantiers</a>', f'<a class="btn btn--secondary" href="{MAIN_HREF}">Demander un devis</a>')
-            + confiance_strip() + form_section()
+            + confiance_block() + form_section()
             + "</main>\n" + footer(*CLOSE))
     write("/realisations/", body)
 
@@ -1399,8 +1493,8 @@ def page_commune(c):
             + hero(f"Plombier {a}, 7 jours sur 7",
                    f"Fuite d’eau, canalisation bouchée ou chauffe-eau en panne {a} : un seul numéro, et c’est le plombier de notre équipe le plus proche qui intervient. Prix annoncé avant travaux.",
                    "hero", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), video=True)
-            + confiance_strip()
             + services_section(h2=f"De quoi avez-vous besoin {a} ?", commune=c["nom"])
+            + urgence_strip()
             + chapters_section()
             + local
             + faq_section(faq, h2=f"Questions sur le plombier {a}")
