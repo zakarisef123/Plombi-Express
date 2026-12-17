@@ -209,6 +209,14 @@ HEAD_CSS = """
   @media (max-width: 639px) { .form-panel { padding: var(--s-5); }
     .links-cols li { padding-block: 0; } .links-cols a, .rows a.rows__name { display: flex; align-items: center; min-height: 44px; } }
   @media (min-width: 640px) and (max-width: 1279px) { #services { --h: 2; } }
+  /* bouton urgence dans le menu */
+  .btn-urg { display: inline-flex; align-items: center; gap: 8px; height: var(--btn-h); padding-inline: 16px; border-radius: var(--r-sm, 4px);
+    background: #c62828; color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; flex: none; }
+  .btn-urg:hover { background: #a91f1f; } .btn-urg:focus-visible { outline: 2px solid #c62828; outline-offset: 3px; }
+  .btn-urg__dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.8s infinite; box-shadow: 0 0 0 0 rgb(255 255 255 / .7); }
+  .btn-urg--m { display: none; }
+  @media (max-width: 1023px) { .btn-urg--m { display: inline-flex; margin-left: auto; margin-right: 8px; height: 40px; padding-inline: 12px; font-size: 14px; } }
+  @media (prefers-reduced-motion: reduce) { .btn-urg__dot { animation: none; } }
   @media (max-width: 1279px) { .nav__actions > .nav__link { display: none; } }
   @media (min-width: 1024px) and (max-width: 1279px) { .nav__links > .nav__item:nth-child(5) { display: none; } }
   /* sections de contenu (textes repris de Teddy-ets) : hauteur libre */
@@ -506,8 +514,10 @@ def nav(current=None):
     </nav>
     <div class="nav__actions">
       <a class="nav__link" href="{TEL}">{PHONE}</a>
+      <a class="btn-urg" href="{TEL}" aria-label="Urgence plomberie : appeler le {PHONE}"><span class="btn-urg__dot" aria-hidden="true"></span>Urgence</a>
       <a class="btn btn--primary" href="{MAIN_HREF}">Devis gratuit</a>
     </div>
+    <a class="btn-urg btn-urg--m" href="{TEL}" aria-label="Urgence plomberie : appeler le {PHONE}"><span class="btn-urg__dot" aria-hidden="true"></span>Urgence</a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
