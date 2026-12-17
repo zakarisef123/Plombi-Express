@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://plombi-express-gard.netlify.app/sitemap.xml

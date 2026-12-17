@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="fr" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notre entreprise de plomberie à Nîmes et dans le Gard | Plombi Express</title>
+<meta name="description" content="Plombi Express (SOS RENOV) : une seule entreprise de plomberie à Nîmes, ses propres plombiers dans tout le Gard, 10 ans d’expérience, prix annoncé avant travaux.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Notre entreprise de plomberie à Nîmes et dans le Gard | Plombi Express">
+<meta property="og:description" content="Plombi Express (SOS RENOV) : une seule entreprise de plomberie à Nîmes, ses propres plombiers dans tout le Gard, 10 ans d’expérience, prix annoncé avant travaux.">
+<meta property="og:image" content="https://plombi-express-gard.netlify.app/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f3f6f7">
+<link rel="canonical" href="https://plombi-express-gard.netlify.app/notre-entreprise/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<!-- palette plomberie : cuivre des tuyaux (#b4531c, boutons et liens), bleu pétrole de l'eau (#0f2a33, texte et
+     bande sombre), gris chromé (#f3f6f7 / #e2eaed, fonds) ; structure d'après design-md-library stripe.md ; typo schibsted -->
+<style>
+:root {
+  --p-bg: #f3f6f7; --p-surface: #e2eaed; --p-ink: #0f2a33; --p-muted: #4a5f67;
+  --p-accent: #b4531c; --p-accent-ink: #f3f6f7; --p-action: #b4531c; --p-action-ink: #f3f6f7;
+  --p-inv-bg: #0f2a33; --p-inv-surface: #1e363f; --p-inv-ink: #f3f6f7; --p-inv-muted: #95a2a7;
+  --p-inv-accent: #f3f6f7; --p-inv-accent-ink: #0f2a33; --p-inv-action: #f3f6f7; --p-inv-action-ink: #0f2a33;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<style>
+  .form-panel { align-self: start; background: var(--g-alt); border-radius: var(--r-lg); padding: var(--s-8); }
+  .links-cols { columns: 3 220px; column-gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+  .links-cols li { break-inside: avoid; padding-block: var(--s-2); border-bottom: 1px solid var(--line); }
+  .links-cols a { display: block; min-height: 28px; text-decoration: none; color: var(--ink); }
+  .links-cols a:hover { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+  .rows a.rows__name { color: var(--ink); text-decoration: none; }
+  .rows a.rows__name:hover { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+  main > section.section--auto { height: auto; min-height: 100svh; }
+  .crumbs { font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s-4); }
+  .crumbs a { color: var(--muted); }
+  @media (max-width: 639px) { .form-panel { padding: var(--s-5); }
+    .links-cols li { padding-block: 0; } .links-cols a, .rows a.rows__name { display: flex; align-items: center; min-height: 44px; } }
+  @media (min-width: 640px) and (max-width: 1279px) { #services { --h: 2; } }
+  @media (max-width: 1279px) { .nav__actions > .nav__link { display: none; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { .nav__links > .nav__item:nth-child(5) { display: none; } }
+  /* sections de contenu (textes repris de Teddy-ets) : hauteur libre */
+  /* site de contenu (structure Teddy-ets) : chaque section prend la hauteur de son contenu, sauf le héros et le moment */
+  main > section:not(.hero):not([data-moment]), footer.closing { height: auto !important; min-height: 0 !important;
+    padding-block: clamp(64px, 8vw, 112px) !important; display: block !important; }
+  main > section:not(.hero):not([data-moment]) > .wrap, footer.closing > .wrap { height: auto !important; }
+  main > section:not(.hero):not([data-moment]) > .wrap > .fill { flex: none; }
+  #services .frame--fill { min-height: 420px; } #services .rows { margin-bottom: 0; }
+  @media (max-width: 1023px) { #services .frame--fill { display: none; } }
+  .prose h2 { margin-bottom: var(--s-4); } .prose p { max-width: 62ch; color: var(--muted); } .prose p + p { margin-top: var(--s-3); }
+  .section--prose .section-head { margin-bottom: var(--s-7); }
+  .rows--steps { counter-reset: st; } .rows--steps > li { counter-increment: st; padding-left: 48px; position: relative; }
+  .rows--steps > li::before { content: counter(st); position: absolute; left: 0; top: var(--s-4); width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--action); color: var(--p-action-ink); font-weight: 600; font-size: 14px; }
+  .rows--steps > li:first-child::before { top: 0; }
+  .cards-grid { row-gap: var(--gut); } .cards-grid .card h3, .trust h3 { font-size: 19px; }
+  .trust .ico { width: 28px; height: 28px; color: var(--action); margin-bottom: var(--s-4); }
+  .chantier { margin: 0; } .chantier img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); display: block; }
+  .chantier figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
+  .ground-inverse .chantier figcaption { color: var(--p-inv-muted); }
+  /* bandeau des assureurs */
+  main > section.band-assur { padding-block: clamp(56px, 7vw, 96px) !important; background: #fff; border-block: 1px solid var(--line); }
+  .assur__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-4) var(--gut); align-items: end; margin-bottom: var(--s-7); }
+  .assur__head p { color: var(--muted); max-width: 56ch; }
+  .assur__rows { display: grid; gap: 12px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .assur__row { overflow: hidden; }
+  .assur__move { display: flex; width: max-content; animation: assur 70s linear infinite; }
+  .assur__row--rev .assur__move { animation-direction: reverse; animation-duration: 78s; }
+  .assur__row:hover .assur__move { animation-play-state: paused; }
+  .assur__logo { flex: none; display: grid; place-items: center; width: 168px; height: 80px; margin-right: 12px; padding: 12px 20px;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .assur__logo img { max-width: 100%; max-height: 48px; width: auto; height: auto; object-fit: contain; }
+  .assur__note { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); }
+  @keyframes assur { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .assur__move { animation: none; flex-wrap: wrap; width: auto; justify-content: center; row-gap: 12px; }
+    .assur__logo[aria-hidden="true"] { display: none; } }
+  @media (max-width: 767px) { .assur__head { grid-template-columns: 1fr; } .assur__logo { width: 132px; height: 64px; } .assur__logo img { max-height: 38px; } }
+  .menu-col a { min-height: 44px; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://plombi-express-gard.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Notre entreprise", "item": "https://plombi-express-gard.netlify.app/notre-entreprise/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qui va intervenir chez moi ?", "acceptedAnswer": {"@type": "Answer", "text": "Un plombier de notre entreprise, basé dans votre secteur. Tous nos plombiers sont expérimentés et appliquent la même charte qualité : prix annoncé avant travaux, travail soigné, facture détaillée."}}, {"@type": "Question", "name": "Faites-vous appel à des sous-traitants ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Plombi Express est une seule et même entreprise : c’est la même équipe qui vous répond au téléphone, qui intervient chez vous et qui assure le suivi."}}, {"@type": "Question", "name": "Êtes-vous assurés ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Notre entreprise dispose d’une assurance décennale et d’une responsabilité civile professionnelle, qui couvrent les travaux réalisés par nos plombiers."}}, {"@type": "Question", "name": "Si j’ai un souci après l’intervention, qui dois-je appeler ?", "acceptedAnswer": {"@type": "Answer", "text": "Le même numéro. L’entreprise reste votre interlocuteur et assure le suivi de l’intervention."}}]}</script>
+
+
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Aller au contenu</a>
+    <a class="nav__logo" href="/"><span class="mark" data-mark="arc" aria-hidden="true"></span>Plombi Express</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="/prestations/">Prestations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav__menu"><div class="wrap grid"><div class="menu-col span-4"><p class="t-label">Dépannage</p><a href="/recherche-de-fuite/">Recherche &amp; réparation de fuite<span>Fuite cachée, compteur qui tourne</span></a><a href="/debouchage-canalisation/">Débouchage de canalisation<span>WC, évier, douche bouchés</span></a><a href="/chauffe-eau/">Chauffe-eau &amp; ballon<span>Plus d’eau chaude, ballon qui fuit</span></a><a href="/degat-des-eaux/">Dégât des eaux<span>Fuite soudaine, plafond qui coule</span></a></div><div class="menu-col span-4"><p class="t-label">Travaux</p><a href="/installation-sanitaire/">Installation sanitaire<span>WC, douche, lavabo, robinetterie</span></a><a href="/renovation-salle-de-bain/">Rénovation de salle de bain<span>Salle de bain refaite de A à Z</span></a><a href="/assainissement/">Assainissement<span>Fosse septique, curage, raccordement</span></a></div><div class="menu-col span-4"><p class="t-label">Plombi Express</p><a href="/urgence-plombier/">Urgence plomberie<span>Les gestes en attendant le plombier</span></a><a href="/realisations/">Nos chantiers<span>Avant / après dans le Gard</span></a><a href="/prestations/">Toutes les prestations<span>Les sept métiers en une page</span></a></div></div></div></div>
+      <div class="nav__item"><a class="nav__link" href="/urgence-plombier/">Urgence</a></div>
+      <div class="nav__item"><a class="nav__link" href="/zones-intervention/">Zones</a></div>
+      <div class="nav__item"><a class="nav__link" href="/notre-entreprise/" aria-current="page">Entreprise</a></div>
+      <div class="nav__item"><a class="nav__link" href="/faq/">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="tel:+33754864939">07 54 86 49 39</a>
+      <a class="btn btn--primary" href="/contact/#demande">Demander une intervention</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> › <span aria-current="page">Notre entreprise</span></nav><p class="hero__kicker">Dépannage 7 jours sur 7 dans tout le Gard</p>
+        <h1 id="hero-h" style="font-size: clamp(34px, 4.2vw, 60px)">Une entreprise de plomberie à Nîmes et dans tout le Gard</h1>
+        <p class="hero__lead">Un seul numéro, et c’est le plombier de notre équipe le plus proche de chez vous qui intervient. 10 ans d’expérience, une entreprise assurée, les mêmes engagements partout dans le Gard.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact/#demande">Demander une intervention<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="tel:+33754864939">Appeler le 07 54 86 49 39</a>
+        </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img class="" src="/assets/img/cles.jpg" alt="Des pinces et des clés à molette rangées dans une sacoche de plombier" fetchpriority="high" data-source="library" data-subject="Des pinces et des clés à molette rangées dans une sacoche de plombier" style="--ly-pos: 55% 50%">
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live">Avant travaux</span></div>
+          <div class="ly-float__title">Une seule entreprise, sans sous-traitant</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+  <section class="section section--prose" id="e-1" aria-labelledby="e-1-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 prose"><h2 id="e-1-h">Qui sommes-nous ?</h2><p>Plombi Express est le nom commercial de SOS RENOV, une entreprise de plomberie basée à Nîmes. Forts de 10 ans d’expérience, nos plombiers dépannent, réparent et installent dans tout le Gard : fuites, canalisations bouchées, chauffe-eau, équipements sanitaires, dégâts des eaux, rénovations de salle de bain et assainissement.</p><p>Notre fonctionnement est simple : un seul numéro pour tout le Gard, et pour chaque intervention, le plombier de notre équipe le plus proche de chez vous. Pas d’intermédiaire : c’est la même entreprise qui vous répond au téléphone, qui intervient chez vous et qui assure le suivi.</p></div>
+      <figure class="pl-photo span-5 start-8" style="--pl-r: 0.8"><img class="" src="/assets/img/devis.jpg" alt="Deux personnes signent un document sur une table" loading="lazy" data-source="library" data-subject="Deux personnes signent un document sur une table"></figure>
+    </div>
+  </section>
+  <section class="section section--prose ground-surface" id="e-2" aria-labelledby="e-2-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head prose">
+        <h2 id="e-2-h">Pourquoi une seule entreprise ?</h2>
+        
+      </div>
+      <ul class="rows span-6 start-7">
+          <li><span class="rows__name">Un seul interlocuteur</span><p>Du premier appel à la facture, vous parlez toujours à la même entreprise.</p></li>
+          <li><span class="rows__name">La proximité</span><p>Nos plombiers sont répartis dans tout le Gard ; celui qui intervient vient de votre secteur, pas de l’autre bout du département. Moins de route, c’est un délai plus court.</p></li>
+          <li><span class="rows__name">La disponibilité</span><p>Si un plombier est déjà sur un chantier, un collègue de l’équipe peut prendre le relais.</p></li>
+          <li><span class="rows__name">Les mêmes méthodes partout</span><p>Même matériel, même façon de travailler, même charte qualité, quel que soit le plombier qui se déplace.</p></li>
+          <li><span class="rows__name">Une seule responsabilité</span><p>L’entreprise répond de chaque intervention, avec son assurance décennale et sa responsabilité civile professionnelle.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section section--prose" id="e-3" aria-labelledby="e-3-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 prose"><h2 id="e-3-h">Nos plombiers</h2><p>Nos plombiers sont des professionnels expérimentés, habitués aux installations que l’on rencontre dans le Gard : immeubles anciens de l’Écusson nîmois, maisons de mineurs du bassin alésien, mas et maisons de village en pierre, résidences du littoral, maisons non raccordées au tout-à-l’égout. Ils disposent du matériel adapté : inspection caméra, détection de fuite, furet, pompe à pression, hydrocurage.</p></div>
+      <figure class="pl-photo span-5 start-8" style="--pl-r: 0.8"><img class="" src="/assets/img/tuyaux.jpg" alt="Canalisations et vannes grises fixées sur un mur de briques" loading="lazy" data-source="library" data-subject="Canalisations et vannes grises fixées sur un mur de briques"></figure>
+    </div>
+  </section>
+  <section class="section section--prose ground-surface" id="e-4" aria-labelledby="e-4-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head prose">
+        <h2 id="e-4-h">Notre charte qualité</h2>
+        <p>À chaque intervention, nous nous engageons sur :</p>
+      </div>
+      <ul class="rows span-6 start-7">
+          <li><span class="rows__name">Un prix annoncé avant travaux</span><p>Diagnostic d’abord, prix ensuite ; rien n’est commencé sans votre accord. Pour les travaux importants, un devis écrit et détaillé.</p></li>
+          <li><span class="rows__name">Un conseil honnête</span><p>Pas de travaux inutiles : si une réparation suffit, on répare ; si un remplacement s’impose, on vous explique pourquoi.</p></li>
+          <li><span class="rows__name">Le respect de votre logement</span><p>Protection des sols et des murs, chantier nettoyé avant de partir.</p></li>
+          <li><span class="rows__name">La ponctualité</span><p>Un délai annoncé de façon réaliste, et vous êtes prévenu en cas d’imprévu.</p></li>
+          <li><span class="rows__name">Une facture détaillée</span><p>Systématiquement remise, utile pour votre assurance habitation.</p></li>
+          <li><span class="rows__name">Un suivi après l’intervention</span><p>En cas de question ou de souci, vous rappelez le même numéro.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section section--prose" id="e-5" aria-labelledby="e-5-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head prose">
+        <h2 id="e-5-h">Comment se passe une intervention</h2>
+        
+      </div>
+      <ol class="rows rows--steps span-6 start-7">
+          <li><p>Vous appelez le 07 54 86 49 39 (ou vous remplissez le formulaire de devis) et vous décrivez la situation. Nous vous conseillons tout de suite, et vous disons quoi faire en attendant si c’est urgent.</p></li>
+          <li><p>Nous envoyons le plombier de notre équipe le plus proche et disponible, et nous vous annonçons un délai réaliste.</p></li>
+          <li><p>Sur place, le plombier fait le diagnostic, vous explique ce qu’il a trouvé et vous annonce le prix.</p></li>
+          <li><p>Avec votre accord, il intervient, contrôle le résultat et vous remet une facture détaillée.</p></li>
+          <li><p>Après l’intervention, vous gardez le même numéro pour toute question.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="section section--prose ground-surface" id="e-6" aria-labelledby="e-6-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head prose">
+        <h2 id="e-6-h">Les bons réflexes face aux dépanneurs peu scrupuleux</h2>
+        <p>Le dépannage à domicile attire malheureusement des entreprises peu sérieuses. Que vous fassiez appel à nous ou à un autre professionnel, voici les règles à connaître :</p><p>Ce sont exactement les règles que nous appliquons.</p>
+      </div>
+      <ul class="rows span-6 start-7">
+          <li><p>Le professionnel doit vous informer de ses prix avant l’intervention ;</p></li>
+          <li><p>Pour des travaux de dépannage ou de réparation dont le montant dépasse 150 € TTC, un devis écrit doit vous être remis avant le début des travaux ;</p></li>
+          <li><p>Ne signez rien dans la précipitation, et ne payez jamais l’intégralité avant que le travail ne soit fait ;</p></li>
+          <li><span class="rows__name">Exigez une facture détaillée</span><p>Elle est indispensable pour votre assurance.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section section--prose" id="e-7" aria-labelledby="e-7-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head prose">
+        <h2 id="e-7-h">Partout dans le Gard</h2>
+        <p>Nos plombiers interviennent dans tout le département :</p>
+      </div>
+      <ul class="rows span-6 start-7">
+          <li><span class="rows__name">Nîmes &amp; agglomération</span><p>Écusson, Gambetta, Jean-Jaurès, Feuchères…</p></li>
+          <li><span class="rows__name">Alès &amp; Cévennes</span><p>Alès, Saint-Christol-lez-Alès, Saint-Martin-de-Valgalgues, Saint-Privat-des-Vieux…</p></li>
+          <li><span class="rows__name">Uzès &amp; Pont du Gard</span><p>Uzès, Montaren-et-Saint-Médiers, Saint-Quentin-la-Poterie, Saint-Siffret…</p></li>
+          <li><span class="rows__name">Bagnols-sur-Cèze &amp; Gard rhodanien</span><p>Bagnols-sur-Cèze, Pont-Saint-Esprit, Laudun-l’Ardoise, Orsan…</p></li>
+          <li><span class="rows__name">Beaucaire, Vauvert &amp; Camargue gardoise</span><p>Beaucaire, Fourques, Bellegarde, Jonquières-Saint-Vincent…</p></li>
+          <li><span class="rows__name">Sommières, Vaunage &amp; Vidourle</span><p>Sommières, Villevieille, Aubais, Aujargues…</p></li>
+          <li><span class="rows__name">Un prix annoncé avant travaux</span><p>Rien n’est commencé sans votre accord sur le montant.</p></li>
+          <li><span class="rows__name">Des plombiers qualifiés</span><p>Entreprise déclarée, assurance décennale et RC professionnelle.</p></li>
+          <li><span class="rows__name">Une facture détaillée</span><p>Acceptée par les assurances habitation.</p></li>
+          <li><span class="rows__name">Un interlocuteur unique</span><p>Après l’intervention, vous rappelez le même numéro.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section section--prose ground-surface" id="confiance" aria-labelledby="confiance-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="confiance-h">Pourquoi nous faire confiance</h2><p>Les mêmes engagements, quel que soit le plombier de notre équipe qui intervient chez vous.</p></div>
+      <div class="grid">
+        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 16.8 6.1 20l1.3-6.6L2.5 8.9l6.6-.8z"/></svg><h3>10 ans d’expérience</h3><p>Des plombiers de métier qui ont déjà rencontré à peu près toutes les pannes.</p></div>
+        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></svg><h3>Une seule entreprise</h3><p>Pas d’intermédiaire : ce sont nos propres plombiers qui interviennent, avec les mêmes méthodes partout.</p></div>
+        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><h3>Prix annoncé avant travaux</h3><p>Diagnostic d’abord, prix ensuite, intervention seulement avec votre accord.</p></div>
+        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><h3>Facture pour l’assurance</h3><p>Facture détaillée remise systématiquement, reconnue par les assureurs habitation.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band-assur" id="assurances" aria-labelledby="assurances-h">
+    <div class="wrap"><div class="assur__head">
+      <h2 id="assurances-h">Une facture reconnue par votre assureur</h2>
+      <p>En cas de sinistre (dégât des eaux, fuite...), nos factures détaillées ont déjà été prises en charge par les assureurs suivants :</p>
+    </div></div>
+    <div class="assur__rows">
+      <div class="assur__row"><div class="assur__move"><span class="assur__logo"><img src="/assets/img/assurances/euro-assurance.png" alt="Euro Assurance" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/mgen.png" alt="MGEN" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/allianz.png" alt="Allianz" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/sogessur.png" alt="Sogessur" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/assu-2000.png" alt="Assu 2000" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/april.png" alt="April" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/hiscox-assurances.png" alt="Hiscox Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/lolivier-assurance.png" alt="L’olivier Assurance" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/acheel.png" alt="Acheel" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/lovys.png" alt="Lovys" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/luko.png" alt="Luko" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/leocare.png" alt="Leocare" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/amaguiz.png" alt="Amaguiz" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/direct-assurance.png" alt="Direct Assurance" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/gan-assurances.png" alt="Gan Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/euro-assurance.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/mgen.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/allianz.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/sogessur.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/assu-2000.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/april.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/hiscox-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/lolivier-assurance.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/acheel.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/lovys.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/luko.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/leocare.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/amaguiz.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/direct-assurance.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/gan-assurances.png" alt="" loading="lazy" width="156" height="56"></span></div></div>
+      <div class="assur__row assur__row--rev"><div class="assur__move"><span class="assur__logo"><img src="/assets/img/assurances/macsf.png" alt="MACSF" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/la-mae.png" alt="La MAE" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/thelem-assurances.png" alt="Thélem assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/ag2r-la-mondiale.png" alt="AG2R La Mondiale" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/swiss-life.png" alt="Swiss Life" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/abeille-assurances.png" alt="Abeille Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/covea.png" alt="Covéa" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/banque-populaire.png" alt="Banque Populaire" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/caisse-epargne.png" alt="Caisse d’Épargne" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/la-banque-postale-assurances.png" alt="La Banque Postale Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/cic-assurances.png" alt="CIC Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/credit-mutuel.png" alt="Crédit Mutuel" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/lcl.png" alt="LCL" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/societe-generale-assurances.png" alt="Société Générale Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/bnp-paribas.png" alt="BNP Paribas" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/macsf.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/la-mae.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/thelem-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/ag2r-la-mondiale.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/swiss-life.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/abeille-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/covea.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/banque-populaire.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/caisse-epargne.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/la-banque-postale-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/cic-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/credit-mutuel.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/lcl.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/societe-generale-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/bnp-paribas.png" alt="" loading="lazy" width="156" height="56"></span></div></div>
+    </div>
+    <div class="wrap"><p class="assur__note">La prise en charge dépend de votre contrat : vérifiez vos garanties auprès de votre assureur.</p></div>
+  </section>
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="questions-h">Vos questions sur l’entreprise</h2>
+        <p>Qui intervient, sous-traitance, assurance, suivi.</p>
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item"><h3>Qui va intervenir chez moi ?</h3><p>Un plombier de notre entreprise, basé dans votre secteur. Tous nos plombiers sont expérimentés et appliquent la même charte qualité : prix annoncé avant travaux, travail soigné, facture détaillée.</p></div>
+        <div class="faq__item"><h3>Faites-vous appel à des sous-traitants ?</h3><p>Non. Plombi Express est une seule et même entreprise : c’est la même équipe qui vous répond au téléphone, qui intervient chez vous et qui assure le suivi.</p></div>
+        <div class="faq__item"><h3>Êtes-vous assurés ?</h3><p>Oui. Notre entreprise dispose d’une assurance décennale et d’une responsabilité civile professionnelle, qui couvrent les travaux réalisés par nos plombiers.</p></div>
+        <div class="faq__item"><h3>Si j’ai un souci après l’intervention, qui dois-je appeler ?</h3><p>Le même numéro. L’entreprise reste votre interlocuteur et assure le suivi de l’intervention.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="demande" style="--hm: 2" aria-labelledby="demande-h">
+    <div class="wrap grid grid--top fill">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="demande-h">Demande d’intervention</h2>
+          <p>Dites-nous ce qui se passe et laissez un numéro. Nous rappelons pour fixer l’heure de passage. Pour une urgence, appelez le <a class="link" href="tel:+33754864939">07 54 86 49 39</a>.</p>
+        </div>
+        <figure class="pl-photo" style="--pl-r: 1.1"><img class="" src="/assets/img/sdb-blanche.jpg" alt="Salle de bains blanche avec baignoire îlot et vasque posée" loading="lazy" data-source="library" data-subject="Salle de bains blanche avec baignoire îlot et vasque posée"></figure>
+      </div>
+      <div class="card form-panel span-6 start-7">
+        <form class="form" name="demande" action="/merci/" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-sent="Votre demande d’intervention est envoyée. Nous vous rappelons pour fixer l’heure." novalidate>
+          <input type="hidden" name="form-name" value="demande">
+          <p hidden><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field"><label for="f-name">Nom</label>
+            <input id="f-name" name="nom" type="text" autocomplete="name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden>Écrivez votre nom.</p></div>
+          <div class="field"><label for="f-tel">Téléphone</label>
+            <input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-tel-err">
+            <p class="field__error" id="f-tel-err" hidden>Écrivez le numéro où vous rappeler.</p></div>
+          <div class="field"><label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Écrivez une adresse e-mail avec un @.</p></div>
+          <div class="field"><label for="f-ville">Commune</label>
+            <input id="f-ville" name="commune" type="text" autocomplete="address-level2" required aria-describedby="f-ville-err">
+            <p class="field__error" id="f-ville-err" hidden>Écrivez la commune du Gard où intervenir.</p></div>
+          <div class="field field--full"><label for="f-panne">Ce qui se passe</label>
+            <textarea id="f-panne" name="panne" rows="4" required aria-describedby="f-panne-err"></textarea>
+            <p class="field__error" id="f-panne-err" hidden>Décrivez la panne en une ou deux phrases.</p></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Demander une intervention</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+          <p class="t-small muted">Nous rappelons pour convenir d’un créneau avant de nous déplacer.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer closing" id="contact" style="--hm: 2" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Une fuite ou un WC bouché ?</h2><p class="t-lead">Devis gratuit, prix annoncé avant travaux. Plombiers joignables 7 jours sur 7 au 07 54 86 49 39.</p></div>
+        <a class="btn btn--primary" href="/contact/#demande">Demander une intervention<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img class="" src="/assets/img/sdb-vasque.jpg" alt="Salle de bains avec douche vitrée, double vasque et miroir en bois" loading="lazy" data-source="library" data-subject="Salle de bains avec douche vitrée, double vasque et miroir en bois"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-3 stack-4">
+          <a class="nav__logo" href="/"><span class="mark" data-mark="arc" aria-hidden="true"></span>Plombi Express</a>
+          <p class="footer__lede">Plomberie et dépannage dans le Gard.</p>
+          <p><a class="link" href="tel:+33754864939">07 54 86 49 39</a></p>
+          <address>Rue Canteduc, Nîmes</address>
+        </div>
+        <div class="span-3 footer__col"><h3>Prestations</h3><ul><li><a href="/recherche-de-fuite/">Fuites</a></li><li><a href="/debouchage-canalisation/">Débouchage</a></li><li><a href="/chauffe-eau/">Chauffe-eau</a></li><li><a href="/degat-des-eaux/">Dégât des eaux</a></li><li><a href="/installation-sanitaire/">Sanitaires</a></li><li><a href="/renovation-salle-de-bain/">Salles de bain</a></li><li><a href="/assainissement/">Assainissement</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Secteurs</h3><ul><li><a href="/zones-intervention/#nimes">Nîmes</a></li><li><a href="/zones-intervention/#ales">Alès</a></li><li><a href="/zones-intervention/#uzes">Uzès</a></li><li><a href="/zones-intervention/#bagnols">Bagnols-sur-Cèze</a></li><li><a href="/zones-intervention/#camargue">Beaucaire</a></li><li><a href="/zones-intervention/#sommieres">Sommières</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Entreprise</h3><ul><li><a href="/notre-entreprise/">Notre entreprise</a></li><li><a href="/urgence-plombier/">Urgence</a></li><li><a href="/realisations/">Réalisations</a></li><li><a href="/faq/">Questions</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Plombi Express &nbsp; <a href="/mentions-legales/">Mentions légales</a> &nbsp; <a href="/confidentialite/">Confidentialité</a></span>
+        <div class="socials"></div>
+        <a class="credits" href="/credits/">Crédits photographiques</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="Actions rapides">
+  <a class="btn btn--secondary" href="tel:+33754864939">Appeler</a>
+  <a class="btn btn--primary" href="/contact/#demande">Intervention</a>
+</nav>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+</body>
+</html>
