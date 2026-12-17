@@ -288,6 +288,21 @@ HEAD_CSS = """
   @media (max-width: 639px) { .gar__pt { padding: var(--s-3) var(--s-2); gap: 10px; font-size: 14px; } .alert__actions { width: 100%; justify-content: space-between; } .alert__call { flex: 1 0 100%; justify-content: center; } }
   @media (prefers-reduced-motion: reduce) { .alert__pulse { animation: none; } }
   main > section.band-assur { border-bottom: 0; }
+  /* engagements écrits */
+  .promesse__head { max-width: 760px; } .promesse__head p { font-size: var(--t-lead, 19px); }
+  .promesse__label { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--p-accent); margin-bottom: var(--s-4); font-weight: 600; }
+  .promesse__oui .rows__name { font-size: 18px; }
+  .promesse__non-box { background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: var(--r-lg); padding: var(--s-7) var(--s-6); }
+  .promesse__non-box .promesse__label { color: #e9a47c; }
+  .promesse__non { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  .promesse__non li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; line-height: 1.45; }
+  .promesse__non svg { color: #e9a47c; margin-top: 3px; }
+  .promesse__sign { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid rgb(255 255 255 / .15); color: var(--p-inv-muted); font-size: var(--t-small); }
+  .promesse__id { margin-top: var(--s-7); display: flex; gap: var(--s-4); align-items: flex-start; padding: var(--s-5) var(--s-6);
+    border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; }
+  .promesse__id svg { flex: none; color: var(--p-accent); margin-top: 2px; } .promesse__id p { color: var(--muted); max-width: none; }
+  .promesse__id strong { color: var(--ink); }
+  @media (max-width: 1023px) { .promesse__grid > * { grid-column: 1 / -1; } .promesse__non-box { margin-top: var(--s-6); padding: var(--s-6) var(--s-5); } }
 </style>"""
 
 MOMENT_HEAD = """<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -741,6 +756,58 @@ ICONS = {
 def icon(k):
     return f'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[k]}</svg>'
 
+
+PROMESSE_OUI = [
+    ("Le prix avant les travaux", "Le plombier fait le diagnostic, vous explique ce qu’il a trouvé et vous donne le prix. Rien ne commence sans votre accord."),
+    ("Un devis écrit au-delà de 150 €", "Comme le prévoit la réglementation du dépannage à domicile, vous le recevez avant le début des travaux, et vous avez le temps de le lire."),
+    ("La réparation qui suffit", "Si un joint ou un raccord règle le problème, on change le joint. Si un remplacement s’impose, on vous montre pourquoi."),
+    ("Un logement respecté", "Sols et meubles protégés, ouvertures limitées au strict nécessaire, pièce nettoyée avant de partir."),
+    ("Une facture détaillée", "Pièces, main-d’œuvre, origine de la panne : tout y est écrit, pour vous et pour votre assureur."),
+    ("Le même numéro après", "Une question, un souci dans les jours qui suivent : vous rappelez le 07\u00a054\u00a086\u00a049\u00a039 et c’est la même entreprise qui répond."),
+]
+PROMESSE_NON = [
+    "Vous faire payer avant que le travail soit fait.",
+    "Ajouter des frais de déplacement ou de soirée que vous n’avez pas acceptés au téléphone.",
+    "Vous pousser à signer dans l’urgence, sur le pas de la porte.",
+    "Casser un mur ou un carrelage sans vous avoir montré pourquoi.",
+    "Changer un appareil qui se répare.",
+    "Envoyer un sous-traitant que vous ne connaissez pas.",
+]
+
+def promesse_section(sid="promesse"):
+    """Engagements écrits : ce que nous faisons, ce que nous ne ferons jamais, et l’identité vérifiable de l’entreprise."""
+    oui = "\n".join(f'          <li><span class="rows__name">{E(t)}</span><p>{E(p)}</p></li>' for t, p in PROMESSE_OUI)
+    non = "\n".join(f'          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>{E(t)}</span></li>' for t in PROMESSE_NON)
+    LAST["ground"] = ""
+    return f"""  <section class="section section--prose" id="{sid}" aria-labelledby="{sid}-h">
+    <div class="wrap">
+      <div class="section-head promesse__head">
+        <h2 id="{sid}-h">Nos engagements, noir sur blanc</h2>
+        <p>Le dépannage à domicile a mauvaise réputation, et souvent à raison : prix gonflés, travaux inutiles, paiement exigé d’avance. Voici, par écrit, ce que vous pouvez attendre de nous à chaque intervention, et ce que nous ne ferons jamais.</p>
+      </div>
+      <div class="grid grid--top promesse__grid">
+        <div class="span-7">
+          <h3 class="promesse__label">Ce que nous faisons, à chaque fois</h3>
+          <ul class="rows promesse__oui">
+{oui}
+          </ul>
+        </div>
+        <div class="span-5 promesse__non-box">
+          <h3 class="promesse__label">Ce que nous ne ferons jamais</h3>
+          <ul class="promesse__non">
+{non}
+          </ul>
+          <p class="promesse__sign">Si l’une de ces règles n’est pas respectée chez vous, appelez-nous : la direction reprend le dossier.</p>
+        </div>
+      </div>
+      <div class="promesse__id">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong>Une entreprise que vous pouvez vérifier.</strong> {BRAND} est le nom commercial de SOS RENOV, SASU immatriculée au Registre national des entreprises, SIRET 102 042 009 00013, siège 22 rue Canteduc à Nîmes. Assurance décennale et responsabilité civile professionnelle. <a class="link" href="/mentions-legales/">Mentions légales</a></p>
+      </div>
+    </div>
+  </section>
+"""
+
 def confiance_section(sid="confiance", ground=None, h2="Pourquoi nous faire confiance"):
     if ground is None:
         ground = "" if LAST["ground"] == "ground-surface" else "ground-surface"
@@ -868,7 +935,7 @@ def page_home():
                    "hero", "Devis gratuit, prix annoncé avant travaux")
             + confiance_strip()
             + services_section(h2="Nos interventions de plomberie dans le Gard")
-            + confiance_section()
+            + confiance_section() + promesse_section()
             + chapters_section()
             + entreprise_teaser()
             + realisations_section()
@@ -898,7 +965,7 @@ def page_service(s):
             + hero(t["h1"], t["lead"], "svc-" + s["slug"], "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), main=("Demander un devis gratuit", "#demande"))
             + confiance_strip()
             + prose_sections(t["sections"], photos, "s")
-            + confiance_section()
+            + confiance_section() + promesse_section()
             + faq_section(faq, h2="Vos questions fréquentes", line=f"{s['nom']} : les réponses courtes avant de nous appeler.")
             + autres + form_section(service=s["slug"], h2="Demande de devis gratuit")
             + "</main>\n" + footer(*CLOSE))
@@ -913,7 +980,7 @@ def page_prestations():
                    "Sept métiers de la plomberie, du dépannage urgent à la salle de bain refaite. Chaque prestation a sa page : les signes à surveiller, comment intervient le plombier, le prix et l’assurance.",
                    "cles", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), second=("Voir les zones", "/zones-intervention/"))
             + confiance_strip()
-            + services_section(photo="robinet", h2="Nos sept prestations", all_link=False) + confiance_section() + chapters_section() + form_section()
+            + services_section(photo="robinet", h2="Nos sept prestations", all_link=False) + confiance_section() + promesse_section() + chapters_section() + form_section()
             + "</main>\n" + footer(*CLOSE))
     write("/prestations/", body)
 
@@ -928,7 +995,7 @@ def page_urgence():
                    "Une fuite qui ne s’arrête pas, une canalisation éclatée, un WC qui déborde : coupez l’eau, puis appelez. Nous vous guidons au téléphone et envoyons le plombier le plus proche.",
                    "fuite", "Prix annoncé, même en urgence", crumbs_html(crumbs))
             + prose_sections(secs, {"cycle": ["fuite", "tuyaux"]}, "u")
-            + confiance_section(h2="Même en urgence, vous êtes protégé")
+            + confiance_section(h2="Même en urgence, vous êtes protégé") + promesse_section()
             + assurances_band() + garanties_strip()
             + faq_section(faq, h2="Questions fréquentes sur les urgences", line="Délai, prix le week-end, robinet d’arrêt, assurance.")
             + form_section()
@@ -946,7 +1013,7 @@ def page_entreprise():
                    "Un seul numéro, et c’est le plombier de notre équipe le plus proche de chez vous qui intervient. 10 ans d’expérience, une entreprise assurée, les mêmes engagements partout dans le Gard.",
                    "cles", "Une seule entreprise, sans sous-traitant", crumbs_html(crumbs))
             + prose_sections(secs, {"cycle": ["devis", "tuyaux", "cles"]}, "e")
-            + confiance_section()
+            + confiance_section() + promesse_section()
             + confiance_strip()
             + faq_section(faq, h2="Vos questions sur l’entreprise", line="Qui intervient, sous-traitance, assurance, suivi.")
             + form_section()
@@ -1056,7 +1123,7 @@ def page_commune(c):
                    "hero", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs))
             + confiance_strip()
             + services_section(h2=f"Nos interventions de plomberie {a}", commune=c["nom"])
-            + confiance_section()
+            + confiance_section() + promesse_section()
             + local + chapters_section()
             + faq_section(faq, h2=f"Questions sur le plombier {a}")
             + form_section(commune=c["nom"], h2=f"Demande d’intervention {a}")

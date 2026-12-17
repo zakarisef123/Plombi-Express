@@ -132,6 +132,21 @@
   @media (max-width: 639px) { .gar__pt { padding: var(--s-3) var(--s-2); gap: 10px; font-size: 14px; } .alert__actions { width: 100%; justify-content: space-between; } .alert__call { flex: 1 0 100%; justify-content: center; } }
   @media (prefers-reduced-motion: reduce) { .alert__pulse { animation: none; } }
   main > section.band-assur { border-bottom: 0; }
+  /* engagements écrits */
+  .promesse__head { max-width: 760px; } .promesse__head p { font-size: var(--t-lead, 19px); }
+  .promesse__label { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--p-accent); margin-bottom: var(--s-4); font-weight: 600; }
+  .promesse__oui .rows__name { font-size: 18px; }
+  .promesse__non-box { background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: var(--r-lg); padding: var(--s-7) var(--s-6); }
+  .promesse__non-box .promesse__label { color: #e9a47c; }
+  .promesse__non { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  .promesse__non li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; line-height: 1.45; }
+  .promesse__non svg { color: #e9a47c; margin-top: 3px; }
+  .promesse__sign { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid rgb(255 255 255 / .15); color: var(--p-inv-muted); font-size: var(--t-small); }
+  .promesse__id { margin-top: var(--s-7); display: flex; gap: var(--s-4); align-items: flex-start; padding: var(--s-5) var(--s-6);
+    border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; }
+  .promesse__id svg { flex: none; color: var(--p-accent); margin-top: 2px; } .promesse__id p { color: var(--muted); max-width: none; }
+  .promesse__id strong { color: var(--ink); }
+  @media (max-width: 1023px) { .promesse__grid > * { grid-column: 1 / -1; } .promesse__non-box { margin-top: var(--s-6); padding: var(--s-6) var(--s-5); } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://plombi-express-gard.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Zones d’intervention", "item": "https://plombi-express-gard.netlify.app/zones-intervention/"}, {"@type": "ListItem", "position": 3, "name": "Sommières", "item": "https://plombi-express-gard.netlify.app/zones-intervention/#sommieres"}, {"@type": "ListItem", "position": 4, "name": "Saint-Bonnet-de-Salendrinque", "item": "https://plombi-express-gard.netlify.app/plombier/saint-bonnet-de-salendrinque/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Intervenez-vous à Saint-Bonnet-de-Salendrinque le week-end ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, nous sommes joignables 7 jours sur 7, y compris le week-end et le soir. Appelez le 07 54 86 49 39 : nous vous annonçons un délai réaliste."}}, {"@type": "Question", "name": "Combien coûte une intervention ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque situation est différente selon la panne et l’accès à l’installation. C’est pourquoi nous annonçons un prix précis sur place, avant de commencer. Vous décidez en toute connaissance de cause."}}, {"@type": "Question", "name": "Intervenez-vous le weekend et en soirée ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, nous sommes joignables 7 jours sur 7, y compris le soir. Appelez-nous et nous vous dirons honnêtement le délai que nous pouvons tenir."}}, {"@type": "Question", "name": "Allez-vous devoir casser du carrelage ou un mur ?", "acceptedAnswer": {"@type": "Answer", "text": "Nous privilégions toujours les méthodes les moins invasives (caméra, détection acoustique) et n’ouvrons que si c’est vraiment nécessaire, avec votre accord."}}, {"@type": "Question", "name": "Que faire en attendant le plombier en cas de fuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Coupez l’arrivée d’eau au robinet d’arrêt général (souvent près du compteur), coupez l’électricité si l’eau approche des prises ou d’un appareil électrique, et épongez pour limiter les dégâts. Prenez quelques photos : elles seront utiles pour votre assurance. Si besoin, nous vous guidons par téléphone."}}, {"@type": "Question", "name": "Faut-il réparer ou remplacer mon chauffe-eau ?", "acceptedAnswer": {"@type": "Answer", "text": "Tout dépend de son âge et de la panne. Une résistance, un thermostat ou un groupe de sécurité se remplacent facilement. Si la cuve elle-même fuit ou si l’appareil est très ancien, le remplacement est souvent plus rentable. Nous vous donnons un avis honnête, chiffres à l’appui."}}, {"@type": "Question", "name": "Le devis est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, le devis est gratuit et sans engagement. Pour un dépannage, le prix est annoncé sur place avant de commencer ; pour des travaux (installation, rénovation de salle de bain), nous établissons un devis écrit et détaillé."}}]}</script>
@@ -299,6 +314,43 @@
         <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></svg><h3>Une seule entreprise</h3><p>Pas d’intermédiaire : ce sont nos propres plombiers qui interviennent, avec les mêmes méthodes partout.</p></div>
         <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><h3>Prix annoncé avant travaux</h3><p>Diagnostic d’abord, prix ensuite, intervention seulement avec votre accord.</p></div>
         <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><h3>Facture pour l’assurance</h3><p>Facture détaillée remise systématiquement, reconnue par les assureurs habitation.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--prose" id="promesse" aria-labelledby="promesse-h">
+    <div class="wrap">
+      <div class="section-head promesse__head">
+        <h2 id="promesse-h">Nos engagements, noir sur blanc</h2>
+        <p>Le dépannage à domicile a mauvaise réputation, et souvent à raison : prix gonflés, travaux inutiles, paiement exigé d’avance. Voici, par écrit, ce que vous pouvez attendre de nous à chaque intervention, et ce que nous ne ferons jamais.</p>
+      </div>
+      <div class="grid grid--top promesse__grid">
+        <div class="span-7">
+          <h3 class="promesse__label">Ce que nous faisons, à chaque fois</h3>
+          <ul class="rows promesse__oui">
+          <li><span class="rows__name">Le prix avant les travaux</span><p>Le plombier fait le diagnostic, vous explique ce qu’il a trouvé et vous donne le prix. Rien ne commence sans votre accord.</p></li>
+          <li><span class="rows__name">Un devis écrit au-delà de 150 €</span><p>Comme le prévoit la réglementation du dépannage à domicile, vous le recevez avant le début des travaux, et vous avez le temps de le lire.</p></li>
+          <li><span class="rows__name">La réparation qui suffit</span><p>Si un joint ou un raccord règle le problème, on change le joint. Si un remplacement s’impose, on vous montre pourquoi.</p></li>
+          <li><span class="rows__name">Un logement respecté</span><p>Sols et meubles protégés, ouvertures limitées au strict nécessaire, pièce nettoyée avant de partir.</p></li>
+          <li><span class="rows__name">Une facture détaillée</span><p>Pièces, main-d’œuvre, origine de la panne : tout y est écrit, pour vous et pour votre assureur.</p></li>
+          <li><span class="rows__name">Le même numéro après</span><p>Une question, un souci dans les jours qui suivent : vous rappelez le 07 54 86 49 39 et c’est la même entreprise qui répond.</p></li>
+          </ul>
+        </div>
+        <div class="span-5 promesse__non-box">
+          <h3 class="promesse__label">Ce que nous ne ferons jamais</h3>
+          <ul class="promesse__non">
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Vous faire payer avant que le travail soit fait.</span></li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Ajouter des frais de déplacement ou de soirée que vous n’avez pas acceptés au téléphone.</span></li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Vous pousser à signer dans l’urgence, sur le pas de la porte.</span></li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Casser un mur ou un carrelage sans vous avoir montré pourquoi.</span></li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Changer un appareil qui se répare.</span></li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Envoyer un sous-traitant que vous ne connaissez pas.</span></li>
+          </ul>
+          <p class="promesse__sign">Si l’une de ces règles n’est pas respectée chez vous, appelez-nous : la direction reprend le dossier.</p>
+        </div>
+      </div>
+      <div class="promesse__id">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong>Une entreprise que vous pouvez vérifier.</strong> Plombi Express est le nom commercial de SOS RENOV, SASU immatriculée au Registre national des entreprises, SIRET 102 042 009 00013, siège 22 rue Canteduc à Nîmes. Assurance décennale et responsabilité civile professionnelle. <a class="link" href="/mentions-legales/">Mentions légales</a></p>
       </div>
     </div>
   </section>
