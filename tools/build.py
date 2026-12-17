@@ -747,8 +747,8 @@ def chapters_section():
     caps = "".join(f"""<div class="reel__cap{' is-on' if i == 0 else ''}" data-i="{i}"><p class="reel__k">Étape {i + 1} sur 4</p><h3>{E(t)}</h3><p>{E(p)}</p></div>""" for i, (t, p) in enumerate(steps))
     return f"""  <section class="band-reel" id="intervention" aria-labelledby="intervention-h">
     <div class="reel">
-      <video class="reel__video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/etapes.jpg" aria-hidden="true" tabindex="-1">
-        <source src="/assets/video/etapes.webm" type="video/webm"><source src="/assets/video/etapes.mp4" type="video/mp4"></video>
+      <video class="reel__video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/etapes-v2.jpg" aria-hidden="true" tabindex="-1">
+        <source src="/assets/video/etapes-v2.webm" type="video/webm"><source src="/assets/video/etapes-v2.mp4" type="video/mp4"></video>
       <div class="reel__shade" aria-hidden="true"></div>
       <div class="wrap reel__in">
         <div class="reel__head"><h2 id="intervention-h">Comment ça se passe</h2><p>{E(src["p"][0])}</p></div>
