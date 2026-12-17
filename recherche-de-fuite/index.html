@@ -61,8 +61,21 @@
     padding-block: clamp(64px, 8vw, 112px) !important; display: block !important; }
   main > section:not(.hero):not([data-moment]) > .wrap, footer.closing > .wrap { height: auto !important; }
   main > section:not(.hero):not([data-moment]) > .wrap > .fill { flex: none; }
-  #services .frame--fill { min-height: 420px; } #services .rows { margin-bottom: 0; }
-  @media (max-width: 1023px) { #services .frame--fill { display: none; } }
+  .svc { display: flex; flex-direction: column; padding: 0 0 var(--s-5); overflow: hidden; }
+  .svc > :not(.svc__pic) { margin-inline: var(--s-5); }
+  .svc__pic { display: block; margin-bottom: var(--s-4); }
+  .svc__pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s var(--ease); }
+  .svc:hover .svc__pic img { transform: scale(1.03); }
+  .svc h3 { font-size: 19px; margin-bottom: var(--s-2); } .svc h3 a { color: var(--ink); text-decoration: none; }
+  .svc h3 a:hover { color: var(--action); }
+  .svc p { color: var(--muted); font-size: var(--t-small); margin-bottom: var(--s-4); }
+  .svc__btns { margin-top: auto; display: grid; grid-template-columns: 1fr auto; gap: var(--s-2); }
+  .svc__btns .btn { height: 44px; padding-inline: var(--s-4); font-size: 15px; justify-content: center; }
+  .svc__btns--stack { grid-template-columns: 1fr; }
+  .svc--urgence { background: var(--p-inv-bg); color: var(--p-inv-ink); padding-top: var(--s-6); }
+  .svc--urgence h3 { color: var(--p-inv-ink); font-size: 26px; } .svc--urgence p { color: var(--p-inv-muted); font-size: var(--t-body); }
+  .svc--urgence .btn--secondary { color: var(--p-inv-ink); border-color: color-mix(in oklab, var(--p-inv-ink) 35%, transparent); }
+  @media (min-width: 640px) and (max-width: 1023px) { #services .svc { grid-column: span 6; } }
   .prose h2 { margin-bottom: var(--s-4); } .prose p { max-width: 62ch; color: var(--muted); } .prose p + p { margin-top: var(--s-3); }
   .section--prose .section-head { margin-bottom: var(--s-7); }
   .rows--steps { counter-reset: st; } .rows--steps > li { counter-increment: st; padding-left: 48px; position: relative; }
@@ -129,12 +142,12 @@
         <h1 id="hero-h" style="font-size: clamp(34px, 4.2vw, 60px)">Recherche et réparation de fuite d’eau à Nîmes et dans le Gard</h1>
         <p class="hero__lead">Facture d’eau qui grimpe, tache d’humidité, compteur qui tourne tout seul ? Un plombier de notre équipe localise la fuite sans casser inutilement, la répare et vous remet une facture pour votre assurance.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="/contact/#demande">Demander une intervention<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--primary" href="#demande">Demander un devis gratuit<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="tel:+33754864939">Appeler le 07 54 86 49 39</a>
         </div>
       </div>
       <div class="hero__media span-6 start-7">
-        <img class="" src="/assets/img/fuite.jpg" alt="De l’eau jaillit d’un robinet de cuisine" fetchpriority="high" data-source="library" data-subject="De l’eau jaillit d’un robinet de cuisine" style="--ly-pos: 55% 50%">
+        <img class="" src="/assets/img/services/recherche-de-fuite.jpg" alt="Un plombier utilise un détecteur de fuite électronique" fetchpriority="high" data-source="library" data-subject="Un plombier utilise un détecteur de fuite électronique" style="--ly-pos: 55% 50%">
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Avant travaux</span></div>
           <div class="ly-float__title">Devis gratuit, prix annoncé avant travaux</div>
@@ -156,7 +169,7 @@
   <section class="section section--prose" id="s-1" aria-labelledby="s-1-h">
     <div class="wrap grid grid--top">
       <div class="span-6 prose"><h2 id="s-1-h">Une fuite cachée coûte cher, chaque jour</h2><p>Une fuite d’eau n’est pas toujours visible. Elle peut se trouver dans une dalle, derrière un carrelage, dans un faux plafond ou sur une canalisation enterrée entre le compteur et la maison. Pendant ce temps, l’eau se perd, la facture augmente et l’humidité abîme les murs, les sols et parfois le logement du voisin. Plus la fuite est trouvée tôt, plus la réparation est simple.</p></div>
-      <figure class="pl-photo span-5 start-8" style="--pl-r: 0.8"><img class="" src="/assets/img/tuyaux.jpg" alt="Canalisations et vannes grises fixées sur un mur de briques" loading="lazy" data-source="library" data-subject="Canalisations et vannes grises fixées sur un mur de briques"></figure>
+      <figure class="pl-photo span-5 start-8" style="--pl-r: 0.8"><img class="" src="/assets/img/fuite.jpg" alt="De l’eau jaillit d’un robinet de cuisine" loading="lazy" data-source="library" data-subject="De l’eau jaillit d’un robinet de cuisine"></figure>
     </div>
   </section>
   <section class="section section--prose ground-surface" id="s-2" aria-labelledby="s-2-h">
@@ -229,7 +242,7 @@
     <div class="wrap grid grid--top fill">
       <div class="span-5 stack-6">
         <div class="section-head">
-          <h2 id="demande-h">Demande d’intervention</h2>
+          <h2 id="demande-h">Demande de devis gratuit</h2>
           <p>Dites-nous ce qui se passe et laissez un numéro. Nous rappelons pour fixer l’heure de passage. Pour une urgence, appelez le <a class="link" href="tel:+33754864939">07 54 86 49 39</a>.</p>
         </div>
         <figure class="pl-photo" style="--pl-r: 1.1"><img class="" src="/assets/img/sdb-blanche.jpg" alt="Salle de bains blanche avec baignoire îlot et vasque posée" loading="lazy" data-source="library" data-subject="Salle de bains blanche avec baignoire îlot et vasque posée"></figure>
@@ -250,13 +263,21 @@
           <div class="field"><label for="f-ville">Commune</label>
             <input id="f-ville" name="commune" type="text" autocomplete="address-level2" required aria-describedby="f-ville-err">
             <p class="field__error" id="f-ville-err" hidden>Écrivez la commune du Gard où intervenir.</p></div>
+          <div class="field"><label for="f-presta">Prestation</label>
+            <select id="f-presta" name="prestation"><option value="">Je ne sais pas encore</option><option value="Recherche &amp; réparation de fuite" data-slug="recherche-de-fuite" selected>Recherche &amp; réparation de fuite</option><option value="Débouchage de canalisation" data-slug="debouchage-canalisation">Débouchage de canalisation</option><option value="Chauffe-eau &amp; ballon" data-slug="chauffe-eau">Chauffe-eau &amp; ballon</option><option value="Installation sanitaire" data-slug="installation-sanitaire">Installation sanitaire</option><option value="Dégât des eaux" data-slug="degat-des-eaux">Dégât des eaux</option><option value="Rénovation de salle de bain" data-slug="renovation-salle-de-bain">Rénovation de salle de bain</option><option value="Assainissement" data-slug="assainissement">Assainissement</option><option value="Autre">Autre demande</option></select></div>
+          <div class="field"><label for="f-delai">Délai souhaité</label>
+            <select id="f-delai" name="delai"><option>Urgent, aujourd’hui</option><option>Dans la semaine</option><option selected>Simple devis, pas pressé</option></select></div>
           <div class="field field--full"><label for="f-panne">Ce qui se passe</label>
             <textarea id="f-panne" name="panne" rows="4" required aria-describedby="f-panne-err"></textarea>
             <p class="field__error" id="f-panne-err" hidden>Décrivez la panne en une ou deux phrases.</p></div>
           <div class="btn-row"><button class="btn btn--primary" type="submit">Demander une intervention</button></div>
           <p class="form__status" role="status" data-form-status></p>
-          <p class="t-small muted">Nous rappelons pour convenir d’un créneau avant de nous déplacer.</p>
+          <p class="t-small muted">Devis gratuit et sans engagement. Nous rappelons pour convenir d’un créneau avant de nous déplacer.</p>
         </form>
+        <script>(() => { const q = new URLSearchParams(location.search), f = document.currentScript.previousElementSibling;
+          const sl = q.get('prestation'), c = q.get('commune');
+          if (sl) { const o = f.querySelector('#f-presta option[data-slug="' + CSS.escape(sl) + '"]'); if (o) o.selected = true; }
+          if (c && !f.querySelector('#f-ville').value) f.querySelector('#f-ville').value = c; })();</script>
       </div>
     </div>
   </section>

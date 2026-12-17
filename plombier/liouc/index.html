@@ -61,8 +61,21 @@
     padding-block: clamp(64px, 8vw, 112px) !important; display: block !important; }
   main > section:not(.hero):not([data-moment]) > .wrap, footer.closing > .wrap { height: auto !important; }
   main > section:not(.hero):not([data-moment]) > .wrap > .fill { flex: none; }
-  #services .frame--fill { min-height: 420px; } #services .rows { margin-bottom: 0; }
-  @media (max-width: 1023px) { #services .frame--fill { display: none; } }
+  .svc { display: flex; flex-direction: column; padding: 0 0 var(--s-5); overflow: hidden; }
+  .svc > :not(.svc__pic) { margin-inline: var(--s-5); }
+  .svc__pic { display: block; margin-bottom: var(--s-4); }
+  .svc__pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s var(--ease); }
+  .svc:hover .svc__pic img { transform: scale(1.03); }
+  .svc h3 { font-size: 19px; margin-bottom: var(--s-2); } .svc h3 a { color: var(--ink); text-decoration: none; }
+  .svc h3 a:hover { color: var(--action); }
+  .svc p { color: var(--muted); font-size: var(--t-small); margin-bottom: var(--s-4); }
+  .svc__btns { margin-top: auto; display: grid; grid-template-columns: 1fr auto; gap: var(--s-2); }
+  .svc__btns .btn { height: 44px; padding-inline: var(--s-4); font-size: 15px; justify-content: center; }
+  .svc__btns--stack { grid-template-columns: 1fr; }
+  .svc--urgence { background: var(--p-inv-bg); color: var(--p-inv-ink); padding-top: var(--s-6); }
+  .svc--urgence h3 { color: var(--p-inv-ink); font-size: 26px; } .svc--urgence p { color: var(--p-inv-muted); font-size: var(--t-body); }
+  .svc--urgence .btn--secondary { color: var(--p-inv-ink); border-color: color-mix(in oklab, var(--p-inv-ink) 35%, transparent); }
+  @media (min-width: 640px) and (max-width: 1023px) { #services .svc { grid-column: span 6; } }
   .prose h2 { margin-bottom: var(--s-4); } .prose p { max-width: 62ch; color: var(--muted); } .prose p + p { margin-top: var(--s-3); }
   .section--prose .section-head { margin-bottom: var(--s-7); }
   .rows--steps { counter-reset: st; } .rows--steps > li { counter-increment: st; padding-left: 48px; position: relative; }
@@ -156,24 +169,84 @@
     </div>
     <div class="wrap"><p class="assur__note">La prise en charge dépend de votre contrat : vérifiez vos garanties auprès de votre assureur.</p></div>
   </section>
-  <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
-    <div class="wrap grid grid--top fill">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="services-h">Nos interventions de plomberie à Liouc</h2>
-        </div>
-        <ul class="rows">
-          <li><a class="rows__name" href="/recherche-de-fuite/">Recherche &amp; réparation de fuite</a><p>Fuite invisible, facture d’eau qui explose ? Nous localisons l’origine sans casser inutilement.</p></li>
-          <li><a class="rows__name" href="/debouchage-canalisation/">Débouchage de canalisation</a><p>Évier, WC, douche bouchés : nous débouchons rapidement vos canalisations, sans produit agressif.</p></li>
-          <li><a class="rows__name" href="/chauffe-eau/">Chauffe-eau &amp; ballon</a><p>Plus d’eau chaude, chauffe-eau qui fuit ou qui fait du bruit : diagnostic et réparation rapide.</p></li>
-          <li><a class="rows__name" href="/installation-sanitaire/">Installation sanitaire</a><p>Pose ou remplacement de WC, douche, robinetterie et lavabo, dans les règles de l’art.</p></li>
-          <li><a class="rows__name" href="/degat-des-eaux/">Dégât des eaux</a><p>Fuite soudaine, canalisation éclatée : intervention rapide pour limiter les dégâts et sécuriser votre logement.</p></li>
-          <li><a class="rows__name" href="/renovation-salle-de-bain/">Rénovation de salle de bain</a><p>Douche, baignoire, carrelage, plomberie : nous rénovons votre salle de bain de A à Z.</p></li>
-          <li><a class="rows__name" href="/assainissement/">Assainissement</a><p>Fosse septique, regard bouché, odeurs, raccordement au tout-à-l’égout ou contrôle du SPANC : diagnostic, curage et travaux.</p></li>
-        </ul>
+  <section class="section section--prose" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div><h2 id="services-h">Nos interventions de plomberie à Liouc</h2><p>Chaque prestation a sa page détaillée. Appelez, ou demandez un devis gratuit en une minute.</p></div>
+        <a class="btn btn--secondary" href="/prestations/">Toutes les prestations</a>
       </div>
-      <div class="frame frame--photo frame--fill span-6 start-7">
-        <img class="frame__img" src="/assets/img/cles.jpg" alt="Des pinces et des clés à molette rangées dans une sacoche de plombier" loading="lazy" data-source="library" data-subject="Des pinces et des clés à molette rangées dans une sacoche de plombier">
+      <div class="grid cards-grid">
+        <article class="card svc span-3">
+          <a class="svc__pic" href="/recherche-de-fuite/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/recherche-de-fuite.jpg" alt="Un plombier utilise un détecteur de fuite électronique" loading="lazy" data-source="library" data-subject="Un plombier utilise un détecteur de fuite électronique"></a>
+          <h3><a href="/recherche-de-fuite/">Recherche &amp; réparation de fuite</a></h3>
+          <p>Fuite invisible, facture d’eau qui explose ? Nous localisons l’origine sans casser inutilement.</p>
+          <div class="svc__btns">
+            <a class="btn btn--primary" href="/contact/?prestation=recherche-de-fuite&commune=Liouc#demande">Devis gratuit</a>
+            <a class="btn btn--secondary" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour recherche &amp; réparation de fuite">Appeler</a>
+          </div>
+        </article>
+        <article class="card svc span-3">
+          <a class="svc__pic" href="/debouchage-canalisation/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/debouchage-canalisation.jpg" alt="Débouchage d’un WC à la pompe" loading="lazy" data-source="library" data-subject="Débouchage d’un WC à la pompe"></a>
+          <h3><a href="/debouchage-canalisation/">Débouchage de canalisation</a></h3>
+          <p>Évier, WC, douche bouchés : nous débouchons rapidement vos canalisations, sans produit agressif.</p>
+          <div class="svc__btns">
+            <a class="btn btn--primary" href="/contact/?prestation=debouchage-canalisation&commune=Liouc#demande">Devis gratuit</a>
+            <a class="btn btn--secondary" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour débouchage de canalisation">Appeler</a>
+          </div>
+        </article>
+        <article class="card svc span-3">
+          <a class="svc__pic" href="/chauffe-eau/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/chauffe-eau.jpg" alt="Chauffe-eau électrique mural dans une buanderie" loading="lazy" data-source="library" data-subject="Chauffe-eau électrique mural dans une buanderie"></a>
+          <h3><a href="/chauffe-eau/">Chauffe-eau &amp; ballon</a></h3>
+          <p>Plus d’eau chaude, chauffe-eau qui fuit ou qui fait du bruit : diagnostic et réparation rapide.</p>
+          <div class="svc__btns">
+            <a class="btn btn--primary" href="/contact/?prestation=chauffe-eau&commune=Liouc#demande">Devis gratuit</a>
+            <a class="btn btn--secondary" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour chauffe-eau &amp; ballon">Appeler</a>
+          </div>
+        </article>
+        <article class="card svc span-3">
+          <a class="svc__pic" href="/installation-sanitaire/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/installation-sanitaire.jpg" alt="WC suspendu et bidet neufs posés dans une salle de bain" loading="lazy" data-source="library" data-subject="WC suspendu et bidet neufs posés dans une salle de bain"></a>
+          <h3><a href="/installation-sanitaire/">Installation sanitaire</a></h3>
+          <p>Pose ou remplacement de WC, douche, robinetterie et lavabo, dans les règles de l’art.</p>
+          <div class="svc__btns">
+            <a class="btn btn--primary" href="/contact/?prestation=installation-sanitaire&commune=Liouc#demande">Devis gratuit</a>
+            <a class="btn btn--secondary" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour installation sanitaire">Appeler</a>
+          </div>
+        </article>
+        <article class="card svc span-3">
+          <a class="svc__pic" href="/degat-des-eaux/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/degat-des-eaux.jpg" alt="Sol de cuisine inondé après une fuite" loading="lazy" data-source="library" data-subject="Sol de cuisine inondé après une fuite"></a>
+          <h3><a href="/degat-des-eaux/">Dégât des eaux</a></h3>
+          <p>Fuite soudaine, canalisation éclatée : intervention rapide pour limiter les dégâts et sécuriser votre logement.</p>
+          <div class="svc__btns">
+            <a class="btn btn--primary" href="/contact/?prestation=degat-des-eaux&commune=Liouc#demande">Devis gratuit</a>
+            <a class="btn btn--secondary" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour dégât des eaux">Appeler</a>
+          </div>
+        </article>
+        <article class="card svc span-3">
+          <a class="svc__pic" href="/renovation-salle-de-bain/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/renovation-salle-de-bain.jpg" alt="Salle de bain rénovée avec double vasque, douche et baignoire" loading="lazy" data-source="library" data-subject="Salle de bain rénovée avec double vasque, douche et baignoire"></a>
+          <h3><a href="/renovation-salle-de-bain/">Rénovation de salle de bain</a></h3>
+          <p>Douche, baignoire, carrelage, plomberie : nous rénovons votre salle de bain de A à Z.</p>
+          <div class="svc__btns">
+            <a class="btn btn--primary" href="/contact/?prestation=renovation-salle-de-bain&commune=Liouc#demande">Devis gratuit</a>
+            <a class="btn btn--secondary" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour rénovation de salle de bain">Appeler</a>
+          </div>
+        </article>
+        <article class="card svc span-3">
+          <a class="svc__pic" href="/assainissement/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/assainissement.jpg" alt="Un technicien contrôle une fosse septique dans un jardin" loading="lazy" data-source="library" data-subject="Un technicien contrôle une fosse septique dans un jardin"></a>
+          <h3><a href="/assainissement/">Assainissement</a></h3>
+          <p>Fosse septique, regard bouché, odeurs, raccordement au tout-à-l’égout ou contrôle du SPANC : diagnostic, curage et travaux.</p>
+          <div class="svc__btns">
+            <a class="btn btn--primary" href="/contact/?prestation=assainissement&commune=Liouc#demande">Devis gratuit</a>
+            <a class="btn btn--secondary" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour assainissement">Appeler</a>
+          </div>
+        </article>
+        <article class="card svc svc--urgence span-3">
+          <h3>Une urgence ?</h3>
+          <p>Fuite qui ne s’arrête pas, WC qui déborde, plafond qui coule : appelez, nous vous guidons au téléphone et envoyons le plombier le plus proche.</p>
+          <div class="svc__btns svc__btns--stack">
+            <a class="btn btn--primary" href="tel:+33754864939">Appeler le 07 54 86 49 39</a>
+            <a class="btn btn--secondary" href="/urgence-plombier/">Les gestes d’urgence</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -267,13 +340,21 @@
           <div class="field"><label for="f-ville">Commune</label>
             <input id="f-ville" name="commune" type="text" autocomplete="address-level2" value="Liouc" required aria-describedby="f-ville-err">
             <p class="field__error" id="f-ville-err" hidden>Écrivez la commune du Gard où intervenir.</p></div>
+          <div class="field"><label for="f-presta">Prestation</label>
+            <select id="f-presta" name="prestation"><option value="">Je ne sais pas encore</option><option value="Recherche &amp; réparation de fuite" data-slug="recherche-de-fuite">Recherche &amp; réparation de fuite</option><option value="Débouchage de canalisation" data-slug="debouchage-canalisation">Débouchage de canalisation</option><option value="Chauffe-eau &amp; ballon" data-slug="chauffe-eau">Chauffe-eau &amp; ballon</option><option value="Installation sanitaire" data-slug="installation-sanitaire">Installation sanitaire</option><option value="Dégât des eaux" data-slug="degat-des-eaux">Dégât des eaux</option><option value="Rénovation de salle de bain" data-slug="renovation-salle-de-bain">Rénovation de salle de bain</option><option value="Assainissement" data-slug="assainissement">Assainissement</option><option value="Autre">Autre demande</option></select></div>
+          <div class="field"><label for="f-delai">Délai souhaité</label>
+            <select id="f-delai" name="delai"><option>Urgent, aujourd’hui</option><option>Dans la semaine</option><option selected>Simple devis, pas pressé</option></select></div>
           <div class="field field--full"><label for="f-panne">Ce qui se passe</label>
             <textarea id="f-panne" name="panne" rows="4" required aria-describedby="f-panne-err"></textarea>
             <p class="field__error" id="f-panne-err" hidden>Décrivez la panne en une ou deux phrases.</p></div>
           <div class="btn-row"><button class="btn btn--primary" type="submit">Demander une intervention</button></div>
           <p class="form__status" role="status" data-form-status></p>
-          <p class="t-small muted">Nous rappelons pour convenir d’un créneau avant de nous déplacer.</p>
+          <p class="t-small muted">Devis gratuit et sans engagement. Nous rappelons pour convenir d’un créneau avant de nous déplacer.</p>
         </form>
+        <script>(() => { const q = new URLSearchParams(location.search), f = document.currentScript.previousElementSibling;
+          const sl = q.get('prestation'), c = q.get('commune');
+          if (sl) { const o = f.querySelector('#f-presta option[data-slug="' + CSS.escape(sl) + '"]'); if (o) o.selected = true; }
+          if (c && !f.querySelector('#f-ville').value) f.querySelector('#f-ville').value = c; })();</script>
       </div>
     </div>
   </section>
