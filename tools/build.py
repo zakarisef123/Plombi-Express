@@ -335,6 +335,39 @@ HEAD_CSS = """
   .qa__ico::before, .qa__ico::after { content: ""; position: absolute; left: 8px; right: 8px; top: 13px; height: 1.6px; background: currentColor; transition: transform .2s; }
   .qa__ico::after { transform: rotate(90deg); } .qa[open] .qa__ico::after { transform: rotate(0); }
   .qa p { padding-bottom: var(--s-5); color: var(--muted); max-width: 62ch; }
+  /* mosaïque des prestations */
+  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 260px; gap: 16px; }
+  .tile { position: relative; overflow: hidden; border-radius: var(--r-lg); color: #fff; isolation: isolate; background: var(--p-ink); }
+  .tile.t-big { grid-column: span 6; grid-row: span 2; } .tile.t-sm { grid-column: span 3; } .tile.t-wide { grid-column: span 6; }
+  .tile.t-third { grid-column: span 4; grid-row: span 1; }
+  .tile__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s var(--ease); }
+  .tile::after { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgb(15 42 51 / .1) 0%, rgb(15 42 51 / .25) 30%, rgb(15 42 51 / .78) 62%, rgb(15 42 51 / .95) 100%); }
+  .tile h3, .tile p { text-shadow: 0 1px 12px rgb(15 42 51 / .5); }
+  .tile:hover .tile__img { transform: scale(1.05); }
+  .tile__top { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .tile__cat { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px;
+    background: rgb(15 42 51 / .55); backdrop-filter: blur(6px); }
+  .tile__prix { font-size: 14px; padding: 6px 12px; border-radius: 999px; background: #fff; color: var(--p-ink); white-space: nowrap; }
+  .tile__prix strong { color: var(--p-accent); font-size: 16px; }
+  .tile__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px; }
+  .tile h3 { font-size: 22px; line-height: 1.2; margin: 0 0 4px; color: #fff; } .t-big h3 { font-size: clamp(26px, 2.4vw, 34px); }
+  .tile__link { color: inherit; text-decoration: none; }
+  .tile__link::before { content: ""; position: absolute; inset: 0; z-index: 0; }   /* toute la tuile mène à la prestation */
+  .tile p { color: rgb(255 255 255 / .82); font-size: 15px; margin: 0 0 14px; }
+  .tile__acts { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; }
+  .tile__acts .btn { height: 44px; padding-inline: 18px; font-size: 15px; }
+  .tile__call { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-btn); color: #fff;
+    background: rgb(255 255 255 / .16); border: 1px solid rgb(255 255 255 / .35); backdrop-filter: blur(6px); }
+  .tile__call:hover { background: #fff; color: var(--p-ink); }
+  .tile__more { margin-left: auto; font-size: 14px; color: rgb(255 255 255 / .85); display: inline-flex; align-items: center; gap: 6px; opacity: 0; transform: translateX(-6px); transition: .3s var(--ease); }
+  .tile:hover .tile__more { opacity: 1; transform: none; }
+  .t-sm .tile__more, .t-third .tile__more { display: none; }
+  @media (max-width: 1023px) { .bento { grid-auto-rows: 240px; } .tile.t-big { grid-column: span 12; grid-row: span 2; }
+    .tile.t-sm, .tile.t-wide, .tile.t-third { grid-column: span 6; } }
+  @media (max-width: 639px) { .bento { grid-auto-rows: 250px; gap: 12px; } .tile.t-big { grid-row: span 1; grid-column: span 12; }
+    .tile.t-sm, .tile.t-wide, .tile.t-third { grid-column: span 12; } .tile__more { display: none; } .tile h3 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { .tile__img, .tile__more { transition: none; } }
 </style>"""
 
 MOMENT_HEAD = """<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -518,34 +551,34 @@ def devis_href(slug="", commune=""):
     q = "&".join(x for x in (f"prestation={slug}" if slug else "", f"commune={quote(commune)}" if commune else "") if x)
     return f"/contact/{'?' + q if q else ''}#demande"
 
+BENTO = [("recherche-de-fuite", "t-big", "Dépannage"), ("debouchage-canalisation", "t-sm", "Dépannage"), ("chauffe-eau", "t-sm", "Dépannage"),
+         ("degat-des-eaux", "t-wide", "Urgence"), ("installation-sanitaire", "t-third", "Travaux"),
+         ("renovation-salle-de-bain", "t-third", "Travaux"), ("assainissement", "t-third", "Travaux")]
+
 def services_section(where="", photo="cles", h2="Prestations de plomberie", commune="", all_link=True):
-    cards = "\n".join(f"""        <article class="card svc span-3">
-          <a class="svc__pic" href="/{s['slug']}/" tabindex="-1" aria-hidden="true">{img("svc-" + s["slug"], cls="", lazy=True)}</a>
-          <h3><a href="/{s['slug']}/">{E(s["nom"])}</a></h3>
-          <p class="svc__prix" data-assumed><strong>{prix_txt(s['slug'])}</strong> TTC · {E(PRIX[s['slug']][1])}</p>
-          <p>{E(s["ligne"])}</p>
-          <div class="svc__btns">
-            <a class="btn btn--primary" href="{devis_href(s['slug'], commune)}">Devis gratuit</a>
-            <a class="btn btn--secondary" href="{TEL}" aria-label="Appeler le {PHONE} pour {E(s['nom'].lower())}">Appeler</a>
+    """Prestations en mosaïque : photo plein cadre, prix en pastille, devis et appel directs."""
+    by = {x["slug"]: x for x in SERVICES}
+    tiles = "\n".join(f"""        <article class="tile {cls}">
+          {img("svc-" + sl, cls="tile__img")}
+          <div class="tile__top"><span class="tile__cat">{cat}</span><span class="tile__prix" data-assumed>dès <strong>{euros(PRIX[sl][0])}</strong></span></div>
+          <div class="tile__body">
+            <h3><a class="tile__link" href="/{sl}/">{E(by[sl]["nom"])}</a></h3>
+            <p>{E(MENU_LINE[sl])}</p>
+            <div class="tile__acts">
+              <a class="btn btn--primary" href="{devis_href(sl, commune)}">Devis gratuit</a>
+              <a class="tile__call" href="{TEL}" aria-label="Appeler le {PHONE} pour {E(by[sl]['nom'].lower())}">{PHONE_ICO}</a>
+              <span class="tile__more" aria-hidden="true">Voir la prestation{ARROW}</span>
+            </div>
           </div>
-        </article>""" for s in SERVICES)
-    urgence = f"""        <article class="card svc svc--urgence span-3">
-          <h3>Une urgence ?</h3>
-          <p>Fuite qui ne s’arrête pas, WC qui déborde, plafond qui coule : appelez, nous vous guidons au téléphone et envoyons le plombier le plus proche.</p>
-          <div class="svc__btns svc__btns--stack">
-            <a class="btn btn--primary" href="{TEL}">Appeler le {PHONE}</a>
-            <a class="btn btn--secondary" href="/urgence-plombier/">Les gestes d’urgence</a>
-          </div>
-        </article>"""
+        </article>""" for sl, cls, cat in BENTO)
     return f"""  <section class="section section--prose" id="services" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head section-head--split">
-        <div><h2 id="services-h">{E(h2)}</h2><p>Choisissez votre problème : chaque prestation a sa page détaillée. Appelez, ou demandez un devis gratuit en une minute.</p></div>
+        <div><h2 id="services-h">{E(h2)}</h2><p>Choisissez votre problème. Devis gratuit en une minute, ou appel direct au {PHONE.replace(' ', '\u00a0')}.</p></div>
         {'<a class="btn btn--secondary" href="/prestations/">Toutes les prestations</a>' if all_link else ''}
       </div>
-      <div class="grid cards-grid">
-{cards}
-{urgence}
+      <div class="bento">
+{tiles}
       </div>
       <p class="prix-note">{PRIX_NOTE}</p>
     </div>
