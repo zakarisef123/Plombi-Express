@@ -226,7 +226,7 @@ HEAD_CSS = """
   .verif__link { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--p-orange-text); text-decoration: underline; text-underline-offset: 3px; }
   /* bloc confiance unique */
   .trust__sub { margin-top: clamp(48px, 6vw, 80px); }
-  .verif__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  .verif__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
   .verif__card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-5); display: grid; gap: var(--s-2); align-content: start; }
   .verif__card h4 { font-size: 17px; font-weight: 600; margin: 0; } .verif__card p { color: var(--muted); font-size: var(--t-small); margin: 0; }
   .verif__card .verif__link { margin-top: var(--s-2); }
@@ -234,7 +234,7 @@ HEAD_CSS = """
   .douteux__list li:nth-child(2) { border-top: 0; padding-top: 4px; }
   .trust__assur { margin-top: clamp(48px, 6vw, 80px); padding-top: var(--s-6); border-top: 1px solid var(--line); }
   .trust__assur-label { font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s-4); }
-  @media (max-width: 1023px) { .verif__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1023px) { .verif__cols { grid-template-columns: 1fr; } }
   @media (max-width: 639px) { .verif__cols, .douteux__list { grid-template-columns: 1fr; } .douteux__list li:nth-child(2) { border-top: 1px solid var(--line); padding-top: 14px; } }
   /* preuves sous les boutons de l’en-tête */
   .hero__proof { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 28px; font-size: 15px; font-weight: 500; color: var(--ink); }
@@ -1092,7 +1092,7 @@ def confiance_block(sid="confiance", douteux=False, assur=True):
     x = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
     non = "\n".join(f'          <li>{x}<span>{E(t)}</span></li>' for t in PROMESSE_NON)
     verif = "\n".join(f"""          <div class="verif__card"><h4>{E(t)}</h4><p>{E(p)}</p>{f'<a class="verif__link" href="{l[1]}" rel="noopener">{E(l[0])}</a>' if l else ""}</div>"""
-                      for t, p, l in (VERIF[0], VERIF[1], VERIF[2], VERIF[4]))
+                      for t, p, l in (VERIF[1], VERIF[2], VERIF[4]))
     bad = ""
     if douteux:
         items = "\n".join(f'            <li>{WARN_ICO}<span>{E(t)}</span></li>' for t in DOUTEUX)
@@ -1360,13 +1360,13 @@ def page_urgence():
     faq = faq_of(secs)
     crumbs = [("Urgence plomberie", "/urgence-plombier/")]
     TOC.clear()
-    prose = prose_sections(secs, {"cycle": ["fuite", "tuyaux"]}, "u")
+    prose = prose_sections(secs, {"cycle": ["svc-debouchage-canalisation", "tuyaux"]}, "u")
     body = (head(f"Plombier en urgence à Nîmes et dans le Gard, 7j/7 | {BRAND}",
                  "Fuite, canalisation éclatée, WC qui déborde, dégât des eaux : les gestes à faire tout de suite et un plombier de votre secteur, 7 jours sur 7 dans le Gard.",
                  "/urgence-plombier/", moment=False, ld={"crumbs": crumbs, "faq": faq}) + nav("/urgence-plombier/") + '<main id="top">\n'
             + hero("Plombier en urgence dans le Gard, 7 jours sur 7",
                    "Une fuite qui ne s’arrête pas, une canalisation éclatée, un WC qui déborde : coupez l’eau, puis appelez. Nous vous guidons au téléphone et envoyons le plombier le plus proche.",
-                   "fuite", "Prix annoncé, même en urgence", crumbs_html(crumbs))
+                   "svc-degat-des-eaux", "Prix annoncé, même en urgence", crumbs_html(crumbs))
             + page_index([("u-1", "4 gestes"), ("u-2", "Votre urgence"), ("u-3", "Intervention"), ("u-4", "Prix"), ("questions", "Questions"), ("demande", "Demande")])
             + prose
             + confiance_block(douteux=True)
