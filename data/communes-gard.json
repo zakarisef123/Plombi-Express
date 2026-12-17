@@ -1,0 +1,2452 @@
+[
+{
+"nom": "Aigaliers",
+"slug": "aigaliers",
+"population": 540,
+"lon": 4.3092,
+"lat": 44.0703
+},
+{
+"nom": "Aigremont",
+"slug": "aigremont",
+"population": 782,
+"lon": 4.1155,
+"lat": 43.9594
+},
+{
+"nom": "Aigues-Mortes",
+"slug": "aigues-mortes",
+"population": 8699,
+"lon": 4.1606,
+"lat": 43.5482
+},
+{
+"nom": "Aigues-Vives",
+"slug": "aigues-vives",
+"population": 3331,
+"lon": 4.193,
+"lat": 43.7343
+},
+{
+"nom": "Aiguèze",
+"slug": "aigueze",
+"population": 212,
+"lon": 4.5184,
+"lat": 44.3124
+},
+{
+"nom": "Aimargues",
+"slug": "aimargues",
+"population": 5705,
+"lon": 4.201,
+"lat": 43.6667
+},
+{
+"nom": "Alès",
+"slug": "ales",
+"population": 46125,
+"lon": 4.0905,
+"lat": 44.125
+},
+{
+"nom": "Allègre-les-Fumades",
+"slug": "allegre-les-fumades",
+"population": 1002,
+"lon": 4.2536,
+"lat": 44.2016
+},
+{
+"nom": "Alzon",
+"slug": "alzon",
+"population": 194,
+"lon": 3.4466,
+"lat": 43.974
+},
+{
+"nom": "Anduze",
+"slug": "anduze",
+"population": 3391,
+"lon": 3.9766,
+"lat": 44.054
+},
+{
+"nom": "Aramon",
+"slug": "aramon",
+"population": 4081,
+"lon": 4.6869,
+"lat": 43.8997
+},
+{
+"nom": "Argilliers",
+"slug": "argilliers",
+"population": 436,
+"lon": 4.49,
+"lat": 43.9819
+},
+{
+"nom": "Arpaillargues-et-Aureillac",
+"slug": "arpaillargues-et-aureillac",
+"population": 1039,
+"lon": 4.3687,
+"lat": 43.9985
+},
+{
+"nom": "Arphy",
+"slug": "arphy",
+"population": 139,
+"lon": 3.5875,
+"lat": 44.0414
+},
+{
+"nom": "Arre",
+"slug": "arre",
+"population": 252,
+"lon": 3.5258,
+"lat": 43.9584
+},
+{
+"nom": "Arrigas",
+"slug": "arrigas",
+"population": 219,
+"lon": 3.4806,
+"lat": 43.9927
+},
+{
+"nom": "Aspères",
+"slug": "asperes",
+"population": 563,
+"lon": 4.0325,
+"lat": 43.8066
+},
+{
+"nom": "Aubais",
+"slug": "aubais",
+"population": 2925,
+"lon": 4.1422,
+"lat": 43.7498
+},
+{
+"nom": "Aubord",
+"slug": "aubord",
+"population": 2253,
+"lon": 4.3162,
+"lat": 43.7533
+},
+{
+"nom": "Aubussargues",
+"slug": "aubussargues",
+"population": 333,
+"lon": 4.3256,
+"lat": 44.011
+},
+{
+"nom": "Aujac",
+"slug": "aujac",
+"population": 147,
+"lon": 4.0169,
+"lat": 44.3559
+},
+{
+"nom": "Aujargues",
+"slug": "aujargues",
+"population": 815,
+"lon": 4.1253,
+"lat": 43.7918
+},
+{
+"nom": "Aulas",
+"slug": "aulas",
+"population": 456,
+"lon": 3.5896,
+"lat": 43.9955
+},
+{
+"nom": "Aumessas",
+"slug": "aumessas",
+"population": 263,
+"lon": 3.5126,
+"lat": 44.0074
+},
+{
+"nom": "Avèze",
+"slug": "aveze",
+"population": 1053,
+"lon": 3.5992,
+"lat": 43.9748
+},
+{
+"nom": "Bagard",
+"slug": "bagard",
+"population": 2605,
+"lon": 4.0422,
+"lat": 44.0684
+},
+{
+"nom": "Bagnols-sur-Cèze",
+"slug": "bagnols-sur-ceze",
+"population": 18112,
+"lon": 4.6244,
+"lat": 44.1622
+},
+{
+"nom": "Barjac",
+"slug": "barjac",
+"population": 1608,
+"lon": 4.3456,
+"lat": 44.3137
+},
+{
+"nom": "Baron",
+"slug": "baron",
+"population": 337,
+"lon": 4.2722,
+"lat": 44.0552
+},
+{
+"nom": "Beaucaire",
+"slug": "beaucaire",
+"population": 15692,
+"lon": 4.5912,
+"lat": 43.7815
+},
+{
+"nom": "Beauvoisin",
+"slug": "beauvoisin",
+"population": 6066,
+"lon": 4.3222,
+"lat": 43.6896
+},
+{
+"nom": "Bellegarde",
+"slug": "bellegarde",
+"population": 8035,
+"lon": 4.4967,
+"lat": 43.7483
+},
+{
+"nom": "Belvézet",
+"slug": "belvezet",
+"population": 250,
+"lon": 4.3545,
+"lat": 44.0904
+},
+{
+"nom": "Bernis",
+"slug": "bernis",
+"population": 3286,
+"lon": 4.2824,
+"lat": 43.7673
+},
+{
+"nom": "Bessèges",
+"slug": "besseges",
+"population": 2606,
+"lon": 4.107,
+"lat": 44.2889
+},
+{
+"nom": "Bez-et-Esparon",
+"slug": "bez-et-esparon",
+"population": 335,
+"lon": 3.5356,
+"lat": 43.9792
+},
+{
+"nom": "Bezouce",
+"slug": "bezouce",
+"population": 2348,
+"lon": 4.5019,
+"lat": 43.8767
+},
+{
+"nom": "Blandas",
+"slug": "blandas",
+"population": 143,
+"lon": 3.5074,
+"lat": 43.921
+},
+{
+"nom": "Blauzac",
+"slug": "blauzac",
+"population": 1234,
+"lon": 4.3727,
+"lat": 43.9667
+},
+{
+"nom": "Boisset-et-Gaujac",
+"slug": "boisset-et-gaujac",
+"population": 2707,
+"lon": 4.0282,
+"lat": 44.0508
+},
+{
+"nom": "Boissières",
+"slug": "boissieres",
+"population": 588,
+"lon": 4.2277,
+"lat": 43.7695
+},
+{
+"nom": "Bonnevaux",
+"slug": "bonnevaux",
+"population": 78,
+"lon": 4.0374,
+"lat": 44.3724
+},
+{
+"nom": "Bordezac",
+"slug": "bordezac",
+"population": 387,
+"lon": 4.0843,
+"lat": 44.3161
+},
+{
+"nom": "Boucoiran-et-Nozières",
+"slug": "boucoiran-et-nozieres",
+"population": 991,
+"lon": 4.1816,
+"lat": 43.9937
+},
+{
+"nom": "Bouillargues",
+"slug": "bouillargues",
+"population": 6070,
+"lon": 4.4345,
+"lat": 43.7989
+},
+{
+"nom": "Bouquet",
+"slug": "bouquet",
+"population": 198,
+"lon": 4.2944,
+"lat": 44.1517
+},
+{
+"nom": "Bourdic",
+"slug": "bourdic",
+"population": 359,
+"lon": 4.3357,
+"lat": 43.9777
+},
+{
+"nom": "Bragassargues",
+"slug": "bragassargues",
+"population": 169,
+"lon": 4.0475,
+"lat": 43.9181
+},
+{
+"nom": "Branoux-les-Taillades",
+"slug": "branoux-les-taillades",
+"population": 1278,
+"lon": 3.9822,
+"lat": 44.2292
+},
+{
+"nom": "Bréau-Mars",
+"slug": "breau-mars",
+"population": 689,
+"lon": 3.5581,
+"lat": 44.0305
+},
+{
+"nom": "Brignon",
+"slug": "brignon",
+"population": 701,
+"lon": 4.2137,
+"lat": 43.9956
+},
+{
+"nom": "Brouzet-lès-Alès",
+"slug": "brouzet-les-ales",
+"population": 670,
+"lon": 4.2533,
+"lat": 44.1338
+},
+{
+"nom": "Brouzet-lès-Quissac",
+"slug": "brouzet-les-quissac",
+"population": 301,
+"lon": 3.9863,
+"lat": 43.863
+},
+{
+"nom": "Cabrières",
+"slug": "cabrieres",
+"population": 1817,
+"lon": 4.4687,
+"lat": 43.9079
+},
+{
+"nom": "Caissargues",
+"slug": "caissargues",
+"population": 4079,
+"lon": 4.3919,
+"lat": 43.7924
+},
+{
+"nom": "Calvisson",
+"slug": "calvisson",
+"population": 6486,
+"lon": 4.189,
+"lat": 43.7853
+},
+{
+"nom": "Campestre-et-Luc",
+"slug": "campestre-et-luc",
+"population": 163,
+"lon": 3.4064,
+"lat": 43.9397
+},
+{
+"nom": "Canaules-et-Argentières",
+"slug": "canaules-et-argentieres",
+"population": 475,
+"lon": 4.0473,
+"lat": 43.9788
+},
+{
+"nom": "Cannes-et-Clairan",
+"slug": "cannes-et-clairan",
+"population": 617,
+"lon": 4.0879,
+"lat": 43.9101
+},
+{
+"nom": "Cardet",
+"slug": "cardet",
+"population": 933,
+"lon": 4.0897,
+"lat": 44.0143
+},
+{
+"nom": "Carnas",
+"slug": "carnas",
+"population": 537,
+"lon": 3.9886,
+"lat": 43.8334
+},
+{
+"nom": "Carsan",
+"slug": "carsan",
+"population": 768,
+"lon": 4.5838,
+"lat": 44.23
+},
+{
+"nom": "Cassagnoles",
+"slug": "cassagnoles",
+"population": 457,
+"lon": 4.1254,
+"lat": 44.019
+},
+{
+"nom": "Castelnau-Valence",
+"slug": "castelnau-valence",
+"population": 469,
+"lon": 4.2407,
+"lat": 44.0076
+},
+{
+"nom": "Castillon-du-Gard",
+"slug": "castillon-du-gard",
+"population": 1695,
+"lon": 4.5599,
+"lat": 43.98
+},
+{
+"nom": "Causse-Bégon",
+"slug": "causse-begon",
+"population": 25,
+"lon": 3.3562,
+"lat": 44.064
+},
+{
+"nom": "Caveirac",
+"slug": "caveirac",
+"population": 4408,
+"lon": 4.2723,
+"lat": 43.8344
+},
+{
+"nom": "Cavillargues",
+"slug": "cavillargues",
+"population": 849,
+"lon": 4.5178,
+"lat": 44.1194
+},
+{
+"nom": "Cendras",
+"slug": "cendras",
+"population": 1599,
+"lon": 4.036,
+"lat": 44.1531
+},
+{
+"nom": "Chambon",
+"slug": "chambon",
+"population": 260,
+"lon": 4.0155,
+"lat": 44.3038
+},
+{
+"nom": "Chamborigaud",
+"slug": "chamborigaud",
+"population": 884,
+"lon": 3.9661,
+"lat": 44.303
+},
+{
+"nom": "Chusclan",
+"slug": "chusclan",
+"population": 980,
+"lon": 4.6902,
+"lat": 44.1549
+},
+{
+"nom": "Clarensac",
+"slug": "clarensac",
+"population": 4386,
+"lon": 4.2251,
+"lat": 43.8357
+},
+{
+"nom": "Codognan",
+"slug": "codognan",
+"population": 2529,
+"lon": 4.2293,
+"lat": 43.7228
+},
+{
+"nom": "Codolet",
+"slug": "codolet",
+"population": 597,
+"lon": 4.7002,
+"lat": 44.1267
+},
+{
+"nom": "Collias",
+"slug": "collias",
+"population": 1095,
+"lon": 4.4719,
+"lat": 43.9493
+},
+{
+"nom": "Collorgues",
+"slug": "collorgues",
+"population": 671,
+"lon": 4.2901,
+"lat": 44.0146
+},
+{
+"nom": "Colognac",
+"slug": "colognac",
+"population": 190,
+"lon": 3.8175,
+"lat": 44.0328
+},
+{
+"nom": "Combas",
+"slug": "combas",
+"population": 780,
+"lon": 4.1158,
+"lat": 43.8597
+},
+{
+"nom": "Comps",
+"slug": "comps",
+"population": 1688,
+"lon": 4.5863,
+"lat": 43.8489
+},
+{
+"nom": "Concoules",
+"slug": "concoules",
+"population": 277,
+"lon": 3.9356,
+"lat": 44.3684
+},
+{
+"nom": "Congénies",
+"slug": "congenies",
+"population": 1617,
+"lon": 4.1583,
+"lat": 43.7752
+},
+{
+"nom": "Connaux",
+"slug": "connaux",
+"population": 1705,
+"lon": 4.6019,
+"lat": 44.0744
+},
+{
+"nom": "Conqueyrac",
+"slug": "conqueyrac",
+"population": 117,
+"lon": 3.9032,
+"lat": 43.9369
+},
+{
+"nom": "Corconne",
+"slug": "corconne",
+"population": 620,
+"lon": 3.9406,
+"lat": 43.874
+},
+{
+"nom": "Cornillon",
+"slug": "cornillon",
+"population": 897,
+"lon": 4.4931,
+"lat": 44.2189
+},
+{
+"nom": "Courry",
+"slug": "courry",
+"population": 281,
+"lon": 4.1622,
+"lat": 44.303
+},
+{
+"nom": "Crespian",
+"slug": "crespian",
+"population": 522,
+"lon": 4.1111,
+"lat": 43.8827
+},
+{
+"nom": "Cros",
+"slug": "cros",
+"population": 265,
+"lon": 3.8204,
+"lat": 44.0021
+},
+{
+"nom": "Cruviers-Lascours",
+"slug": "cruviers-lascours",
+"population": 707,
+"lon": 4.1924,
+"lat": 44.0128
+},
+{
+"nom": "Deaux",
+"slug": "deaux",
+"population": 638,
+"lon": 4.1575,
+"lat": 44.0698
+},
+{
+"nom": "Dions",
+"slug": "dions",
+"population": 527,
+"lon": 4.2924,
+"lat": 43.9248
+},
+{
+"nom": "Domazan",
+"slug": "domazan",
+"population": 960,
+"lon": 4.6557,
+"lat": 43.9402
+},
+{
+"nom": "Domessargues",
+"slug": "domessargues",
+"population": 782,
+"lon": 4.1662,
+"lat": 43.973
+},
+{
+"nom": "Dourbies",
+"slug": "dourbies",
+"population": 177,
+"lon": 3.4956,
+"lat": 44.0664
+},
+{
+"nom": "Durfort-et-Saint-Martin-de-Sossenac",
+"slug": "durfort-et-saint-martin-de-sossenac",
+"population": 756,
+"lon": 3.948,
+"lat": 43.9874
+},
+{
+"nom": "Estézargues",
+"slug": "estezargues",
+"population": 605,
+"lon": 4.6369,
+"lat": 43.956
+},
+{
+"nom": "Euzet",
+"slug": "euzet",
+"population": 510,
+"lon": 4.2372,
+"lat": 44.0736
+},
+{
+"nom": "Flaux",
+"slug": "flaux",
+"population": 336,
+"lon": 4.5114,
+"lat": 44.0126
+},
+{
+"nom": "Foissac",
+"slug": "foissac",
+"population": 445,
+"lon": 4.3,
+"lat": 44.0356
+},
+{
+"nom": "Fons",
+"slug": "fons",
+"population": 1735,
+"lon": 4.1801,
+"lat": 43.9073
+},
+{
+"nom": "Fons-sur-Lussan",
+"slug": "fons-sur-lussan",
+"population": 241,
+"lon": 4.3251,
+"lat": 44.1866
+},
+{
+"nom": "Fontanès",
+"slug": "fontanes",
+"population": 700,
+"lon": 4.0969,
+"lat": 43.8297
+},
+{
+"nom": "Fontarèches",
+"slug": "fontareches",
+"population": 256,
+"lon": 4.4278,
+"lat": 44.1118
+},
+{
+"nom": "Fournès",
+"slug": "fournes",
+"population": 1047,
+"lon": 4.6035,
+"lat": 43.9378
+},
+{
+"nom": "Fourques",
+"slug": "fourques",
+"population": 2680,
+"lon": 4.5459,
+"lat": 43.7105
+},
+{
+"nom": "Fressac",
+"slug": "fressac",
+"population": 163,
+"lon": 3.923,
+"lat": 43.9968
+},
+{
+"nom": "Gagnières",
+"slug": "gagnieres",
+"population": 1102,
+"lon": 4.1175,
+"lat": 44.3157
+},
+{
+"nom": "Gailhan",
+"slug": "gailhan",
+"population": 313,
+"lon": 4.031,
+"lat": 43.8467
+},
+{
+"nom": "Gajan",
+"slug": "gajan",
+"population": 789,
+"lon": 4.2239,
+"lat": 43.8976
+},
+{
+"nom": "Gallargues-le-Montueux",
+"slug": "gallargues-le-montueux",
+"population": 3659,
+"lon": 4.1708,
+"lat": 43.7137
+},
+{
+"nom": "Garons",
+"slug": "garons",
+"population": 5381,
+"lon": 4.4397,
+"lat": 43.7706
+},
+{
+"nom": "Garrigues-Sainte-Eulalie",
+"slug": "garrigues-sainte-eulalie",
+"population": 776,
+"lon": 4.303,
+"lat": 43.991
+},
+{
+"nom": "Gaujac",
+"slug": "gaujac",
+"population": 1129,
+"lon": 4.5744,
+"lat": 44.0755
+},
+{
+"nom": "Générac",
+"slug": "generac",
+"population": 4046,
+"lon": 4.3587,
+"lat": 43.719
+},
+{
+"nom": "Générargues",
+"slug": "generargues",
+"population": 727,
+"lon": 3.9941,
+"lat": 44.0797
+},
+{
+"nom": "Génolhac",
+"slug": "genolhac",
+"population": 815,
+"lon": 3.9481,
+"lat": 44.3391
+},
+{
+"nom": "Goudargues",
+"slug": "goudargues",
+"population": 1125,
+"lon": 4.4366,
+"lat": 44.2099
+},
+{
+"nom": "Issirac",
+"slug": "issirac",
+"population": 321,
+"lon": 4.4747,
+"lat": 44.2704
+},
+{
+"nom": "Jonquières-Saint-Vincent",
+"slug": "jonquieres-saint-vincent",
+"population": 3875,
+"lon": 4.559,
+"lat": 43.8305
+},
+{
+"nom": "Junas",
+"slug": "junas",
+"population": 1343,
+"lon": 4.1204,
+"lat": 43.7589
+},
+{
+"nom": "L'Estréchure",
+"slug": "l-estrechure",
+"population": 151,
+"lon": 3.7852,
+"lat": 44.1016
+},
+{
+"nom": "La Bastide-d'Engras",
+"slug": "la-bastide-d-engras",
+"population": 205,
+"lon": 4.4732,
+"lat": 44.0965
+},
+{
+"nom": "La Bruguière",
+"slug": "la-bruguiere",
+"population": 332,
+"lon": 4.4018,
+"lat": 44.1018
+},
+{
+"nom": "La Cadière-et-Cambo",
+"slug": "la-cadiere-et-cambo",
+"population": 230,
+"lon": 3.8097,
+"lat": 43.9677
+},
+{
+"nom": "La Calmette",
+"slug": "la-calmette",
+"population": 2604,
+"lon": 4.2649,
+"lat": 43.9272
+},
+{
+"nom": "La Capelle-et-Masmolène",
+"slug": "la-capelle-et-masmolene",
+"population": 441,
+"lon": 4.5309,
+"lat": 44.0437
+},
+{
+"nom": "La Grand-Combe",
+"slug": "la-grand-combe",
+"population": 4783,
+"lon": 4.0303,
+"lat": 44.2261
+},
+{
+"nom": "La Roque-sur-Cèze",
+"slug": "la-roque-sur-ceze",
+"population": 172,
+"lon": 4.5201,
+"lat": 44.1932
+},
+{
+"nom": "La Rouvière",
+"slug": "la-rouviere",
+"population": 693,
+"lon": 4.2349,
+"lat": 43.9182
+},
+{
+"nom": "La Vernarède",
+"slug": "la-vernarede",
+"population": 364,
+"lon": 4.0077,
+"lat": 44.284
+},
+{
+"nom": "Lamelouze",
+"slug": "lamelouze",
+"population": 139,
+"lon": 3.9606,
+"lat": 44.1942
+},
+{
+"nom": "Langlade",
+"slug": "langlade",
+"population": 2329,
+"lon": 4.2559,
+"lat": 43.8021
+},
+{
+"nom": "Lanuéjols",
+"slug": "lanuejols",
+"population": 341,
+"lon": 3.3764,
+"lat": 44.124
+},
+{
+"nom": "Lasalle",
+"slug": "lasalle",
+"population": 1202,
+"lon": 3.85,
+"lat": 44.0403
+},
+{
+"nom": "Laudun-l'Ardoise",
+"slug": "laudun-l-ardoise",
+"population": 6835,
+"lon": 4.6615,
+"lat": 44.1051
+},
+{
+"nom": "Laval-Pradel",
+"slug": "laval-pradel",
+"population": 1125,
+"lon": 4.0648,
+"lat": 44.2145
+},
+{
+"nom": "Laval-Saint-Roman",
+"slug": "laval-saint-roman",
+"population": 213,
+"lon": 4.507,
+"lat": 44.3015
+},
+{
+"nom": "Le Cailar",
+"slug": "le-cailar",
+"population": 2578,
+"lon": 4.2417,
+"lat": 43.653
+},
+{
+"nom": "Le Garn",
+"slug": "le-garn",
+"population": 277,
+"lon": 4.4685,
+"lat": 44.3161
+},
+{
+"nom": "Le Grau-du-Roi",
+"slug": "le-grau-du-roi",
+"population": 8588,
+"lon": 4.1704,
+"lat": 43.5149
+},
+{
+"nom": "Le Martinet",
+"slug": "le-martinet",
+"population": 719,
+"lon": 4.0844,
+"lat": 44.2525
+},
+{
+"nom": "Le Pin",
+"slug": "le-pin",
+"population": 474,
+"lon": 4.5353,
+"lat": 44.0901
+},
+{
+"nom": "Le Vigan",
+"slug": "le-vigan",
+"population": 3863,
+"lon": 3.6336,
+"lat": 43.9822
+},
+{
+"nom": "Lecques",
+"slug": "lecques",
+"population": 473,
+"lon": 4.0561,
+"lat": 43.8423
+},
+{
+"nom": "Lédenon",
+"slug": "ledenon",
+"population": 1685,
+"lon": 4.5194,
+"lat": 43.9104
+},
+{
+"nom": "Lédignan",
+"slug": "ledignan",
+"population": 1516,
+"lon": 4.1112,
+"lat": 43.9884
+},
+{
+"nom": "Les Angles",
+"slug": "les-angles",
+"population": 8908,
+"lon": 4.7563,
+"lat": 43.9414
+},
+{
+"nom": "Les Mages",
+"slug": "les-mages",
+"population": 2106,
+"lon": 4.1787,
+"lat": 44.2272
+},
+{
+"nom": "Les Plans",
+"slug": "les-plans",
+"population": 292,
+"lon": 4.2103,
+"lat": 44.1416
+},
+{
+"nom": "Les Plantiers",
+"slug": "les-plantiers",
+"population": 228,
+"lon": 3.7063,
+"lat": 44.1055
+},
+{
+"nom": "Les Salles-du-Gardon",
+"slug": "les-salles-du-gardon",
+"population": 2395,
+"lon": 4.0155,
+"lat": 44.1903
+},
+{
+"nom": "Lézan",
+"slug": "lezan",
+"population": 1561,
+"lon": 4.0522,
+"lat": 44.0119
+},
+{
+"nom": "Liouc",
+"slug": "liouc",
+"population": 330,
+"lon": 3.9833,
+"lat": 43.8896
+},
+{
+"nom": "Lirac",
+"slug": "lirac",
+"population": 955,
+"lon": 4.6796,
+"lat": 44.0321
+},
+{
+"nom": "Logrian-Florian",
+"slug": "logrian-florian",
+"population": 270,
+"lon": 4.0221,
+"lat": 43.9483
+},
+{
+"nom": "Lussan",
+"slug": "lussan",
+"population": 545,
+"lon": 4.3712,
+"lat": 44.1663
+},
+{
+"nom": "Malons-et-Elze",
+"slug": "malons-et-elze",
+"population": 111,
+"lon": 4.0197,
+"lat": 44.4221
+},
+{
+"nom": "Mandagout",
+"slug": "mandagout",
+"population": 368,
+"lon": 3.6275,
+"lat": 44.0257
+},
+{
+"nom": "Manduel",
+"slug": "manduel",
+"population": 7044,
+"lon": 4.4962,
+"lat": 43.8084
+},
+{
+"nom": "Marguerittes",
+"slug": "marguerittes",
+"population": 8346,
+"lon": 4.4594,
+"lat": 43.8661
+},
+{
+"nom": "Martignargues",
+"slug": "martignargues",
+"population": 439,
+"lon": 4.1807,
+"lat": 44.041
+},
+{
+"nom": "Maruéjols-lès-Gardon",
+"slug": "maruejols-les-gardon",
+"population": 259,
+"lon": 4.1346,
+"lat": 44.0064
+},
+{
+"nom": "Massanes",
+"slug": "massanes",
+"population": 184,
+"lon": 4.1103,
+"lat": 44.023
+},
+{
+"nom": "Massillargues-Attuech",
+"slug": "massillargues-attuech",
+"population": 672,
+"lon": 4.0221,
+"lat": 44.0161
+},
+{
+"nom": "Mauressargues",
+"slug": "mauressargues",
+"population": 188,
+"lon": 4.1625,
+"lat": 43.9547
+},
+{
+"nom": "Méjannes-le-Clap",
+"slug": "mejannes-le-clap",
+"population": 733,
+"lon": 4.3602,
+"lat": 44.233
+},
+{
+"nom": "Méjannes-lès-Alès",
+"slug": "mejannes-les-ales",
+"population": 1243,
+"lon": 4.1519,
+"lat": 44.1015
+},
+{
+"nom": "Meynes",
+"slug": "meynes",
+"population": 2597,
+"lon": 4.5524,
+"lat": 43.8765
+},
+{
+"nom": "Meyrannes",
+"slug": "meyrannes",
+"population": 792,
+"lon": 4.1611,
+"lat": 44.2766
+},
+{
+"nom": "Mialet",
+"slug": "mialet",
+"population": 628,
+"lon": 3.9345,
+"lat": 44.1225
+},
+{
+"nom": "Milhaud",
+"slug": "milhaud",
+"population": 6297,
+"lon": 4.3081,
+"lat": 43.7831
+},
+{
+"nom": "Molières-Cavaillac",
+"slug": "molieres-cavaillac",
+"population": 905,
+"lon": 3.5708,
+"lat": 43.972
+},
+{
+"nom": "Molières-sur-Cèze",
+"slug": "molieres-sur-ceze",
+"population": 1176,
+"lon": 4.1534,
+"lat": 44.2617
+},
+{
+"nom": "Monoblet",
+"slug": "monoblet",
+"population": 787,
+"lon": 3.8814,
+"lat": 43.9971
+},
+{
+"nom": "Mons",
+"slug": "mons",
+"population": 1813,
+"lon": 4.178,
+"lat": 44.122
+},
+{
+"nom": "Montagnac",
+"slug": "montagnac",
+"population": 249,
+"lon": 4.1503,
+"lat": 43.9366
+},
+{
+"nom": "Montaren-et-Saint-Médiers",
+"slug": "montaren-et-saint-mediers",
+"population": 1397,
+"lon": 4.383,
+"lat": 44.0449
+},
+{
+"nom": "Montclus",
+"slug": "montclus",
+"population": 179,
+"lon": 4.4189,
+"lat": 44.2664
+},
+{
+"nom": "Montdardier",
+"slug": "montdardier",
+"population": 209,
+"lon": 3.5791,
+"lat": 43.9292
+},
+{
+"nom": "Monteils",
+"slug": "monteils",
+"population": 692,
+"lon": 4.1823,
+"lat": 44.0877
+},
+{
+"nom": "Montfaucon",
+"slug": "montfaucon",
+"population": 1540,
+"lon": 4.7348,
+"lat": 44.0765
+},
+{
+"nom": "Montfrin",
+"slug": "montfrin",
+"population": 3122,
+"lon": 4.5869,
+"lat": 43.8769
+},
+{
+"nom": "Montignargues",
+"slug": "montignargues",
+"population": 556,
+"lon": 4.205,
+"lat": 43.9322
+},
+{
+"nom": "Montmirat",
+"slug": "montmirat",
+"population": 469,
+"lon": 4.121,
+"lat": 43.9062
+},
+{
+"nom": "Montpezat",
+"slug": "montpezat",
+"population": 1402,
+"lon": 4.162,
+"lat": 43.8575
+},
+{
+"nom": "Moulézan",
+"slug": "moulezan",
+"population": 637,
+"lon": 4.1307,
+"lat": 43.9261
+},
+{
+"nom": "Moussac",
+"slug": "moussac",
+"population": 1564,
+"lon": 4.2342,
+"lat": 43.9789
+},
+{
+"nom": "Mus",
+"slug": "mus",
+"population": 1646,
+"lon": 4.203,
+"lat": 43.737
+},
+{
+"nom": "Nages-et-Solorgues",
+"slug": "nages-et-solorgues",
+"population": 2212,
+"lon": 4.2347,
+"lat": 43.7857
+},
+{
+"nom": "Navacelles",
+"slug": "navacelles",
+"population": 317,
+"lon": 4.2338,
+"lat": 44.1645
+},
+{
+"nom": "Ners",
+"slug": "ners",
+"population": 830,
+"lon": 4.1591,
+"lat": 44.0245
+},
+{
+"nom": "Nîmes",
+"slug": "nimes",
+"population": 151839,
+"lon": 4.3429,
+"lat": 43.8322
+},
+{
+"nom": "Orsan",
+"slug": "orsan",
+"population": 1190,
+"lon": 4.6626,
+"lat": 44.1371
+},
+{
+"nom": "Orthoux-Sérignac-Quilhan",
+"slug": "orthoux-serignac-quilhan",
+"population": 440,
+"lon": 4.0392,
+"lat": 43.8838
+},
+{
+"nom": "Parignargues",
+"slug": "parignargues",
+"population": 629,
+"lon": 4.2129,
+"lat": 43.8679
+},
+{
+"nom": "Peyremale",
+"slug": "peyremale",
+"population": 272,
+"lon": 4.0581,
+"lat": 44.2989
+},
+{
+"nom": "Peyrolles-en-Cévennes",
+"slug": "peyrolles-en-cevennes",
+"population": 30,
+"lon": 3.8279,
+"lat": 44.1065
+},
+{
+"nom": "Pommiers",
+"slug": "pommiers",
+"population": 58,
+"lon": 3.622,
+"lat": 43.9492
+},
+{
+"nom": "Pompignan",
+"slug": "pompignan",
+"population": 908,
+"lon": 3.8659,
+"lat": 43.8966
+},
+{
+"nom": "Pont-Saint-Esprit",
+"slug": "pont-saint-esprit",
+"population": 10958,
+"lon": 4.6422,
+"lat": 44.2518
+},
+{
+"nom": "Ponteils-et-Brésis",
+"slug": "ponteils-et-bresis",
+"population": 365,
+"lon": 3.96,
+"lat": 44.4026
+},
+{
+"nom": "Portes",
+"slug": "portes",
+"population": 320,
+"lon": 4.0328,
+"lat": 44.2629
+},
+{
+"nom": "Potelières",
+"slug": "potelieres",
+"population": 363,
+"lon": 4.2256,
+"lat": 44.2226
+},
+{
+"nom": "Pougnadoresse",
+"slug": "pougnadoresse",
+"population": 271,
+"lon": 4.5098,
+"lat": 44.0912
+},
+{
+"nom": "Poulx",
+"slug": "poulx",
+"population": 4348,
+"lon": 4.422,
+"lat": 43.9142
+},
+{
+"nom": "Pouzilhac",
+"slug": "pouzilhac",
+"population": 756,
+"lon": 4.5831,
+"lat": 44.042
+},
+{
+"nom": "Puechredon",
+"slug": "puechredon",
+"population": 49,
+"lon": 4.055,
+"lat": 43.9434
+},
+{
+"nom": "Pujaut",
+"slug": "pujaut",
+"population": 3982,
+"lon": 4.7645,
+"lat": 44.0002
+},
+{
+"nom": "Quissac",
+"slug": "quissac",
+"population": 3528,
+"lon": 3.9985,
+"lat": 43.9213
+},
+{
+"nom": "Redessan",
+"slug": "redessan",
+"population": 4211,
+"lon": 4.5113,
+"lat": 43.8298
+},
+{
+"nom": "Remoulins",
+"slug": "remoulins",
+"population": 2278,
+"lon": 4.5629,
+"lat": 43.9384
+},
+{
+"nom": "Revens",
+"slug": "revens",
+"population": 37,
+"lon": 3.3068,
+"lat": 44.0914
+},
+{
+"nom": "Ribaute-les-Tavernes",
+"slug": "ribaute-les-tavernes",
+"population": 2040,
+"lon": 4.09,
+"lat": 44.0434
+},
+{
+"nom": "Rivières",
+"slug": "rivieres",
+"population": 417,
+"lon": 4.2859,
+"lat": 44.2167
+},
+{
+"nom": "Robiac-Rochessadoule",
+"slug": "robiac-rochessadoule",
+"population": 832,
+"lon": 4.0931,
+"lat": 44.2672
+},
+{
+"nom": "Rochefort-du-Gard",
+"slug": "rochefort-du-gard",
+"population": 8117,
+"lon": 4.682,
+"lat": 43.9841
+},
+{
+"nom": "Rochegude",
+"slug": "rochegude",
+"population": 243,
+"lon": 4.2837,
+"lat": 44.2388
+},
+{
+"nom": "Rodilhan",
+"slug": "rodilhan",
+"population": 2799,
+"lon": 4.4333,
+"lat": 43.8253
+},
+{
+"nom": "Rogues",
+"slug": "rogues",
+"population": 83,
+"lon": 3.5603,
+"lat": 43.8781
+},
+{
+"nom": "Roquedur",
+"slug": "roquedur",
+"population": 266,
+"lon": 3.662,
+"lat": 43.976
+},
+{
+"nom": "Roquemaure",
+"slug": "roquemaure",
+"population": 5529,
+"lon": 4.7598,
+"lat": 44.0443
+},
+{
+"nom": "Rousson",
+"slug": "rousson",
+"population": 4456,
+"lon": 4.1526,
+"lat": 44.1956
+},
+{
+"nom": "Sabran",
+"slug": "sabran",
+"population": 1591,
+"lon": 4.5467,
+"lat": 44.1531
+},
+{
+"nom": "Saint-Alexandre",
+"slug": "saint-alexandre",
+"population": 1245,
+"lon": 4.6373,
+"lat": 44.224
+},
+{
+"nom": "Saint-Ambroix",
+"slug": "saint-ambroix",
+"population": 3445,
+"lon": 4.1913,
+"lat": 44.2489
+},
+{
+"nom": "Saint-André-d'Olérargues",
+"slug": "saint-andre-d-olerargues",
+"population": 443,
+"lon": 4.4988,
+"lat": 44.1644
+},
+{
+"nom": "Saint-André-de-Majencoules",
+"slug": "saint-andre-de-majencoules",
+"population": 599,
+"lon": 3.6846,
+"lat": 44.0245
+},
+{
+"nom": "Saint-André-de-Roquepertuis",
+"slug": "saint-andre-de-roquepertuis",
+"population": 562,
+"lon": 4.4448,
+"lat": 44.2382
+},
+{
+"nom": "Saint-André-de-Valborgne",
+"slug": "saint-andre-de-valborgne",
+"population": 366,
+"lon": 3.6998,
+"lat": 44.15
+},
+{
+"nom": "Saint-Bauzély",
+"slug": "saint-bauzely",
+"population": 678,
+"lon": 4.1933,
+"lat": 43.9215
+},
+{
+"nom": "Saint-Bénézet",
+"slug": "saint-benezet",
+"population": 290,
+"lon": 4.1348,
+"lat": 43.9903
+},
+{
+"nom": "Saint-Bonnet-de-Salendrinque",
+"slug": "saint-bonnet-de-salendrinque",
+"population": 129,
+"lon": 3.8735,
+"lat": 44.0364
+},
+{
+"nom": "Saint-Bonnet-du-Gard",
+"slug": "saint-bonnet-du-gard",
+"population": 798,
+"lon": 4.5403,
+"lat": 43.9267
+},
+{
+"nom": "Saint-Brès",
+"slug": "saint-bres",
+"population": 702,
+"lon": 4.2,
+"lat": 44.2829
+},
+{
+"nom": "Saint-Bresson",
+"slug": "saint-bresson",
+"population": 73,
+"lon": 3.6447,
+"lat": 43.956
+},
+{
+"nom": "Saint-Césaire-de-Gauzignan",
+"slug": "saint-cesaire-de-gauzignan",
+"population": 391,
+"lon": 4.2019,
+"lat": 44.036
+},
+{
+"nom": "Saint-Chaptes",
+"slug": "saint-chaptes",
+"population": 2055,
+"lon": 4.2773,
+"lat": 43.9677
+},
+{
+"nom": "Saint-Christol-de-Rodières",
+"slug": "saint-christol-de-rodieres",
+"population": 160,
+"lon": 4.5172,
+"lat": 44.2605
+},
+{
+"nom": "Saint-Christol-lez-Alès",
+"slug": "saint-christol-lez-ales",
+"population": 7310,
+"lon": 4.0682,
+"lat": 44.083
+},
+{
+"nom": "Saint-Clément",
+"slug": "saint-clement",
+"population": 364,
+"lon": 4.0267,
+"lat": 43.828
+},
+{
+"nom": "Saint-Côme-et-Maruéjols",
+"slug": "saint-come-et-maruejols",
+"population": 798,
+"lon": 4.1866,
+"lat": 43.833
+},
+{
+"nom": "Saint-Denis",
+"slug": "saint-denis",
+"population": 296,
+"lon": 4.2475,
+"lat": 44.2359
+},
+{
+"nom": "Saint-Dézéry",
+"slug": "saint-dezery",
+"population": 457,
+"lon": 4.2653,
+"lat": 43.9978
+},
+{
+"nom": "Saint-Dionisy",
+"slug": "saint-dionisy",
+"population": 1058,
+"lon": 4.2232,
+"lat": 43.8056
+},
+{
+"nom": "Saint-Étienne-de-l'Olm",
+"slug": "saint-etienne-de-l-olm",
+"population": 379,
+"lon": 4.1829,
+"lat": 44.0619
+},
+{
+"nom": "Saint-Étienne-des-Sorts",
+"slug": "saint-etienne-des-sorts",
+"population": 545,
+"lon": 4.6999,
+"lat": 44.18
+},
+{
+"nom": "Saint-Félix-de-Pallières",
+"slug": "saint-felix-de-pallieres",
+"population": 194,
+"lon": 3.9238,
+"lat": 44.0253
+},
+{
+"nom": "Saint-Florent-sur-Auzonnet",
+"slug": "saint-florent-sur-auzonnet",
+"population": 1218,
+"lon": 4.1067,
+"lat": 44.24
+},
+{
+"nom": "Saint-Geniès-de-Comolas",
+"slug": "saint-genies-de-comolas",
+"population": 2014,
+"lon": 4.7299,
+"lat": 44.0679
+},
+{
+"nom": "Saint-Geniès-de-Malgoirès",
+"slug": "saint-genies-de-malgoires",
+"population": 3225,
+"lon": 4.214,
+"lat": 43.9477
+},
+{
+"nom": "Saint-Gervais",
+"slug": "saint-gervais",
+"population": 801,
+"lon": 4.5786,
+"lat": 44.1949
+},
+{
+"nom": "Saint-Gervasy",
+"slug": "saint-gervasy",
+"population": 1984,
+"lon": 4.4679,
+"lat": 43.8715
+},
+{
+"nom": "Saint-Gilles",
+"slug": "saint-gilles",
+"population": 14734,
+"lon": 4.4128,
+"lat": 43.6606
+},
+{
+"nom": "Saint-Hilaire-d'Ozilhan",
+"slug": "saint-hilaire-d-ozilhan",
+"population": 1106,
+"lon": 4.603,
+"lat": 43.9704
+},
+{
+"nom": "Saint-Hilaire-de-Brethmas",
+"slug": "saint-hilaire-de-brethmas",
+"population": 4670,
+"lon": 4.1229,
+"lat": 44.0941
+},
+{
+"nom": "Saint-Hippolyte-de-Caton",
+"slug": "saint-hippolyte-de-caton",
+"population": 284,
+"lon": 4.1995,
+"lat": 44.0727
+},
+{
+"nom": "Saint-Hippolyte-de-Montaigu",
+"slug": "saint-hippolyte-de-montaigu",
+"population": 246,
+"lon": 4.494,
+"lat": 44.0334
+},
+{
+"nom": "Saint-Hippolyte-du-Fort",
+"slug": "saint-hippolyte-du-fort",
+"population": 3737,
+"lon": 3.8544,
+"lat": 43.9514
+},
+{
+"nom": "Saint-Jean-de-Ceyrargues",
+"slug": "saint-jean-de-ceyrargues",
+"population": 168,
+"lon": 4.2272,
+"lat": 44.0547
+},
+{
+"nom": "Saint-Jean-de-Crieulon",
+"slug": "saint-jean-de-crieulon",
+"population": 264,
+"lon": 4.0013,
+"lat": 43.9672
+},
+{
+"nom": "Saint-Jean-de-Maruéjols-et-Avéjan",
+"slug": "saint-jean-de-maruejols-et-avejan",
+"population": 889,
+"lon": 4.2968,
+"lat": 44.2665
+},
+{
+"nom": "Saint-Jean-de-Serres",
+"slug": "saint-jean-de-serres",
+"population": 542,
+"lon": 4.0747,
+"lat": 43.9897
+},
+{
+"nom": "Saint-Jean-de-Valériscle",
+"slug": "saint-jean-de-valeriscle",
+"population": 589,
+"lon": 4.1384,
+"lat": 44.2328
+},
+{
+"nom": "Saint-Jean-du-Gard",
+"slug": "saint-jean-du-gard",
+"population": 2586,
+"lon": 3.8796,
+"lat": 44.1098
+},
+{
+"nom": "Saint-Jean-du-Pin",
+"slug": "saint-jean-du-pin",
+"population": 1508,
+"lon": 4.0353,
+"lat": 44.1127
+},
+{
+"nom": "Saint-Julien-de-Cassagnas",
+"slug": "saint-julien-de-cassagnas",
+"population": 734,
+"lon": 4.2029,
+"lat": 44.2115
+},
+{
+"nom": "Saint-Julien-de-la-Nef",
+"slug": "saint-julien-de-la-nef",
+"population": 143,
+"lon": 3.6837,
+"lat": 43.9631
+},
+{
+"nom": "Saint-Julien-de-Peyrolas",
+"slug": "saint-julien-de-peyrolas",
+"population": 1531,
+"lon": 4.5703,
+"lat": 44.2826
+},
+{
+"nom": "Saint-Julien-les-Rosiers",
+"slug": "saint-julien-les-rosiers",
+"population": 3533,
+"lon": 4.0986,
+"lat": 44.1934
+},
+{
+"nom": "Saint-Just-et-Vacquières",
+"slug": "saint-just-et-vacquieres",
+"population": 325,
+"lon": 4.2363,
+"lat": 44.1009
+},
+{
+"nom": "Saint-Laurent-d'Aigouze",
+"slug": "saint-laurent-d-aigouze",
+"population": 3690,
+"lon": 4.237,
+"lat": 43.5766
+},
+{
+"nom": "Saint-Laurent-de-Carnols",
+"slug": "saint-laurent-de-carnols",
+"population": 553,
+"lon": 4.5338,
+"lat": 44.2238
+},
+{
+"nom": "Saint-Laurent-des-Arbres",
+"slug": "saint-laurent-des-arbres",
+"population": 2996,
+"lon": 4.6885,
+"lat": 44.0522
+},
+{
+"nom": "Saint-Laurent-la-Vernède",
+"slug": "saint-laurent-la-vernede",
+"population": 709,
+"lon": 4.4643,
+"lat": 44.106
+},
+{
+"nom": "Saint-Laurent-le-Minier",
+"slug": "saint-laurent-le-minier",
+"population": 372,
+"lon": 3.6531,
+"lat": 43.9214
+},
+{
+"nom": "Saint-Mamert-du-Gard",
+"slug": "saint-mamert-du-gard",
+"population": 1604,
+"lon": 4.1763,
+"lat": 43.8835
+},
+{
+"nom": "Saint-Marcel-de-Careiret",
+"slug": "saint-marcel-de-careiret",
+"population": 870,
+"lon": 4.4871,
+"lat": 44.1434
+},
+{
+"nom": "Saint-Martial",
+"slug": "saint-martial",
+"population": 177,
+"lon": 3.7474,
+"lat": 44.0388
+},
+{
+"nom": "Saint-Martin-de-Valgalgues",
+"slug": "saint-martin-de-valgalgues",
+"population": 4840,
+"lon": 4.0797,
+"lat": 44.1648
+},
+{
+"nom": "Saint-Maurice-de-Cazevieille",
+"slug": "saint-maurice-de-cazevieille",
+"population": 753,
+"lon": 4.2425,
+"lat": 44.0388
+},
+{
+"nom": "Saint-Maximin",
+"slug": "saint-maximin",
+"population": 798,
+"lon": 4.4565,
+"lat": 43.9874
+},
+{
+"nom": "Saint-Michel-d'Euzet",
+"slug": "saint-michel-d-euzet",
+"population": 746,
+"lon": 4.5567,
+"lat": 44.2103
+},
+{
+"nom": "Saint-Nazaire",
+"slug": "saint-nazaire",
+"population": 1312,
+"lon": 4.6196,
+"lat": 44.1997
+},
+{
+"nom": "Saint-Nazaire-des-Gardies",
+"slug": "saint-nazaire-des-gardies",
+"population": 80,
+"lon": 4.0142,
+"lat": 43.9806
+},
+{
+"nom": "Saint-Paul-la-Coste",
+"slug": "saint-paul-la-coste",
+"population": 324,
+"lon": 3.9683,
+"lat": 44.1536
+},
+{
+"nom": "Saint-Paul-les-Fonts",
+"slug": "saint-paul-les-fonts",
+"population": 1056,
+"lon": 4.6188,
+"lat": 44.0706
+},
+{
+"nom": "Saint-Paulet-de-Caisson",
+"slug": "saint-paulet-de-caisson",
+"population": 1887,
+"lon": 4.5827,
+"lat": 44.265
+},
+{
+"nom": "Saint-Pons-la-Calm",
+"slug": "saint-pons-la-calm",
+"population": 501,
+"lon": 4.5564,
+"lat": 44.0952
+},
+{
+"nom": "Saint-Privat-de-Champclos",
+"slug": "saint-privat-de-champclos",
+"population": 324,
+"lon": 4.3563,
+"lat": 44.2741
+},
+{
+"nom": "Saint-Privat-des-Vieux",
+"slug": "saint-privat-des-vieux",
+"population": 5703,
+"lon": 4.1297,
+"lat": 44.1411
+},
+{
+"nom": "Saint-Quentin-la-Poterie",
+"slug": "saint-quentin-la-poterie",
+"population": 3173,
+"lon": 4.441,
+"lat": 44.0582
+},
+{
+"nom": "Saint-Roman-de-Codières",
+"slug": "saint-roman-de-codieres",
+"population": 166,
+"lon": 3.7766,
+"lat": 44.0145
+},
+{
+"nom": "Saint-Sauveur-Camprieu",
+"slug": "saint-sauveur-camprieu",
+"population": 207,
+"lon": 3.485,
+"lat": 44.1053
+},
+{
+"nom": "Saint-Sébastien-d'Aigrefeuille",
+"slug": "saint-sebastien-d-aigrefeuille",
+"population": 513,
+"lon": 3.9915,
+"lat": 44.1166
+},
+{
+"nom": "Saint-Siffret",
+"slug": "saint-siffret",
+"population": 1126,
+"lon": 4.4677,
+"lat": 44.0148
+},
+{
+"nom": "Saint-Théodorit",
+"slug": "saint-theodorit",
+"population": 553,
+"lon": 4.0846,
+"lat": 43.9432
+},
+{
+"nom": "Saint-Victor-de-Malcap",
+"slug": "saint-victor-de-malcap",
+"population": 819,
+"lon": 4.2307,
+"lat": 44.2544
+},
+{
+"nom": "Saint-Victor-des-Oules",
+"slug": "saint-victor-des-oules",
+"population": 301,
+"lon": 4.4832,
+"lat": 44.0433
+},
+{
+"nom": "Saint-Victor-la-Coste",
+"slug": "saint-victor-la-coste",
+"population": 2233,
+"lon": 4.6436,
+"lat": 44.052
+},
+{
+"nom": "Sainte-Anastasie",
+"slug": "sainte-anastasie",
+"population": 1738,
+"lon": 4.3477,
+"lat": 43.9312
+},
+{
+"nom": "Sainte-Cécile-d'Andorge",
+"slug": "sainte-cecile-d-andorge",
+"population": 525,
+"lon": 3.9763,
+"lat": 44.2574
+},
+{
+"nom": "Sainte-Croix-de-Caderle",
+"slug": "sainte-croix-de-caderle",
+"population": 97,
+"lon": 3.8675,
+"lat": 44.0666
+},
+{
+"nom": "Salazac",
+"slug": "salazac",
+"population": 229,
+"lon": 4.5373,
+"lat": 44.2587
+},
+{
+"nom": "Salindres",
+"slug": "salindres",
+"population": 3648,
+"lon": 4.1617,
+"lat": 44.1617
+},
+{
+"nom": "Salinelles",
+"slug": "salinelles",
+"population": 585,
+"lon": 4.0634,
+"lat": 43.8095
+},
+{
+"nom": "Sanilhac-Sagriès",
+"slug": "sanilhac-sagries",
+"population": 842,
+"lon": 4.419,
+"lat": 43.9583
+},
+{
+"nom": "Sardan",
+"slug": "sardan",
+"population": 347,
+"lon": 4.0335,
+"lat": 43.8657
+},
+{
+"nom": "Saumane",
+"slug": "saumane",
+"population": 303,
+"lon": 3.7693,
+"lat": 44.1178
+},
+{
+"nom": "Sauve",
+"slug": "sauve",
+"population": 1988,
+"lon": 3.9626,
+"lat": 43.9354
+},
+{
+"nom": "Sauveterre",
+"slug": "sauveterre",
+"population": 2025,
+"lon": 4.8036,
+"lat": 44.0178
+},
+{
+"nom": "Sauzet",
+"slug": "sauzet",
+"population": 853,
+"lon": 4.2195,
+"lat": 43.9632
+},
+{
+"nom": "Savignargues",
+"slug": "savignargues",
+"population": 238,
+"lon": 4.0807,
+"lat": 43.967
+},
+{
+"nom": "Saze",
+"slug": "saze",
+"population": 2096,
+"lon": 4.6962,
+"lat": 43.9464
+},
+{
+"nom": "Sénéchas",
+"slug": "senechas",
+"population": 247,
+"lon": 4.0126,
+"lat": 44.3393
+},
+{
+"nom": "Sernhac",
+"slug": "sernhac",
+"population": 1819,
+"lon": 4.5575,
+"lat": 43.9167
+},
+{
+"nom": "Servas",
+"slug": "servas",
+"population": 219,
+"lon": 4.1893,
+"lat": 44.1564
+},
+{
+"nom": "Serviers-et-Labaume",
+"slug": "serviers-et-labaume",
+"population": 590,
+"lon": 4.3377,
+"lat": 44.0409
+},
+{
+"nom": "Seynes",
+"slug": "seynes",
+"population": 180,
+"lon": 4.2894,
+"lat": 44.1134
+},
+{
+"nom": "Sommières",
+"slug": "sommieres",
+"population": 5073,
+"lon": 4.0812,
+"lat": 43.7706
+},
+{
+"nom": "Soudorgues",
+"slug": "soudorgues",
+"population": 269,
+"lon": 3.8043,
+"lat": 44.0698
+},
+{
+"nom": "Soustelle",
+"slug": "soustelle",
+"population": 119,
+"lon": 3.9961,
+"lat": 44.1689
+},
+{
+"nom": "Souvignargues",
+"slug": "souvignargues",
+"population": 957,
+"lon": 4.131,
+"lat": 43.8208
+},
+{
+"nom": "Sumène",
+"slug": "sumene",
+"population": 1222,
+"lon": 3.7407,
+"lat": 43.9903
+},
+{
+"nom": "Tavel",
+"slug": "tavel",
+"population": 2083,
+"lon": 4.6872,
+"lat": 44.0086
+},
+{
+"nom": "Tharaux",
+"slug": "tharaux",
+"population": 43,
+"lon": 4.3221,
+"lat": 44.2406
+},
+{
+"nom": "Théziers",
+"slug": "theziers",
+"population": 1087,
+"lon": 4.6283,
+"lat": 43.9048
+},
+{
+"nom": "Thoiras-Corbès",
+"slug": "thoiras-corbes",
+"population": 607,
+"lon": 3.9248,
+"lat": 44.0646
+},
+{
+"nom": "Tornac",
+"slug": "tornac",
+"population": 945,
+"lon": 3.9808,
+"lat": 44.016
+},
+{
+"nom": "Tresques",
+"slug": "tresques",
+"population": 1829,
+"lon": 4.5958,
+"lat": 44.1166
+},
+{
+"nom": "Trèves",
+"slug": "treves",
+"population": 116,
+"lon": 3.3869,
+"lat": 44.0622
+},
+{
+"nom": "Uchaud",
+"slug": "uchaud",
+"population": 4879,
+"lon": 4.2675,
+"lat": 43.7596
+},
+{
+"nom": "Uzès",
+"slug": "uzes",
+"population": 8519,
+"lon": 4.416,
+"lat": 44.0289
+},
+{
+"nom": "Vabres",
+"slug": "vabres",
+"population": 139,
+"lon": 3.8849,
+"lat": 44.0271
+},
+{
+"nom": "Val-d'Aigoual",
+"slug": "val-d-aigoual",
+"population": 1412,
+"lon": 3.6272,
+"lat": 44.081
+},
+{
+"nom": "Vallabrègues",
+"slug": "vallabregues",
+"population": 1375,
+"lon": 4.6367,
+"lat": 43.8616
+},
+{
+"nom": "Vallabrix",
+"slug": "vallabrix",
+"population": 414,
+"lon": 4.4851,
+"lat": 44.0647
+},
+{
+"nom": "Vallérargues",
+"slug": "vallerargues",
+"population": 132,
+"lon": 4.3608,
+"lat": 44.1257
+},
+{
+"nom": "Valliguières",
+"slug": "valliguieres",
+"population": 653,
+"lon": 4.5884,
+"lat": 44.0088
+},
+{
+"nom": "Vauvert",
+"slug": "vauvert",
+"population": 11671,
+"lon": 4.3103,
+"lat": 43.626
+},
+{
+"nom": "Vénéjan",
+"slug": "venejan",
+"population": 1260,
+"lon": 4.6726,
+"lat": 44.1961
+},
+{
+"nom": "Verfeuil",
+"slug": "verfeuil",
+"population": 591,
+"lon": 4.4568,
+"lat": 44.1635
+},
+{
+"nom": "Vergèze",
+"slug": "vergeze",
+"population": 5788,
+"lon": 4.2332,
+"lat": 43.7341
+},
+{
+"nom": "Vers-Pont-du-Gard",
+"slug": "vers-pont-du-gard",
+"population": 1786,
+"lon": 4.5175,
+"lat": 43.9697
+},
+{
+"nom": "Vestric-et-Candiac",
+"slug": "vestric-et-candiac",
+"population": 1354,
+"lon": 4.2641,
+"lat": 43.7419
+},
+{
+"nom": "Vézénobres",
+"slug": "vezenobres",
+"population": 1865,
+"lon": 4.1368,
+"lat": 44.052
+},
+{
+"nom": "Vic-le-Fesq",
+"slug": "vic-le-fesq",
+"population": 592,
+"lon": 4.0813,
+"lat": 43.8704
+},
+{
+"nom": "Villeneuve-lès-Avignon",
+"slug": "villeneuve-les-avignon",
+"population": 13148,
+"lon": 4.792,
+"lat": 43.9776
+},
+{
+"nom": "Villevieille",
+"slug": "villevieille",
+"population": 1889,
+"lon": 4.1064,
+"lat": 43.7947
+},
+{
+"nom": "Vissec",
+"slug": "vissec",
+"population": 68,
+"lon": 3.4582,
+"lat": 43.898
+}
+]
