@@ -335,7 +335,13 @@ HEAD_CSS = """
   .qa__ico::before, .qa__ico::after { content: ""; position: absolute; left: 8px; right: 8px; top: 13px; height: 1.6px; background: currentColor; transition: transform .2s; }
   .qa__ico::after { transform: rotate(90deg); } .qa[open] .qa__ico::after { transform: rotate(0); }
   .qa p { padding-bottom: var(--s-5); color: var(--muted); max-width: 62ch; }
-  @media (max-width: 639px) { .hero__media:has(> .hero__video) { min-height: 300px; } .hero__media:has(> .hero__video) .ly-float { display: none; } }
+  /* vidéo de goutte d’eau en fond de l’en-tête, sous un voile clair pour garder le texte lisible */
+  .hero--video { position: relative; isolation: isolate; }
+  .hero__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .hero__bg video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
+  .hero__bg::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgb(243 246 247 / .9) 0%, rgb(243 246 247 / .72) 42%, rgb(243 246 247 / .25) 100%); }
+  @media (max-width: 1023px) { .hero__bg::after { background: linear-gradient(180deg, rgb(243 246 247 / .88) 0%, rgb(243 246 247 / .7) 55%, rgb(243 246 247 / .35) 100%); } }
   /* mosaïque des prestations */
   .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 260px; gap: 16px; }
   .tile { position: relative; overflow: hidden; border-radius: var(--r-lg); color: #fff; isolation: isolate; background: var(--p-ink); }
@@ -516,13 +522,14 @@ def footer(close_h, close_line, photo="sdb-vasque"):
 </html>
 """
 
-VIDEO = """<video class="hero__video" style="object-position: 50% 62%" autoplay muted loop playsinline preload="auto" poster="/assets/video/goutte.jpg" aria-hidden="true" tabindex="-1">
+VIDEO = """<video class="hero__video" autoplay muted loop playsinline preload="auto" poster="/assets/video/goutte.jpg" aria-hidden="true" tabindex="-1">
           <source src="/assets/video/goutte.webm" type="video/webm"><source src="/assets/video/goutte.mp4" type="video/mp4"></video>
         <script>matchMedia('(prefers-reduced-motion: reduce)').matches && document.currentScript.previousElementSibling.removeAttribute('autoplay')</script>"""
 
 def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}", TEL), main=(MAIN, MAIN_HREF), video=False):
-    return f"""  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
+    bg = f'<div class="hero__bg">{VIDEO}</div>\n    ' if video else ""
+    return f"""  <section class="hero hero--split{" hero--video" if video else ""}" data-enter aria-labelledby="hero-h">
+    {bg}<div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         {crumbs}<p class="hero__kicker">Dépannage {HOURS} dans tout le Gard</p>
         <h1 id="hero-h"{' style="font-size: clamp(34px, 4.2vw, 60px)"' if len(h1) > 40 else ""}>{E(h1)}</h1>
@@ -533,7 +540,7 @@ def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}",
         </div>
       </div>
       <div class="hero__media span-6 start-7">
-        {VIDEO if video else img(photo, cls="", lazy=False, extra=' style="--ly-pos: 55% 50%"')}
+        {img(photo, cls="", lazy=False, extra=' style="--ly-pos: 55% 50%"')}
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Avant travaux</span></div>
           <div class="ly-float__title">{E(float_title)}</div>
