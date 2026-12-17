@@ -67,6 +67,7 @@
   .chantier img { transition: transform 1s cubic-bezier(.2, .7, .2, 1), filter .6s; } .chantier:hover img { transform: scale(1.02); }
   .nav { transition: box-shadow .3s, background-color .3s; } .nav.is-scrolled { box-shadow: 0 8px 24px -18px rgb(13 15 18 / .5); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } @view-transition { navigation: none; } }
+  .verif__link { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--p-orange-text); text-decoration: underline; text-underline-offset: 3px; }
   /* bouton urgence dans le menu */
   .btn-urg { display: inline-flex; align-items: center; gap: 8px; height: var(--btn-h); padding-inline: 16px; border-radius: var(--r-sm, 4px);
     background: #c62828; color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; flex: none; }
@@ -160,10 +161,10 @@
   .promesse__label { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--p-orange-text); margin-bottom: var(--s-4); font-weight: 600; }
   .promesse__oui .rows__name { font-size: 18px; }
   .promesse__non-box { background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: var(--r-lg); padding: var(--s-7) var(--s-6); }
-  .promesse__non-box .promesse__label { color: #e9a47c; }
+  .promesse__non-box .promesse__label { color: #8db8ff; }
   .promesse__non { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
   .promesse__non li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; line-height: 1.45; }
-  .promesse__non svg { color: #e9a47c; margin-top: 3px; }
+  .promesse__non svg { color: #8db8ff; margin-top: 3px; }
   .promesse__sign { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid rgb(255 255 255 / .15); color: var(--p-inv-muted); font-size: var(--t-small); }
   .promesse__id { margin-top: var(--s-7); display: flex; gap: var(--s-4); align-items: flex-start; padding: var(--s-5) var(--s-6);
     border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; }
