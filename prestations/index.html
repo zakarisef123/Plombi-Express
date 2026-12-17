@@ -158,6 +158,17 @@
   .page-index__links a:hover { border-color: var(--p-accent); color: var(--p-accent); }
   @media (max-width: 639px) { .page-index span { display: none; } }
   html { scroll-padding-top: 140px; }
+  /* étapes en bandeau défilant */
+  .flow__rows { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .flow__move { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; animation: assur 60s linear infinite; }
+  .flow__rows:hover .flow__move, .flow__rows:focus-within .flow__move { animation-play-state: paused; }
+  .flow__card { flex: none; width: clamp(280px, 30vw, 400px); margin-right: 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; padding-bottom: var(--s-5); }
+  .flow__card > :not(.flow__pic) { margin-inline: var(--s-5); }
+  .flow__pic { position: relative; margin: 0 0 var(--s-5); } .flow__pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .flow__n { position: absolute; left: var(--s-4); top: var(--s-4); padding: 6px 12px; border-radius: 999px; background: var(--p-accent); color: #fff; font-weight: 600; font-size: var(--t-small); }
+  .flow__n span { opacity: .7; font-weight: 500; }
+  .flow__card h3 { font-size: 20px; margin-bottom: var(--s-2); } .flow__card p { color: var(--muted); font-size: var(--t-small); }
+  @media (prefers-reduced-motion: reduce) { .flow__move { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 20px; } .flow__card[aria-hidden="true"] { display: none; } }
   /* étapes */
   .steps { list-style: none; padding: 0; margin: 0; counter-reset: none; }
   .step { padding: 0 0 var(--s-5); overflow: hidden; position: relative; } .step > :not(.step__pic) { margin-inline: var(--s-5); }
@@ -412,31 +423,90 @@
       </ul>
     </div>
   </section>
-  <section class="section section--prose" id="intervention" aria-labelledby="intervention-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="intervention-h">Comment ça se passe</h2><p>Quatre étapes pour retrouver l’esprit tranquille, du premier appel à la facture.</p></div>
-      <ol class="grid cards-grid steps">
-        <li class="card step span-3">
-          <figure class="step__pic"><img class="" src="/assets/img/devis.jpg" alt="Deux personnes signent un document sur une table" loading="lazy" data-source="library" data-subject="Deux personnes signent un document sur une table"></figure>
-          <span class="step__n">1</span>
+  <section class="section band-flow" id="intervention" aria-labelledby="intervention-h">
+    <div class="wrap"><div class="assur__head">
+      <h2 id="intervention-h">Comment ça se passe</h2>
+      <p>Quatre étapes pour retrouver l’esprit tranquille, du premier appel à la facture.</p>
+    </div></div>
+    <div class="flow__rows">
+      <ol class="flow__move">
+        <li class="flow__card">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-appel.jpg" alt="Un plombier explique l’intervention à un client dans sa cuisine" loading="lazy" data-source="library" data-subject="Un plombier explique l’intervention à un client dans sa cuisine"><span class="flow__n">Étape 1<span>/4</span></span></figure>
           <h3>Un seul numéro</h3>
           <p>Vous nous expliquez la situation, nous vous conseillons tout de suite par téléphone.</p>
         </li>
-        <li class="card step span-3">
-          <figure class="step__pic"><img class="" src="/assets/img/tuyaux.jpg" alt="Canalisations et vannes grises fixées sur un mur de briques" loading="lazy" data-source="library" data-subject="Canalisations et vannes grises fixées sur un mur de briques"></figure>
-          <span class="step__n">2</span>
+        <li class="flow__card">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-route.jpg" alt="Un plombier intervient sur un collecteur d’eau" loading="lazy" data-source="library" data-subject="Un plombier intervient sur un collecteur d’eau"><span class="flow__n">Étape 2<span>/4</span></span></figure>
           <h3>Le plombier le plus proche</h3>
           <p>Nous envoyons le plombier de notre équipe le plus proche de chez vous et vous annonçons le délai.</p>
         </li>
-        <li class="card step span-3">
-          <figure class="step__pic"><img class="" src="/assets/img/fuite.jpg" alt="De l’eau jaillit d’un robinet de cuisine" loading="lazy" data-source="library" data-subject="De l’eau jaillit d’un robinet de cuisine"></figure>
-          <span class="step__n">3</span>
+        <li class="flow__card">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-diag.jpg" alt="Un plombier inspecte une canalisation à la lampe" loading="lazy" data-source="library" data-subject="Un plombier inspecte une canalisation à la lampe"><span class="flow__n">Étape 3<span>/4</span></span></figure>
           <h3>Diagnostic &amp; prix</h3>
           <p>Sur place, il identifie l’origine du problème et vous annonce le prix avant de commencer.</p>
         </li>
-        <li class="card step span-3">
-          <figure class="step__pic"><img class="" src="/assets/img/robinet-bain.jpg" alt="Robinet chromé neuf au-dessus d’une baignoire" loading="lazy" data-source="library" data-subject="Robinet chromé neuf au-dessus d’une baignoire"></figure>
-          <span class="step__n">4</span>
+        <li class="flow__card">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-fini.jpg" alt="Salle de bain refaite avec double vasque, chantier terminé" loading="lazy" data-source="library" data-subject="Salle de bain refaite avec double vasque, chantier terminé"><span class="flow__n">Étape 4<span>/4</span></span></figure>
+          <h3>Intervention &amp; suivi</h3>
+          <p>Travail soigné, facture détaillée, et le même numéro pour tout suivi.</p>
+        </li>
+        <li class="flow__card" aria-hidden="true">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-appel.jpg" alt="Un plombier explique l’intervention à un client dans sa cuisine" loading="lazy" data-source="library" data-subject="Un plombier explique l’intervention à un client dans sa cuisine"><span class="flow__n">Étape 1<span>/4</span></span></figure>
+          <h3>Un seul numéro</h3>
+          <p>Vous nous expliquez la situation, nous vous conseillons tout de suite par téléphone.</p>
+        </li>
+        <li class="flow__card" aria-hidden="true">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-route.jpg" alt="Un plombier intervient sur un collecteur d’eau" loading="lazy" data-source="library" data-subject="Un plombier intervient sur un collecteur d’eau"><span class="flow__n">Étape 2<span>/4</span></span></figure>
+          <h3>Le plombier le plus proche</h3>
+          <p>Nous envoyons le plombier de notre équipe le plus proche de chez vous et vous annonçons le délai.</p>
+        </li>
+        <li class="flow__card" aria-hidden="true">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-diag.jpg" alt="Un plombier inspecte une canalisation à la lampe" loading="lazy" data-source="library" data-subject="Un plombier inspecte une canalisation à la lampe"><span class="flow__n">Étape 3<span>/4</span></span></figure>
+          <h3>Diagnostic &amp; prix</h3>
+          <p>Sur place, il identifie l’origine du problème et vous annonce le prix avant de commencer.</p>
+        </li>
+        <li class="flow__card" aria-hidden="true">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-fini.jpg" alt="Salle de bain refaite avec double vasque, chantier terminé" loading="lazy" data-source="library" data-subject="Salle de bain refaite avec double vasque, chantier terminé"><span class="flow__n">Étape 4<span>/4</span></span></figure>
+          <h3>Intervention &amp; suivi</h3>
+          <p>Travail soigné, facture détaillée, et le même numéro pour tout suivi.</p>
+        </li>
+        <li class="flow__card" aria-hidden="true">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-appel.jpg" alt="Un plombier explique l’intervention à un client dans sa cuisine" loading="lazy" data-source="library" data-subject="Un plombier explique l’intervention à un client dans sa cuisine"><span class="flow__n">Étape 1<span>/4</span></span></figure>
+          <h3>Un seul numéro</h3>
+          <p>Vous nous expliquez la situation, nous vous conseillons tout de suite par téléphone.</p>
+        </li>
+        <li class="flow__card" aria-hidden="true">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-route.jpg" alt="Un plombier intervient sur un collecteur d’eau" loading="lazy" data-source="library" data-subject="Un plombier intervient sur un collecteur d’eau"><span class="flow__n">Étape 2<span>/4</span></span></figure>
+          <h3>Le plombier le plus proche</h3>
+          <p>Nous envoyons le plombier de notre équipe le plus proche de chez vous et vous annonçons le délai.</p>
+        </li>
+        <li class="flow__card" aria-hidden="true">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-diag.jpg" alt="Un plombier inspecte une canalisation à la lampe" loading="lazy" data-source="library" data-subject="Un plombier inspecte une canalisation à la lampe"><span class="flow__n">Étape 3<span>/4</span></span></figure>
+          <h3>Diagnostic &amp; prix</h3>
+          <p>Sur place, il identifie l’origine du problème et vous annonce le prix avant de commencer.</p>
+        </li>
+        <li class="flow__card" aria-hidden="true">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-fini.jpg" alt="Salle de bain refaite avec double vasque, chantier terminé" loading="lazy" data-source="library" data-subject="Salle de bain refaite avec double vasque, chantier terminé"><span class="flow__n">Étape 4<span>/4</span></span></figure>
+          <h3>Intervention &amp; suivi</h3>
+          <p>Travail soigné, facture détaillée, et le même numéro pour tout suivi.</p>
+        </li>
+        <li class="flow__card" aria-hidden="true">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-appel.jpg" alt="Un plombier explique l’intervention à un client dans sa cuisine" loading="lazy" data-source="library" data-subject="Un plombier explique l’intervention à un client dans sa cuisine"><span class="flow__n">Étape 1<span>/4</span></span></figure>
+          <h3>Un seul numéro</h3>
+          <p>Vous nous expliquez la situation, nous vous conseillons tout de suite par téléphone.</p>
+        </li>
+        <li class="flow__card" aria-hidden="true">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-route.jpg" alt="Un plombier intervient sur un collecteur d’eau" loading="lazy" data-source="library" data-subject="Un plombier intervient sur un collecteur d’eau"><span class="flow__n">Étape 2<span>/4</span></span></figure>
+          <h3>Le plombier le plus proche</h3>
+          <p>Nous envoyons le plombier de notre équipe le plus proche de chez vous et vous annonçons le délai.</p>
+        </li>
+        <li class="flow__card" aria-hidden="true">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-diag.jpg" alt="Un plombier inspecte une canalisation à la lampe" loading="lazy" data-source="library" data-subject="Un plombier inspecte une canalisation à la lampe"><span class="flow__n">Étape 3<span>/4</span></span></figure>
+          <h3>Diagnostic &amp; prix</h3>
+          <p>Sur place, il identifie l’origine du problème et vous annonce le prix avant de commencer.</p>
+        </li>
+        <li class="flow__card" aria-hidden="true">
+          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-fini.jpg" alt="Salle de bain refaite avec double vasque, chantier terminé" loading="lazy" data-source="library" data-subject="Salle de bain refaite avec double vasque, chantier terminé"><span class="flow__n">Étape 4<span>/4</span></span></figure>
           <h3>Intervention &amp; suivi</h3>
           <p>Travail soigné, facture détaillée, et le même numéro pour tout suivi.</p>
         </li>
