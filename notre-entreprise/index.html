@@ -162,12 +162,15 @@
   .promesse__head { max-width: 760px; } .promesse__head p { font-size: var(--t-lead, 19px); }
   .promesse__label { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--p-orange-text); margin-bottom: var(--s-4); font-weight: 600; }
   .promesse__oui .rows__name { font-size: 18px; }
-  .promesse__non-box { background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: var(--r-lg); padding: var(--s-7) var(--s-6); }
-  .promesse__non-box .promesse__label { color: #8db8ff; }
-  .promesse__non { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
-  .promesse__non li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; line-height: 1.45; }
-  .promesse__non svg { color: #8db8ff; margin-top: 3px; }
-  .promesse__sign { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid rgb(255 255 255 / .15); color: var(--p-inv-muted); font-size: var(--t-small); }
+  .promesse__non-box { position: relative; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden;
+    padding: var(--s-6) var(--s-6) var(--s-5); box-shadow: 0 18px 40px -28px rgb(13 15 18 / .35); }
+  .promesse__non-box::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--p-urgence); }
+  .promesse__non-box .promesse__label { color: var(--ink); text-transform: none; letter-spacing: -.01em; font-size: 20px; font-weight: 600; margin-bottom: var(--s-4); }
+  .promesse__non { list-style: none; margin: 0; padding: 0; display: grid; }
+  .promesse__non li { display: grid; grid-template-columns: 32px 1fr; gap: 14px; align-items: center; line-height: 1.45; padding: 14px 0; border-top: 1px solid var(--line); }
+  .promesse__non li:first-child { border-top: 0; padding-top: 4px; }
+  .promesse__non svg { box-sizing: content-box; width: 14px; height: 14px; padding: 9px; border-radius: 50%; color: var(--p-urgence); background: rgb(232 0 13 / .08); }
+  .promesse__sign { margin-top: var(--s-4); padding: var(--s-4) var(--s-5); border-radius: var(--r-md); background: var(--p-bg); color: var(--ink); font-size: var(--t-small); font-weight: 500; }
   .promesse__id { margin-top: var(--s-7); display: flex; gap: var(--s-4); align-items: flex-start; padding: var(--s-5) var(--s-6);
     border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; }
   .promesse__id svg { flex: none; color: var(--p-accent); margin-top: 2px; } .promesse__id p { color: var(--muted); max-width: none; }
@@ -471,7 +474,6 @@
           <h3 class="promesse__label">Ce que nous ne ferons jamais</h3>
           <ul class="promesse__non">
           <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Vous faire payer avant que le travail soit fait.</span></li>
-          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Ajouter des frais de déplacement ou de soirée que vous n’avez pas acceptés au téléphone.</span></li>
           <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Vous pousser à signer dans l’urgence, sur le pas de la porte.</span></li>
           <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Casser un mur ou un carrelage sans vous avoir montré pourquoi.</span></li>
           <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Changer un appareil qui se répare.</span></li>
