@@ -55,6 +55,18 @@
   @media (min-width: 640px) and (max-width: 1279px) { #services { --h: 2; } }
   .btn--primary:hover { background: #f37d3d; }
   #realisations .cards-grid { row-gap: var(--s-6); }
+  /* fluidité : transitions de page, apparition douce au défilement, survols souples */
+  html { scroll-behavior: smooth; }
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+  .fx :is(.section-head, .assur__head, .reel__head, .bento > .tile, .cards-grid > *, .gar__grid > *, .faq-acc > .qa, .rows > li, .promesse__non, .promesse__id, .promesse__sign, .links-cols, .zones-teaser, form) { opacity: 0; translate: 0 22px; transition: opacity .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms), translate .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms); }
+  .fx :is(.section-head, .assur__head, .reel__head, .bento > .tile, .cards-grid > *, .gar__grid > *, .faq-acc > .qa, .rows > li, .promesse__non, .promesse__id, .promesse__sign, .links-cols, .zones-teaser, form).in { opacity: 1; translate: none; }
+  .btn, .btn-urg, .tile__call, .alert__chip { transition: background-color .25s, color .25s, translate .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s; }
+  .btn:hover, .btn-urg:hover, .tile__call:hover { translate: 0 -2px; box-shadow: 0 12px 26px -14px rgb(15 42 51 / .55); }
+  .tile__img { transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
+  .chantier img { transition: transform 1s cubic-bezier(.2, .7, .2, 1), filter .6s; } .chantier:hover img { transform: scale(1.02); }
+  .nav { transition: box-shadow .3s, background-color .3s; } .nav.is-scrolled { box-shadow: 0 8px 24px -18px rgb(15 42 51 / .5); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } @view-transition { navigation: none; } }
   /* bouton urgence dans le menu */
   .btn-urg { display: inline-flex; align-items: center; gap: 8px; height: var(--btn-h); padding-inline: 16px; border-radius: var(--r-sm, 4px);
     background: #c62828; color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; flex: none; }
@@ -117,18 +129,18 @@
   @media (max-width: 767px) { .assur__head { grid-template-columns: 1fr; } .assur__logo { width: 132px; height: 64px; } .assur__logo img { max-height: 38px; } }
   .menu-col a { min-height: 44px; }
   /* bandeau urgence : fond cuivre, puces vers les pages, appel en bleu pétrole */
-  main > section.alert-strip:not(.hero):not([data-moment]) { padding-block: var(--s-6) !important; background: var(--p-accent); color: var(--p-ink); }
+  main > section.alert-strip:not(.hero):not([data-moment]) { padding-block: var(--s-6) !important; background: var(--p-accent); color: var(--p-accent-ink); }
   .alert__layout { display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7); flex-wrap: wrap; }
-  .alert__title { display: flex; align-items: center; gap: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 var(--s-3); color: var(--p-ink); }
-  .alert__pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--p-ink); box-shadow: 0 0 0 0 rgb(15 42 51 / .5); animation: pulse-ink 1.8s infinite; }
+  .alert__title { display: flex; align-items: center; gap: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 var(--s-3); color: var(--p-accent-ink); }
+  .alert__pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--p-accent-ink); box-shadow: 0 0 0 0 rgb(15 42 51 / .5); animation: pulse-ink 1.8s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgb(255 255 255 / 0); } 100% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0); } }
   @keyframes pulse-ink { 70% { box-shadow: 0 0 0 10px rgb(15 42 51 / 0); } 100% { box-shadow: 0 0 0 0 rgb(15 42 51 / 0); } }
   .alert__chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .alert__chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgb(15 42 51 / .3);
-    background: rgb(255 255 255 / .3); color: var(--p-ink); text-decoration: none; font-weight: 500; font-size: 15px; transition: background .2s; }
+    background: rgb(255 255 255 / .3); color: var(--p-accent-ink); text-decoration: none; font-weight: 500; font-size: 15px; transition: background .2s; }
   .alert__chip:hover { background: rgb(255 255 255 / .55); }
   .alert__actions { display: flex; align-items: center; gap: var(--s-5); flex-wrap: wrap; }
-  .alert__link { color: var(--p-ink); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .alert__link { color: var(--p-accent-ink); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
   .alert__link:hover { text-decoration: underline; text-underline-offset: 4px; }
   .alert__call { background: var(--p-ink) !important; color: #fff !important; gap: 10px; padding-inline: var(--s-6) !important; height: 52px !important; font-size: 17px !important; }
   .alert__call:hover { background: #1e363f !important; }
@@ -577,6 +589,22 @@
   <a class="btn btn--primary" href="/contact/#demande">Intervention</a>
 </nav>
 <script type="module" src="/assets/system.js"></script>
+<script>(() => {
+  const nav = document.querySelector('header.nav');
+  const onScroll = () => nav && nav.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const SEL = '.section-head, .assur__head, .reel__head, .bento > .tile, .cards-grid > *, .gar__grid > *, .faq-acc > .qa, .rows > li, .promesse__non, .promesse__id, .promesse__sign, .links-cols, .zones-teaser, form';
+  const run = () => {
+    const els = [...document.querySelectorAll('main > section:not(.hero) :is(' + SEL + ')')];
+    if (!els.length) return;
+    document.documentElement.classList.add('fx');
+    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    els.forEach(el => { const sib = [...el.parentElement.children].filter(c => els.includes(c)); el.style.setProperty('--d', Math.min(sib.indexOf(el), 6) * 80 + 'ms'); io.observe(el); });
+  };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', run) : run();
+})();</script>
+
 <script type="module" src="/assets/motion/motion.js"></script>
 <script type="module" src="/assets/layout/layout.js"></script>
 </body>
