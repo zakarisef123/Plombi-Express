@@ -147,6 +147,38 @@
   .promesse__id svg { flex: none; color: var(--p-accent); margin-top: 2px; } .promesse__id p { color: var(--muted); max-width: none; }
   .promesse__id strong { color: var(--ink); }
   @media (max-width: 1023px) { .promesse__grid > * { grid-column: 1 / -1; } .promesse__non-box { margin-top: var(--s-6); padding: var(--s-6) var(--s-5); } }
+  /* sommaire de page */
+  .page-index { position: sticky; top: var(--nav, 72px); z-index: 20; background: color-mix(in oklab, var(--p-bg) 92%, transparent);
+    backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
+  .page-index .wrap { display: flex; align-items: center; gap: var(--s-5); min-height: 56px; }
+  .page-index span { font-size: 13px; color: var(--muted); white-space: nowrap; text-transform: uppercase; letter-spacing: .06em; }
+  .page-index__links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
+  .page-index__links a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px;
+    color: var(--ink); text-decoration: none; font-size: 15px; border: 1px solid var(--line); background: #fff; }
+  .page-index__links a:hover { border-color: var(--p-accent); color: var(--p-accent); }
+  @media (max-width: 639px) { .page-index span { display: none; } }
+  html { scroll-padding-top: 140px; }
+  /* étapes */
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: none; }
+  .step { padding: 0 0 var(--s-5); overflow: hidden; position: relative; } .step > :not(.step__pic) { margin-inline: var(--s-5); }
+  .step__pic { margin: 0 0 var(--s-5); } .step__pic img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .step__n { position: absolute; top: var(--s-4); left: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--p-accent); color: #fff; font-weight: 700; }
+  .step h3 { font-size: 19px; margin-bottom: var(--s-2); } .step p { color: var(--muted); font-size: var(--t-small); }
+  @media (min-width: 640px) and (max-width: 1023px) { .steps .step { grid-column: span 6; } }
+  /* prix */
+  .svc .svc__prix { color: var(--ink); font-size: 15px; margin-bottom: var(--s-2); } .svc__prix strong { color: var(--p-accent); font-size: 18px; }
+  .prix-note { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); }
+  .rows--prix .rows__value { font-weight: 700; color: var(--p-accent); white-space: nowrap; }
+  /* questions en accordéon */
+  .qa { border-bottom: 1px solid var(--line); } .qa:first-child summary { padding-top: 0; }
+  .qa summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding-block: var(--s-4); min-height: 56px; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary h3 { font-size: 18px; margin: 0; } .qa summary:hover h3 { color: var(--p-accent); }
+  .qa__ico { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); position: relative; }
+  .qa__ico::before, .qa__ico::after { content: ""; position: absolute; left: 8px; right: 8px; top: 13px; height: 1.6px; background: currentColor; transition: transform .2s; }
+  .qa__ico::after { transform: rotate(90deg); } .qa[open] .qa__ico::after { transform: rotate(0); }
+  .qa p { padding-bottom: var(--s-5); color: var(--muted); max-width: 62ch; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://plombi-express-gard.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Questions fréquentes", "item": "https://plombi-express-gard.netlify.app/faq/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien coûte une intervention ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque situation est différente selon la panne et l’accès à l’installation. C’est pourquoi nous annonçons un prix précis sur place, avant de commencer. Vous décidez en toute connaissance de cause."}}, {"@type": "Question", "name": "Le devis est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, le devis est gratuit et sans engagement. Pour un dépannage, le prix est annoncé sur place avant de commencer ; pour des travaux (installation, rénovation de salle de bain), nous établissons un devis écrit et détaillé."}}, {"@type": "Question", "name": "L’intervention d’urgence coûte-t-elle plus cher ?", "acceptedAnswer": {"@type": "Answer", "text": "Une intervention le soir ou le week-end peut comporter un supplément. Dans tous les cas, le prix complet vous est annoncé avant les travaux : vous décidez en connaissance de cause."}}, {"@type": "Question", "name": "Les tarifs sont-ils les mêmes partout dans le Gard ?", "acceptedAnswer": {"@type": "Answer", "text": "Le prix dépend avant tout de la panne et des travaux. Dans tous les cas, il vous est annoncé avant toute intervention, quel que soit le plombier et le secteur."}}, {"@type": "Question", "name": "Intervenez-vous le weekend et en soirée ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, nous sommes joignables 7 jours sur 7, y compris le soir. Appelez-nous et nous vous dirons honnêtement le délai que nous pouvons tenir."}}, {"@type": "Question", "name": "Que faire en attendant le plombier en cas de fuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Coupez l’arrivée d’eau au robinet d’arrêt général (souvent près du compteur), coupez l’électricité si l’eau approche des prises ou d’un appareil électrique, et épongez pour limiter les dégâts. Prenez quelques photos : elles seront utiles pour votre assurance. Si besoin, nous vous guidons par téléphone."}}, {"@type": "Question", "name": "Allez-vous devoir casser du carrelage ou un mur ?", "acceptedAnswer": {"@type": "Answer", "text": "Nous privilégions toujours les méthodes les moins invasives (caméra, détection acoustique) et n’ouvrons que si c’est vraiment nécessaire, avec votre accord."}}, {"@type": "Question", "name": "En combien de temps un plombier peut-il arriver ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend de votre commune et de l’heure de l’appel. Comme nos plombiers sont répartis dans tout le Gard, c’est un plombier de votre secteur qui se déplace : nous vous annonçons un délai réaliste dès l’appel."}}, {"@type": "Question", "name": "Que faire si je ne trouve pas le robinet d’arrêt général ?", "acceptedAnswer": {"@type": "Answer", "text": "Il se trouve généralement près du compteur d’eau : placard technique, cave, garage, sous l’évier, ou dans un regard en limite de propriété pour une maison. En appartement, il peut aussi être sur le palier. Appelez-nous : nous vous aidons à le trouver."}}, {"@type": "Question", "name": "Qui va intervenir chez moi ?", "acceptedAnswer": {"@type": "Answer", "text": "Un plombier de notre entreprise, basé dans votre secteur. Tous nos plombiers sont expérimentés et appliquent la même charte qualité : prix annoncé avant travaux, travail soigné, facture détaillée. Vous gardez un seul interlocuteur : notre numéro."}}, {"@type": "Question", "name": "Intervenez-vous dans tout le Gard ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Nous intervenons dans tout le Gard (30) : Nîmes et son agglomération, Alès et les Cévennes, Uzès et le Pont du Gard, Bagnols-sur-Cèze et le Gard rhodanien, Beaucaire et la Camargue gardoise, Sommières et la Vaunage. Le délai dépend de votre commune : appelez-nous, nous vous donnons un horaire réaliste."}}, {"@type": "Question", "name": "Si j’ai un souci après l’intervention, qui dois-je appeler ?", "acceptedAnswer": {"@type": "Answer", "text": "Le même numéro, le 07 54 86 49 39. L’entreprise reste votre interlocuteur et assure le suivi de l’intervention."}}, {"@type": "Question", "name": "Êtes-vous assurés ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Notre entreprise dispose d’une assurance décennale et d’une responsabilité civile professionnelle, qui couvrent les travaux réalisés par nos plombiers."}}, {"@type": "Question", "name": "Puis-je avoir une facture pour mon assurance ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, une facture détaillée vous est systématiquement remise, utile en cas de déclaration à votre assurance habitation."}}, {"@type": "Question", "name": "Mon assurance prend-elle en charge l’intervention ?", "acceptedAnswer": {"@type": "Answer", "text": "En cas de dégât des eaux, de nombreux contrats prennent en charge la recherche de fuite et une partie des réparations. Déclarez le sinistre rapidement ; notre facture détaillée vous servira de justificatif."}}, {"@type": "Question", "name": "Qui paie la réparation en cas de dégât des eaux ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend de l’origine de la fuite (votre installation, celle d’un voisin, les parties communes) et de vos contrats. Dans tous les cas, déclarez le sinistre à votre assureur : notre facture détaillée l’aide à déterminer les responsabilités."}}, {"@type": "Question", "name": "La recherche de fuite est-elle prise en charge par l’assurance ?", "acceptedAnswer": {"@type": "Answer", "text": "De nombreux contrats d’assurance habitation prennent en charge la recherche de fuite lorsqu’elle a causé un dégât des eaux. Vérifiez votre contrat : notre facture détaillée vous servira de justificatif."}}, {"@type": "Question", "name": "Faut-il réparer ou remplacer mon chauffe-eau ?", "acceptedAnswer": {"@type": "Answer", "text": "Tout dépend de son âge et de la panne. Une résistance, un thermostat ou un groupe de sécurité se remplacent facilement. Si la cuve elle-même fuit ou si l’appareil est très ancien, le remplacement est souvent plus rentable. Nous vous donnons un avis honnête, chiffres à l’appui."}}, {"@type": "Question", "name": "Utilisez-vous des produits chimiques ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Nous débouchons mécaniquement (pompe, furet, démontage du siphon) : c’est plus efficace et cela n’abîme pas vos canalisations, contrairement aux produits corrosifs."}}, {"@type": "Question", "name": "Puis-je acheter moi-même mon WC ou mon mitigeur ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le plombier vérifie simplement que le matériel est compatible avec votre installation avant la pose. Il peut aussi vous conseiller avant l’achat."}}, {"@type": "Question", "name": "Intervenez-vous sur toutes les marques de chauffe-eau ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, nos plombiers interviennent sur toutes les marques de chauffe-eau électriques et ballons d’eau chaude, et peuvent vous conseiller sur les modèles thermodynamiques."}}]}</script>
@@ -167,7 +199,7 @@
     </nav>
     <div class="nav__actions">
       <a class="nav__link" href="tel:+33754864939">07 54 86 49 39</a>
-      <a class="btn btn--primary" href="/contact/#demande">Demander une intervention</a>
+      <a class="btn btn--primary" href="/contact/#demande">Devis gratuit</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -195,17 +227,19 @@
       </div>
     </div></div>
   </section>
+  <nav class="page-index" aria-label="Sur cette page"><div class="wrap"><span>Sur cette page</span><div class="page-index__links"><a href="#q-1">Prix et devis</a><a href="#q-2">Interventions et urgences</a><a href="#q-3">Notre entreprise</a><a href="#q-4">Assurance et dégât des eaux</a><a href="#q-5">Équipements et travaux</a><a href="#demande">Poser ma question</a></div></div></nav>
   <section class="section" id="q-1" aria-labelledby="q-1-h">
     <div class="wrap grid grid--top">
       <div class="span-5 section-head">
         <h2 id="q-1-h">Prix et devis</h2>
         <p>Combien, quand, et comment le prix est annoncé.</p>
+        
       </div>
-      <div class="faq span-6 start-7">
-        <div class="faq__item"><h3>Combien coûte une intervention ?</h3><p>Chaque situation est différente selon la panne et l’accès à l’installation. C’est pourquoi nous annonçons un prix précis sur place, avant de commencer. Vous décidez en toute connaissance de cause.</p></div>
-        <div class="faq__item"><h3>Le devis est-il gratuit ?</h3><p>Oui, le devis est gratuit et sans engagement. Pour un dépannage, le prix est annoncé sur place avant de commencer ; pour des travaux (installation, rénovation de salle de bain), nous établissons un devis écrit et détaillé.</p></div>
-        <div class="faq__item"><h3>L’intervention d’urgence coûte-t-elle plus cher ?</h3><p>Une intervention le soir ou le week-end peut comporter un supplément. Dans tous les cas, le prix complet vous est annoncé avant les travaux : vous décidez en connaissance de cause.</p></div>
-        <div class="faq__item"><h3>Les tarifs sont-ils les mêmes partout dans le Gard ?</h3><p>Le prix dépend avant tout de la panne et des travaux. Dans tous les cas, il vous est annoncé avant toute intervention, quel que soit le plombier et le secteur.</p></div>
+      <div class="faq-acc span-6 start-7">
+        <details class="qa" open><summary><h3>Combien coûte une intervention ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Chaque situation est différente selon la panne et l’accès à l’installation. C’est pourquoi nous annonçons un prix précis sur place, avant de commencer. Vous décidez en toute connaissance de cause.</p></details>
+        <details class="qa"><summary><h3>Le devis est-il gratuit ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Oui, le devis est gratuit et sans engagement. Pour un dépannage, le prix est annoncé sur place avant de commencer ; pour des travaux (installation, rénovation de salle de bain), nous établissons un devis écrit et détaillé.</p></details>
+        <details class="qa"><summary><h3>L’intervention d’urgence coûte-t-elle plus cher ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Une intervention le soir ou le week-end peut comporter un supplément. Dans tous les cas, le prix complet vous est annoncé avant les travaux : vous décidez en connaissance de cause.</p></details>
+        <details class="qa"><summary><h3>Les tarifs sont-ils les mêmes partout dans le Gard ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Le prix dépend avant tout de la panne et des travaux. Dans tous les cas, il vous est annoncé avant toute intervention, quel que soit le plombier et le secteur.</p></details>
       </div>
     </div>
   </section>
@@ -214,13 +248,14 @@
       <div class="span-5 section-head">
         <h2 id="q-2-h">Interventions et urgences</h2>
         <p>Délais, gestes d’urgence, travaux sans casse.</p>
+        
       </div>
-      <div class="faq span-6 start-7">
-        <div class="faq__item"><h3>Intervenez-vous le weekend et en soirée ?</h3><p>Oui, nous sommes joignables 7 jours sur 7, y compris le soir. Appelez-nous et nous vous dirons honnêtement le délai que nous pouvons tenir.</p></div>
-        <div class="faq__item"><h3>Que faire en attendant le plombier en cas de fuite ?</h3><p>Coupez l’arrivée d’eau au robinet d’arrêt général (souvent près du compteur), coupez l’électricité si l’eau approche des prises ou d’un appareil électrique, et épongez pour limiter les dégâts. Prenez quelques photos : elles seront utiles pour votre assurance. Si besoin, nous vous guidons par téléphone.</p></div>
-        <div class="faq__item"><h3>Allez-vous devoir casser du carrelage ou un mur ?</h3><p>Nous privilégions toujours les méthodes les moins invasives (caméra, détection acoustique) et n’ouvrons que si c’est vraiment nécessaire, avec votre accord.</p></div>
-        <div class="faq__item"><h3>En combien de temps un plombier peut-il arriver ?</h3><p>Cela dépend de votre commune et de l’heure de l’appel. Comme nos plombiers sont répartis dans tout le Gard, c’est un plombier de votre secteur qui se déplace : nous vous annonçons un délai réaliste dès l’appel.</p></div>
-        <div class="faq__item"><h3>Que faire si je ne trouve pas le robinet d’arrêt général ?</h3><p>Il se trouve généralement près du compteur d’eau : placard technique, cave, garage, sous l’évier, ou dans un regard en limite de propriété pour une maison. En appartement, il peut aussi être sur le palier. Appelez-nous : nous vous aidons à le trouver.</p></div>
+      <div class="faq-acc span-6 start-7">
+        <details class="qa" open><summary><h3>Intervenez-vous le weekend et en soirée ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Oui, nous sommes joignables 7 jours sur 7, y compris le soir. Appelez-nous et nous vous dirons honnêtement le délai que nous pouvons tenir.</p></details>
+        <details class="qa"><summary><h3>Que faire en attendant le plombier en cas de fuite ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Coupez l’arrivée d’eau au robinet d’arrêt général (souvent près du compteur), coupez l’électricité si l’eau approche des prises ou d’un appareil électrique, et épongez pour limiter les dégâts. Prenez quelques photos : elles seront utiles pour votre assurance. Si besoin, nous vous guidons par téléphone.</p></details>
+        <details class="qa"><summary><h3>Allez-vous devoir casser du carrelage ou un mur ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Nous privilégions toujours les méthodes les moins invasives (caméra, détection acoustique) et n’ouvrons que si c’est vraiment nécessaire, avec votre accord.</p></details>
+        <details class="qa"><summary><h3>En combien de temps un plombier peut-il arriver ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Cela dépend de votre commune et de l’heure de l’appel. Comme nos plombiers sont répartis dans tout le Gard, c’est un plombier de votre secteur qui se déplace : nous vous annonçons un délai réaliste dès l’appel.</p></details>
+        <details class="qa"><summary><h3>Que faire si je ne trouve pas le robinet d’arrêt général ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Il se trouve généralement près du compteur d’eau : placard technique, cave, garage, sous l’évier, ou dans un regard en limite de propriété pour une maison. En appartement, il peut aussi être sur le palier. Appelez-nous : nous vous aidons à le trouver.</p></details>
       </div>
     </div>
   </section>
@@ -229,12 +264,13 @@
       <div class="span-5 section-head">
         <h2 id="q-3-h">Notre entreprise</h2>
         <p>Qui intervient chez vous, et qui rappeler ensuite.</p>
+        
       </div>
-      <div class="faq span-6 start-7">
-        <div class="faq__item"><h3>Qui va intervenir chez moi ?</h3><p>Un plombier de notre entreprise, basé dans votre secteur. Tous nos plombiers sont expérimentés et appliquent la même charte qualité : prix annoncé avant travaux, travail soigné, facture détaillée. Vous gardez un seul interlocuteur : notre numéro.</p></div>
-        <div class="faq__item"><h3>Intervenez-vous dans tout le Gard ?</h3><p>Oui. Nous intervenons dans tout le Gard (30) : Nîmes et son agglomération, Alès et les Cévennes, Uzès et le Pont du Gard, Bagnols-sur-Cèze et le Gard rhodanien, Beaucaire et la Camargue gardoise, Sommières et la Vaunage. Le délai dépend de votre commune : appelez-nous, nous vous donnons un horaire réaliste.</p></div>
-        <div class="faq__item"><h3>Si j’ai un souci après l’intervention, qui dois-je appeler ?</h3><p>Le même numéro, le 07 54 86 49 39. L’entreprise reste votre interlocuteur et assure le suivi de l’intervention.</p></div>
-        <div class="faq__item"><h3>Êtes-vous assurés ?</h3><p>Oui. Notre entreprise dispose d’une assurance décennale et d’une responsabilité civile professionnelle, qui couvrent les travaux réalisés par nos plombiers.</p></div>
+      <div class="faq-acc span-6 start-7">
+        <details class="qa" open><summary><h3>Qui va intervenir chez moi ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Un plombier de notre entreprise, basé dans votre secteur. Tous nos plombiers sont expérimentés et appliquent la même charte qualité : prix annoncé avant travaux, travail soigné, facture détaillée. Vous gardez un seul interlocuteur : notre numéro.</p></details>
+        <details class="qa"><summary><h3>Intervenez-vous dans tout le Gard ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Oui. Nous intervenons dans tout le Gard (30) : Nîmes et son agglomération, Alès et les Cévennes, Uzès et le Pont du Gard, Bagnols-sur-Cèze et le Gard rhodanien, Beaucaire et la Camargue gardoise, Sommières et la Vaunage. Le délai dépend de votre commune : appelez-nous, nous vous donnons un horaire réaliste.</p></details>
+        <details class="qa"><summary><h3>Si j’ai un souci après l’intervention, qui dois-je appeler ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Le même numéro, le 07 54 86 49 39. L’entreprise reste votre interlocuteur et assure le suivi de l’intervention.</p></details>
+        <details class="qa"><summary><h3>Êtes-vous assurés ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Oui. Notre entreprise dispose d’une assurance décennale et d’une responsabilité civile professionnelle, qui couvrent les travaux réalisés par nos plombiers.</p></details>
       </div>
     </div>
   </section>
@@ -243,12 +279,13 @@
       <div class="span-5 section-head">
         <h2 id="q-4-h">Assurance et dégât des eaux</h2>
         <p>Facture, prise en charge et responsabilités.</p>
+        
       </div>
-      <div class="faq span-6 start-7">
-        <div class="faq__item"><h3>Puis-je avoir une facture pour mon assurance ?</h3><p>Oui, une facture détaillée vous est systématiquement remise, utile en cas de déclaration à votre assurance habitation.</p></div>
-        <div class="faq__item"><h3>Mon assurance prend-elle en charge l’intervention ?</h3><p>En cas de dégât des eaux, de nombreux contrats prennent en charge la recherche de fuite et une partie des réparations. Déclarez le sinistre rapidement ; notre facture détaillée vous servira de justificatif.</p></div>
-        <div class="faq__item"><h3>Qui paie la réparation en cas de dégât des eaux ?</h3><p>Cela dépend de l’origine de la fuite (votre installation, celle d’un voisin, les parties communes) et de vos contrats. Dans tous les cas, déclarez le sinistre à votre assureur : notre facture détaillée l’aide à déterminer les responsabilités.</p></div>
-        <div class="faq__item"><h3>La recherche de fuite est-elle prise en charge par l’assurance ?</h3><p>De nombreux contrats d’assurance habitation prennent en charge la recherche de fuite lorsqu’elle a causé un dégât des eaux. Vérifiez votre contrat : notre facture détaillée vous servira de justificatif.</p></div>
+      <div class="faq-acc span-6 start-7">
+        <details class="qa" open><summary><h3>Puis-je avoir une facture pour mon assurance ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Oui, une facture détaillée vous est systématiquement remise, utile en cas de déclaration à votre assurance habitation.</p></details>
+        <details class="qa"><summary><h3>Mon assurance prend-elle en charge l’intervention ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>En cas de dégât des eaux, de nombreux contrats prennent en charge la recherche de fuite et une partie des réparations. Déclarez le sinistre rapidement ; notre facture détaillée vous servira de justificatif.</p></details>
+        <details class="qa"><summary><h3>Qui paie la réparation en cas de dégât des eaux ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Cela dépend de l’origine de la fuite (votre installation, celle d’un voisin, les parties communes) et de vos contrats. Dans tous les cas, déclarez le sinistre à votre assureur : notre facture détaillée l’aide à déterminer les responsabilités.</p></details>
+        <details class="qa"><summary><h3>La recherche de fuite est-elle prise en charge par l’assurance ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>De nombreux contrats d’assurance habitation prennent en charge la recherche de fuite lorsqu’elle a causé un dégât des eaux. Vérifiez votre contrat : notre facture détaillée vous servira de justificatif.</p></details>
       </div>
     </div>
   </section>
@@ -257,23 +294,13 @@
       <div class="span-5 section-head">
         <h2 id="q-5-h">Équipements et travaux</h2>
         <p>Chauffe-eau, débouchage, matériel fourni.</p>
+        
       </div>
-      <div class="faq span-6 start-7">
-        <div class="faq__item"><h3>Faut-il réparer ou remplacer mon chauffe-eau ?</h3><p>Tout dépend de son âge et de la panne. Une résistance, un thermostat ou un groupe de sécurité se remplacent facilement. Si la cuve elle-même fuit ou si l’appareil est très ancien, le remplacement est souvent plus rentable. Nous vous donnons un avis honnête, chiffres à l’appui.</p></div>
-        <div class="faq__item"><h3>Utilisez-vous des produits chimiques ?</h3><p>Non. Nous débouchons mécaniquement (pompe, furet, démontage du siphon) : c’est plus efficace et cela n’abîme pas vos canalisations, contrairement aux produits corrosifs.</p></div>
-        <div class="faq__item"><h3>Puis-je acheter moi-même mon WC ou mon mitigeur ?</h3><p>Oui. Le plombier vérifie simplement que le matériel est compatible avec votre installation avant la pose. Il peut aussi vous conseiller avant l’achat.</p></div>
-        <div class="faq__item"><h3>Intervenez-vous sur toutes les marques de chauffe-eau ?</h3><p>Oui, nos plombiers interviennent sur toutes les marques de chauffe-eau électriques et ballons d’eau chaude, et peuvent vous conseiller sur les modèles thermodynamiques.</p></div>
-      </div>
-    </div>
-  </section>
-  <section class="section section--prose ground-surface" id="confiance" aria-labelledby="confiance-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="confiance-h">Pourquoi nous faire confiance</h2><p>Les mêmes engagements, quel que soit le plombier de notre équipe qui intervient chez vous.</p></div>
-      <div class="grid">
-        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 16.8 6.1 20l1.3-6.6L2.5 8.9l6.6-.8z"/></svg><h3>10 ans d’expérience</h3><p>Des plombiers de métier qui ont déjà rencontré à peu près toutes les pannes.</p></div>
-        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></svg><h3>Une seule entreprise</h3><p>Pas d’intermédiaire : ce sont nos propres plombiers qui interviennent, avec les mêmes méthodes partout.</p></div>
-        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><h3>Prix annoncé avant travaux</h3><p>Diagnostic d’abord, prix ensuite, intervention seulement avec votre accord.</p></div>
-        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><h3>Facture pour l’assurance</h3><p>Facture détaillée remise systématiquement, reconnue par les assureurs habitation.</p></div>
+      <div class="faq-acc span-6 start-7">
+        <details class="qa" open><summary><h3>Faut-il réparer ou remplacer mon chauffe-eau ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Tout dépend de son âge et de la panne. Une résistance, un thermostat ou un groupe de sécurité se remplacent facilement. Si la cuve elle-même fuit ou si l’appareil est très ancien, le remplacement est souvent plus rentable. Nous vous donnons un avis honnête, chiffres à l’appui.</p></details>
+        <details class="qa"><summary><h3>Utilisez-vous des produits chimiques ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Non. Nous débouchons mécaniquement (pompe, furet, démontage du siphon) : c’est plus efficace et cela n’abîme pas vos canalisations, contrairement aux produits corrosifs.</p></details>
+        <details class="qa"><summary><h3>Puis-je acheter moi-même mon WC ou mon mitigeur ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Oui. Le plombier vérifie simplement que le matériel est compatible avec votre installation avant la pose. Il peut aussi vous conseiller avant l’achat.</p></details>
+        <details class="qa"><summary><h3>Intervenez-vous sur toutes les marques de chauffe-eau ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Oui, nos plombiers interviennent sur toutes les marques de chauffe-eau électriques et ballons d’eau chaude, et peuvent vous conseiller sur les modèles thermodynamiques.</p></details>
       </div>
     </div>
   </section>
