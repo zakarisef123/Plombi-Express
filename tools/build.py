@@ -73,10 +73,6 @@ PH = {
     "sdb-grise": ("sdb-grise.jpg", "Salle de bains grise avec baignoire, meuble en bois clair et miroir rond éclairé"),
     "sdb-bois": ("sdb-bois.jpg", "Salle de bains claire avec baignoire encastrée, WC suspendu et lambris en bois"),
     "sdb-blanche": ("sdb-blanche.jpg", "Salle de bains blanche avec baignoire îlot et vasque posée"),
-    "step-appel": ("steps/step-appel.jpg", "Un plombier explique l’intervention à un client dans sa cuisine"),
-    "step-route": ("steps/step-route.jpg", "Un plombier intervient sur un collecteur d’eau"),
-    "step-diag": ("steps/step-diag.jpg", "Un plombier inspecte une canalisation à la lampe"),
-    "step-fini": ("steps/step-fini.jpg", "Salle de bain refaite avec double vasque, chantier terminé"),
     "sdb-vasque": ("sdb-vasque.jpg", "Salle de bains avec douche vitrée, double vasque et miroir en bois"),
 }
 
@@ -318,17 +314,33 @@ HEAD_CSS = """
   .page-index__links a:hover { border-color: var(--p-accent); color: var(--p-accent); }
   @media (max-width: 639px) { .page-index span { display: none; } }
   html { scroll-padding-top: 140px; }
-  /* étapes en bandeau défilant */
-  .flow__rows { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-  .flow__move { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; animation: assur 60s linear infinite; }
-  .flow__rows:hover .flow__move, .flow__rows:focus-within .flow__move { animation-play-state: paused; }
-  .flow__card { flex: none; width: clamp(280px, 30vw, 400px); margin-right: 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; padding-bottom: var(--s-5); }
-  .flow__card > :not(.flow__pic) { margin-inline: var(--s-5); }
-  .flow__pic { position: relative; margin: 0 0 var(--s-5); } .flow__pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .flow__n { position: absolute; left: var(--s-4); top: var(--s-4); padding: 6px 12px; border-radius: 999px; background: var(--p-accent); color: #fff; font-weight: 600; font-size: var(--t-small); }
-  .flow__n span { opacity: .7; font-weight: 500; }
-  .flow__card h3 { font-size: 20px; margin-bottom: var(--s-2); } .flow__card p { color: var(--muted); font-size: var(--t-small); }
-  @media (prefers-reduced-motion: reduce) { .flow__move { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 20px; } .flow__card[aria-hidden="true"] { display: none; } }
+  /* étapes : bandeau vidéo large */
+  main > section.band-reel:not(.hero):not([data-moment]) { padding: 0 !important; }
+  .reel { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(520px, 46vw, 680px); display: grid; color: #fff; background: var(--p-ink, #0f2a33); }
+  .reel__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .reel__shade { position: absolute; inset: 0; z-index: -1; background:
+    linear-gradient(90deg, rgb(10 30 37 / .82) 0%, rgb(10 30 37 / .55) 38%, rgb(10 30 37 / 0) 70%),
+    linear-gradient(0deg, rgb(10 30 37 / .75) 0%, rgb(10 30 37 / 0) 40%); }
+  .reel__in { display: grid; grid-template-rows: auto 1fr auto; gap: var(--s-6); padding-block: clamp(48px, 6vw, 88px) clamp(28px, 3vw, 40px); }
+  .reel__head h2 { color: #fff; } .reel__head p { color: rgb(255 255 255 / .8); max-width: 44ch; margin-top: var(--s-3); }
+  .reel__caps { display: grid; align-self: end; max-width: 520px; }
+  .reel__cap { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .5s; }
+  .reel__cap.is-on { opacity: 1; transform: none; }
+  .reel__k { font-size: var(--t-small); font-weight: 600; color: #f0a46e; letter-spacing: .02em; margin-bottom: var(--s-2); }
+  .reel__cap h3 { color: #fff; font-size: clamp(26px, 3vw, 40px); line-height: 1.1; margin-bottom: var(--s-3); }
+  .reel__cap p:last-child { color: rgb(255 255 255 / .86); font-size: 18px; }
+  .reel__tabs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); }
+  .reel__tab { all: unset; cursor: pointer; display: grid; gap: var(--s-3); width: 100%; color: rgb(255 255 255 / .6); font-size: var(--t-small); }
+  .reel__tab:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
+  .reel__tab.is-on, .reel__tab:hover { color: #fff; }
+  .reel__bar { height: 3px; border-radius: 3px; background: rgb(255 255 255 / .25); overflow: hidden; }
+  .reel__bar i { display: block; height: 100%; width: 100%; background: var(--p-accent); transform-origin: left; transform: scaleX(var(--p, 0)); }
+  .reel__lab b { color: #f0a46e; margin-right: 4px; }
+  .reel.is-still .reel__cap { opacity: 1; transform: none; position: static; grid-area: auto; }
+  .reel.is-still .reel__caps { max-width: none; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s-5); }
+  .reel.is-still .reel__tabs { display: none; }
+  @media (max-width: 767px) { .reel { min-height: 620px; } .reel__video { object-position: 72% 50%; } .reel__tabs { grid-template-columns: repeat(4, 1fr); gap: 8px; } .reel__lab { display: none; }
+    .reel__shade { background: linear-gradient(0deg, rgb(10 30 37 / .9) 0%, rgb(10 30 37 / .6) 50%, rgb(10 30 37 / .35) 100%); } }
   /* étapes */
   .steps { list-style: none; padding: 0; margin: 0; counter-reset: none; }
   .step { padding: 0 0 var(--s-5); overflow: hidden; position: relative; } .step > :not(.step__pic) { margin-inline: var(--s-5); }
@@ -629,31 +641,35 @@ def realisations_section(h2="Nos chantiers en images", ks=(0, 1, 2), line="Avant
   </section>
 """
 
-STEP_PICS = ("step-appel", "step-route", "step-diag", "step-fini")
+STEP_T = (0, 3.375, 7.125, 10.875)   # début de chaque étape dans la vidéo montée (15 s en boucle)
 def chapters_section():
-    """Les 4 étapes en bandeau qui défile (comme les assureurs) : arrêt au survol, liste fixe si mouvement réduit."""
+    """Les 4 étapes en bandeau large : une vidéo montée (un plan par étape), le texte suit la vidéo."""
     src = tp("home", "Du premier appel")
-    def card(i, k, t, p, dup):
-        hid = ' aria-hidden="true"' if dup else ""
-        return f"""<li class="flow__card"{hid}>
-          <figure class="flow__pic">{img(k, cls="")}<span class="flow__n">Étape {i + 1}<span>/4</span></span></figure>
-          <h3>{E(t)}</h3>
-          <p>{E(p)}</p>
-        </li>"""
-    cards = lambda dup: "\n        ".join(card(i, k, t, p, dup) for i, (k, (t, p)) in enumerate(zip(STEP_PICS, src["h3"])))
-    return f"""  <section class="section band-flow" id="intervention" aria-labelledby="intervention-h">
-    <div class="wrap"><div class="assur__head">
-      <h2 id="intervention-h">Comment ça se passe</h2>
-      <p>{E(src["p"][0])}</p>
-    </div></div>
-    <div class="flow__rows">
-      <ol class="flow__move">
-        {cards(False)}
-        {cards(True)}
-        {cards(True)}
-        {cards(True)}
-      </ol>
+    steps = src["h3"]
+    tabs = "".join(f"""<li><button type="button" class="reel__tab{' is-on' if i == 0 else ''}" data-t="{STEP_T[i]}" aria-label="Étape {i + 1} : {E(t)}"><span class="reel__bar"><i></i></span><span class="reel__lab"><b>{i + 1}</b> {E(t)}</span></button></li>""" for i, (t, p) in enumerate(steps))
+    caps = "".join(f"""<div class="reel__cap{' is-on' if i == 0 else ''}" data-i="{i}"><p class="reel__k">Étape {i + 1} sur 4</p><h3>{E(t)}</h3><p>{E(p)}</p></div>""" for i, (t, p) in enumerate(steps))
+    return f"""  <section class="band-reel" id="intervention" aria-labelledby="intervention-h">
+    <div class="reel">
+      <video class="reel__video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/etapes.jpg" aria-hidden="true" tabindex="-1">
+        <source src="/assets/video/etapes.webm" type="video/webm"><source src="/assets/video/etapes.mp4" type="video/mp4"></video>
+      <div class="reel__shade" aria-hidden="true"></div>
+      <div class="wrap reel__in">
+        <div class="reel__head"><h2 id="intervention-h">Comment ça se passe</h2><p>{E(src["p"][0])}</p></div>
+        <div class="reel__caps">{caps}</div>
+        <ol class="reel__tabs">{tabs}</ol>
+      </div>
     </div>
+    <script>(() => {{
+      const r = document.currentScript.previousElementSibling, v = r.querySelector('video'), T = {list(STEP_T)}, D = 15;
+      const tabs = [...r.querySelectorAll('.reel__tab')], caps = [...r.querySelectorAll('.reel__cap')];
+      let cur = 0;
+      const show = i => {{ if (i === cur) return; cur = i; tabs.forEach((b, k) => b.classList.toggle('is-on', k === i)); caps.forEach((c, k) => c.classList.toggle('is-on', k === i)); }};
+      const tick = () => {{ const t = v.currentTime; let i = 0; T.forEach((s, k) => {{ if (t >= s) i = k; }}); show(i);
+        const end = T[i + 1] ?? D; tabs.forEach((b, k) => b.style.setProperty('--p', k < i ? 1 : k > i ? 0 : (t - T[i]) / (end - T[i]))); requestAnimationFrame(tick); }};
+      tabs.forEach((b, k) => b.addEventListener('click', () => {{ v.currentTime = T[k] + 0.05; v.play().catch(() => {{}}); }}));
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {{ v.removeAttribute('autoplay'); v.pause(); r.classList.add('is-still'); }}
+      else requestAnimationFrame(tick);
+    }})();</script>
   </section>
 """
 
@@ -1331,7 +1347,7 @@ if __name__ == "__main__":
     legal("/credits/", f"Crédits photographiques | {BRAND}", "Crédits photographiques",
           ["La vidéo de l’en-tête (goutte d’eau) provient de Mixkit, sous la <a href=\"https://mixkit.co/license/#videoFree\">licence Mixkit</a>, recadrée et teintée.",
            "Les photos de chantiers (avant / après) sont celles de nos plombiers. Les logos des assureurs appartiennent à leurs propriétaires respectifs et illustrent des sinistres pris en charge sur nos factures.",
-           "Les photos des prestations et des étapes 1, 2 et 4 viennent du site Teddy-ets, l’autre enseigne de notre entreprise.",
+           "Les photos des prestations viennent du site Teddy-ets, l’autre enseigne de notre entreprise. La vidéo « Comment ça se passe » est un montage de plans Mixkit (même licence) et d’une photo Teddy-ets.",
            "Les autres photographies proviennent d’Unsplash, sous la <a href=\"https://unsplash.com/license\">licence Unsplash</a>.",
            "<ul>" + "".join(f"<li>{E(alt)} ({f})</li>" for f, alt in PH.values()) + "</ul>",
            "Liste des communes : geo.api.gouv.fr (Licence Ouverte)."])

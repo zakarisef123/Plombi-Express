@@ -158,17 +158,33 @@
   .page-index__links a:hover { border-color: var(--p-accent); color: var(--p-accent); }
   @media (max-width: 639px) { .page-index span { display: none; } }
   html { scroll-padding-top: 140px; }
-  /* étapes en bandeau défilant */
-  .flow__rows { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-  .flow__move { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; animation: assur 60s linear infinite; }
-  .flow__rows:hover .flow__move, .flow__rows:focus-within .flow__move { animation-play-state: paused; }
-  .flow__card { flex: none; width: clamp(280px, 30vw, 400px); margin-right: 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; padding-bottom: var(--s-5); }
-  .flow__card > :not(.flow__pic) { margin-inline: var(--s-5); }
-  .flow__pic { position: relative; margin: 0 0 var(--s-5); } .flow__pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .flow__n { position: absolute; left: var(--s-4); top: var(--s-4); padding: 6px 12px; border-radius: 999px; background: var(--p-accent); color: #fff; font-weight: 600; font-size: var(--t-small); }
-  .flow__n span { opacity: .7; font-weight: 500; }
-  .flow__card h3 { font-size: 20px; margin-bottom: var(--s-2); } .flow__card p { color: var(--muted); font-size: var(--t-small); }
-  @media (prefers-reduced-motion: reduce) { .flow__move { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 20px; } .flow__card[aria-hidden="true"] { display: none; } }
+  /* étapes : bandeau vidéo large */
+  main > section.band-reel:not(.hero):not([data-moment]) { padding: 0 !important; }
+  .reel { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(520px, 46vw, 680px); display: grid; color: #fff; background: var(--p-ink, #0f2a33); }
+  .reel__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .reel__shade { position: absolute; inset: 0; z-index: -1; background:
+    linear-gradient(90deg, rgb(10 30 37 / .82) 0%, rgb(10 30 37 / .55) 38%, rgb(10 30 37 / 0) 70%),
+    linear-gradient(0deg, rgb(10 30 37 / .75) 0%, rgb(10 30 37 / 0) 40%); }
+  .reel__in { display: grid; grid-template-rows: auto 1fr auto; gap: var(--s-6); padding-block: clamp(48px, 6vw, 88px) clamp(28px, 3vw, 40px); }
+  .reel__head h2 { color: #fff; } .reel__head p { color: rgb(255 255 255 / .8); max-width: 44ch; margin-top: var(--s-3); }
+  .reel__caps { display: grid; align-self: end; max-width: 520px; }
+  .reel__cap { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .5s; }
+  .reel__cap.is-on { opacity: 1; transform: none; }
+  .reel__k { font-size: var(--t-small); font-weight: 600; color: #f0a46e; letter-spacing: .02em; margin-bottom: var(--s-2); }
+  .reel__cap h3 { color: #fff; font-size: clamp(26px, 3vw, 40px); line-height: 1.1; margin-bottom: var(--s-3); }
+  .reel__cap p:last-child { color: rgb(255 255 255 / .86); font-size: 18px; }
+  .reel__tabs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); }
+  .reel__tab { all: unset; cursor: pointer; display: grid; gap: var(--s-3); width: 100%; color: rgb(255 255 255 / .6); font-size: var(--t-small); }
+  .reel__tab:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
+  .reel__tab.is-on, .reel__tab:hover { color: #fff; }
+  .reel__bar { height: 3px; border-radius: 3px; background: rgb(255 255 255 / .25); overflow: hidden; }
+  .reel__bar i { display: block; height: 100%; width: 100%; background: var(--p-accent); transform-origin: left; transform: scaleX(var(--p, 0)); }
+  .reel__lab b { color: #f0a46e; margin-right: 4px; }
+  .reel.is-still .reel__cap { opacity: 1; transform: none; position: static; grid-area: auto; }
+  .reel.is-still .reel__caps { max-width: none; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s-5); }
+  .reel.is-still .reel__tabs { display: none; }
+  @media (max-width: 767px) { .reel { min-height: 620px; } .reel__video { object-position: 72% 50%; } .reel__tabs { grid-template-columns: repeat(4, 1fr); gap: 8px; } .reel__lab { display: none; }
+    .reel__shade { background: linear-gradient(0deg, rgb(10 30 37 / .9) 0%, rgb(10 30 37 / .6) 50%, rgb(10 30 37 / .35) 100%); } }
   /* étapes */
   .steps { list-style: none; padding: 0; margin: 0; counter-reset: none; }
   .step { padding: 0 0 var(--s-5); overflow: hidden; position: relative; } .step > :not(.step__pic) { margin-inline: var(--s-5); }
@@ -410,95 +426,28 @@
       <p class="prix-note">Tarifs indicatifs TTC, main-d’œuvre, hors pièces. Le prix exact est annoncé après le diagnostic, avant les travaux.</p>
     </div>
   </section>
-  <section class="section band-flow" id="intervention" aria-labelledby="intervention-h">
-    <div class="wrap"><div class="assur__head">
-      <h2 id="intervention-h">Comment ça se passe</h2>
-      <p>Quatre étapes pour retrouver l’esprit tranquille, du premier appel à la facture.</p>
-    </div></div>
-    <div class="flow__rows">
-      <ol class="flow__move">
-        <li class="flow__card">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-appel.jpg" alt="Un plombier explique l’intervention à un client dans sa cuisine" loading="lazy" data-source="library" data-subject="Un plombier explique l’intervention à un client dans sa cuisine"><span class="flow__n">Étape 1<span>/4</span></span></figure>
-          <h3>Un seul numéro</h3>
-          <p>Vous nous expliquez la situation, nous vous conseillons tout de suite par téléphone.</p>
-        </li>
-        <li class="flow__card">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-route.jpg" alt="Un plombier intervient sur un collecteur d’eau" loading="lazy" data-source="library" data-subject="Un plombier intervient sur un collecteur d’eau"><span class="flow__n">Étape 2<span>/4</span></span></figure>
-          <h3>Le plombier le plus proche</h3>
-          <p>Nous envoyons le plombier de notre équipe le plus proche de chez vous et vous annonçons le délai.</p>
-        </li>
-        <li class="flow__card">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-diag.jpg" alt="Un plombier inspecte une canalisation à la lampe" loading="lazy" data-source="library" data-subject="Un plombier inspecte une canalisation à la lampe"><span class="flow__n">Étape 3<span>/4</span></span></figure>
-          <h3>Diagnostic &amp; prix</h3>
-          <p>Sur place, il identifie l’origine du problème et vous annonce le prix avant de commencer.</p>
-        </li>
-        <li class="flow__card">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-fini.jpg" alt="Salle de bain refaite avec double vasque, chantier terminé" loading="lazy" data-source="library" data-subject="Salle de bain refaite avec double vasque, chantier terminé"><span class="flow__n">Étape 4<span>/4</span></span></figure>
-          <h3>Intervention &amp; suivi</h3>
-          <p>Travail soigné, facture détaillée, et le même numéro pour tout suivi.</p>
-        </li>
-        <li class="flow__card" aria-hidden="true">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-appel.jpg" alt="Un plombier explique l’intervention à un client dans sa cuisine" loading="lazy" data-source="library" data-subject="Un plombier explique l’intervention à un client dans sa cuisine"><span class="flow__n">Étape 1<span>/4</span></span></figure>
-          <h3>Un seul numéro</h3>
-          <p>Vous nous expliquez la situation, nous vous conseillons tout de suite par téléphone.</p>
-        </li>
-        <li class="flow__card" aria-hidden="true">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-route.jpg" alt="Un plombier intervient sur un collecteur d’eau" loading="lazy" data-source="library" data-subject="Un plombier intervient sur un collecteur d’eau"><span class="flow__n">Étape 2<span>/4</span></span></figure>
-          <h3>Le plombier le plus proche</h3>
-          <p>Nous envoyons le plombier de notre équipe le plus proche de chez vous et vous annonçons le délai.</p>
-        </li>
-        <li class="flow__card" aria-hidden="true">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-diag.jpg" alt="Un plombier inspecte une canalisation à la lampe" loading="lazy" data-source="library" data-subject="Un plombier inspecte une canalisation à la lampe"><span class="flow__n">Étape 3<span>/4</span></span></figure>
-          <h3>Diagnostic &amp; prix</h3>
-          <p>Sur place, il identifie l’origine du problème et vous annonce le prix avant de commencer.</p>
-        </li>
-        <li class="flow__card" aria-hidden="true">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-fini.jpg" alt="Salle de bain refaite avec double vasque, chantier terminé" loading="lazy" data-source="library" data-subject="Salle de bain refaite avec double vasque, chantier terminé"><span class="flow__n">Étape 4<span>/4</span></span></figure>
-          <h3>Intervention &amp; suivi</h3>
-          <p>Travail soigné, facture détaillée, et le même numéro pour tout suivi.</p>
-        </li>
-        <li class="flow__card" aria-hidden="true">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-appel.jpg" alt="Un plombier explique l’intervention à un client dans sa cuisine" loading="lazy" data-source="library" data-subject="Un plombier explique l’intervention à un client dans sa cuisine"><span class="flow__n">Étape 1<span>/4</span></span></figure>
-          <h3>Un seul numéro</h3>
-          <p>Vous nous expliquez la situation, nous vous conseillons tout de suite par téléphone.</p>
-        </li>
-        <li class="flow__card" aria-hidden="true">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-route.jpg" alt="Un plombier intervient sur un collecteur d’eau" loading="lazy" data-source="library" data-subject="Un plombier intervient sur un collecteur d’eau"><span class="flow__n">Étape 2<span>/4</span></span></figure>
-          <h3>Le plombier le plus proche</h3>
-          <p>Nous envoyons le plombier de notre équipe le plus proche de chez vous et vous annonçons le délai.</p>
-        </li>
-        <li class="flow__card" aria-hidden="true">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-diag.jpg" alt="Un plombier inspecte une canalisation à la lampe" loading="lazy" data-source="library" data-subject="Un plombier inspecte une canalisation à la lampe"><span class="flow__n">Étape 3<span>/4</span></span></figure>
-          <h3>Diagnostic &amp; prix</h3>
-          <p>Sur place, il identifie l’origine du problème et vous annonce le prix avant de commencer.</p>
-        </li>
-        <li class="flow__card" aria-hidden="true">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-fini.jpg" alt="Salle de bain refaite avec double vasque, chantier terminé" loading="lazy" data-source="library" data-subject="Salle de bain refaite avec double vasque, chantier terminé"><span class="flow__n">Étape 4<span>/4</span></span></figure>
-          <h3>Intervention &amp; suivi</h3>
-          <p>Travail soigné, facture détaillée, et le même numéro pour tout suivi.</p>
-        </li>
-        <li class="flow__card" aria-hidden="true">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-appel.jpg" alt="Un plombier explique l’intervention à un client dans sa cuisine" loading="lazy" data-source="library" data-subject="Un plombier explique l’intervention à un client dans sa cuisine"><span class="flow__n">Étape 1<span>/4</span></span></figure>
-          <h3>Un seul numéro</h3>
-          <p>Vous nous expliquez la situation, nous vous conseillons tout de suite par téléphone.</p>
-        </li>
-        <li class="flow__card" aria-hidden="true">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-route.jpg" alt="Un plombier intervient sur un collecteur d’eau" loading="lazy" data-source="library" data-subject="Un plombier intervient sur un collecteur d’eau"><span class="flow__n">Étape 2<span>/4</span></span></figure>
-          <h3>Le plombier le plus proche</h3>
-          <p>Nous envoyons le plombier de notre équipe le plus proche de chez vous et vous annonçons le délai.</p>
-        </li>
-        <li class="flow__card" aria-hidden="true">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-diag.jpg" alt="Un plombier inspecte une canalisation à la lampe" loading="lazy" data-source="library" data-subject="Un plombier inspecte une canalisation à la lampe"><span class="flow__n">Étape 3<span>/4</span></span></figure>
-          <h3>Diagnostic &amp; prix</h3>
-          <p>Sur place, il identifie l’origine du problème et vous annonce le prix avant de commencer.</p>
-        </li>
-        <li class="flow__card" aria-hidden="true">
-          <figure class="flow__pic"><img class="" src="/assets/img/steps/step-fini.jpg" alt="Salle de bain refaite avec double vasque, chantier terminé" loading="lazy" data-source="library" data-subject="Salle de bain refaite avec double vasque, chantier terminé"><span class="flow__n">Étape 4<span>/4</span></span></figure>
-          <h3>Intervention &amp; suivi</h3>
-          <p>Travail soigné, facture détaillée, et le même numéro pour tout suivi.</p>
-        </li>
-      </ol>
+  <section class="band-reel" id="intervention" aria-labelledby="intervention-h">
+    <div class="reel">
+      <video class="reel__video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/etapes.jpg" aria-hidden="true" tabindex="-1">
+        <source src="/assets/video/etapes.webm" type="video/webm"><source src="/assets/video/etapes.mp4" type="video/mp4"></video>
+      <div class="reel__shade" aria-hidden="true"></div>
+      <div class="wrap reel__in">
+        <div class="reel__head"><h2 id="intervention-h">Comment ça se passe</h2><p>Quatre étapes pour retrouver l’esprit tranquille, du premier appel à la facture.</p></div>
+        <div class="reel__caps"><div class="reel__cap is-on" data-i="0"><p class="reel__k">Étape 1 sur 4</p><h3>Un seul numéro</h3><p>Vous nous expliquez la situation, nous vous conseillons tout de suite par téléphone.</p></div><div class="reel__cap" data-i="1"><p class="reel__k">Étape 2 sur 4</p><h3>Le plombier le plus proche</h3><p>Nous envoyons le plombier de notre équipe le plus proche de chez vous et vous annonçons le délai.</p></div><div class="reel__cap" data-i="2"><p class="reel__k">Étape 3 sur 4</p><h3>Diagnostic &amp; prix</h3><p>Sur place, il identifie l’origine du problème et vous annonce le prix avant de commencer.</p></div><div class="reel__cap" data-i="3"><p class="reel__k">Étape 4 sur 4</p><h3>Intervention &amp; suivi</h3><p>Travail soigné, facture détaillée, et le même numéro pour tout suivi.</p></div></div>
+        <ol class="reel__tabs"><li><button type="button" class="reel__tab is-on" data-t="0" aria-label="Étape 1 : Un seul numéro"><span class="reel__bar"><i></i></span><span class="reel__lab"><b>1</b> Un seul numéro</span></button></li><li><button type="button" class="reel__tab" data-t="3.375" aria-label="Étape 2 : Le plombier le plus proche"><span class="reel__bar"><i></i></span><span class="reel__lab"><b>2</b> Le plombier le plus proche</span></button></li><li><button type="button" class="reel__tab" data-t="7.125" aria-label="Étape 3 : Diagnostic &amp; prix"><span class="reel__bar"><i></i></span><span class="reel__lab"><b>3</b> Diagnostic &amp; prix</span></button></li><li><button type="button" class="reel__tab" data-t="10.875" aria-label="Étape 4 : Intervention &amp; suivi"><span class="reel__bar"><i></i></span><span class="reel__lab"><b>4</b> Intervention &amp; suivi</span></button></li></ol>
+      </div>
     </div>
+    <script>(() => {
+      const r = document.currentScript.previousElementSibling, v = r.querySelector('video'), T = [0, 3.375, 7.125, 10.875], D = 15;
+      const tabs = [...r.querySelectorAll('.reel__tab')], caps = [...r.querySelectorAll('.reel__cap')];
+      let cur = 0;
+      const show = i => { if (i === cur) return; cur = i; tabs.forEach((b, k) => b.classList.toggle('is-on', k === i)); caps.forEach((c, k) => c.classList.toggle('is-on', k === i)); };
+      const tick = () => { const t = v.currentTime; let i = 0; T.forEach((s, k) => { if (t >= s) i = k; }); show(i);
+        const end = T[i + 1] ?? D; tabs.forEach((b, k) => b.style.setProperty('--p', k < i ? 1 : k > i ? 0 : (t - T[i]) / (end - T[i]))); requestAnimationFrame(tick); };
+      tabs.forEach((b, k) => b.addEventListener('click', () => { v.currentTime = T[k] + 0.05; v.play().catch(() => {}); }));
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); r.classList.add('is-still'); }
+      else requestAnimationFrame(tick);
+    })();</script>
   </section>
   <section class="section section--prose" id="secteur" aria-labelledby="secteur-h">
     <div class="wrap grid grid--top">
