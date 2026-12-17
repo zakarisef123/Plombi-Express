@@ -158,6 +158,17 @@
   .page-index__links a:hover { border-color: var(--p-accent); color: var(--p-accent); }
   @media (max-width: 639px) { .page-index span { display: none; } }
   html { scroll-padding-top: 140px; }
+  /* étapes en bandeau défilant */
+  .flow__rows { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .flow__move { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; animation: assur 60s linear infinite; }
+  .flow__rows:hover .flow__move, .flow__rows:focus-within .flow__move { animation-play-state: paused; }
+  .flow__card { flex: none; width: clamp(280px, 30vw, 400px); margin-right: 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; padding-bottom: var(--s-5); }
+  .flow__card > :not(.flow__pic) { margin-inline: var(--s-5); }
+  .flow__pic { position: relative; margin: 0 0 var(--s-5); } .flow__pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .flow__n { position: absolute; left: var(--s-4); top: var(--s-4); padding: 6px 12px; border-radius: 999px; background: var(--p-accent); color: #fff; font-weight: 600; font-size: var(--t-small); }
+  .flow__n span { opacity: .7; font-weight: 500; }
+  .flow__card h3 { font-size: 20px; margin-bottom: var(--s-2); } .flow__card p { color: var(--muted); font-size: var(--t-small); }
+  @media (prefers-reduced-motion: reduce) { .flow__move { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 20px; } .flow__card[aria-hidden="true"] { display: none; } }
   /* étapes */
   .steps { list-style: none; padding: 0; margin: 0; counter-reset: none; }
   .step { padding: 0 0 var(--s-5); overflow: hidden; position: relative; } .step > :not(.step__pic) { margin-inline: var(--s-5); }
@@ -261,9 +272,9 @@
       </div>
       <div class="hero__media span-6 start-7">
         <img class="" src="/assets/img/services/renovation-salle-de-bain.jpg" alt="Salle de bain rénovée avec double vasque, douche et baignoire" fetchpriority="high" data-source="library" data-subject="Salle de bain rénovée avec double vasque, douche et baignoire" style="--ly-pos: 55% 50%">
-        <div class="ly-float">
+        <div class="ly-float ly-float--br">
           <div class="ly-float__row"><span class="ly-live">Avant travaux</span></div>
-          <div class="ly-float__title">Dès 4 900 € TTC, prix exact annoncé avant travaux</div>
+          <div class="ly-float__title">Sur devis, visite et chiffrage gratuits</div>
         </div>
       </div>
     </div></div>
@@ -331,7 +342,7 @@
   </section>
   <section class="section section--prose ground-surface" id="s-4" aria-labelledby="s-4-h">
     <div class="wrap grid grid--top">
-      <div class="span-6 prose"><h2 id="s-4-h">Combien ça coûte ?</h2><p>Dès 4 900 € TTC pour une rénovation complète (main-d’œuvre, hors pièces).</p><p>Le prix dépend de la panne, de l’accès à l’installation et des pièces à remplacer : c’est pourquoi nous ne donnons pas de tarif « au hasard » au téléphone. En revanche, nous vous expliquons dès l’appel comment se compose le prix, et le plombier vous annonce le montant exact sur place, avant de commencer. Vous acceptez ou non : rien n’est fait sans votre accord.</p><p>Pour les travaux plus importants, un devis écrit et détaillé vous est remis. À la fin, vous recevez une facture détaillée, utile si votre assurance habitation prend en charge le sinistre. Un projet de rénovation fait toujours l’objet d’un devis écrit, gratuit et sans engagement.</p></div>
+      <div class="span-6 prose"><h2 id="s-4-h">Combien ça coûte ?</h2><p>Sur devis pour une rénovation complète : chaque projet est chiffré après une visite gratuite, prix ferme avant travaux.</p><p>Le prix dépend de la panne, de l’accès à l’installation et des pièces à remplacer : c’est pourquoi nous ne donnons pas de tarif « au hasard » au téléphone. En revanche, nous vous expliquons dès l’appel comment se compose le prix, et le plombier vous annonce le montant exact sur place, avant de commencer. Vous acceptez ou non : rien n’est fait sans votre accord.</p><p>Pour les travaux plus importants, un devis écrit et détaillé vous est remis. À la fin, vous recevez une facture détaillée, utile si votre assurance habitation prend en charge le sinistre. Un projet de rénovation fait toujours l’objet d’un devis écrit, gratuit et sans engagement.</p></div>
       <figure class="pl-photo span-5 start-8" style="--pl-r: 0.8"><img class="" src="/assets/img/sdb-bois.jpg" alt="Salle de bains claire avec baignoire encastrée, WC suspendu et lambris en bois" loading="lazy" data-source="library" data-subject="Salle de bains claire avec baignoire encastrée, WC suspendu et lambris en bois"></figure>
     </div>
   </section>

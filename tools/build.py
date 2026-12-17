@@ -73,6 +73,10 @@ PH = {
     "sdb-grise": ("sdb-grise.jpg", "Salle de bains grise avec baignoire, meuble en bois clair et miroir rond éclairé"),
     "sdb-bois": ("sdb-bois.jpg", "Salle de bains claire avec baignoire encastrée, WC suspendu et lambris en bois"),
     "sdb-blanche": ("sdb-blanche.jpg", "Salle de bains blanche avec baignoire îlot et vasque posée"),
+    "step-appel": ("steps/step-appel.jpg", "Un plombier explique l’intervention à un client dans sa cuisine"),
+    "step-route": ("steps/step-route.jpg", "Un plombier intervient sur un collecteur d’eau"),
+    "step-diag": ("steps/step-diag.jpg", "Un plombier inspecte une canalisation à la lampe"),
+    "step-fini": ("steps/step-fini.jpg", "Salle de bain refaite avec double vasque, chantier terminé"),
     "sdb-vasque": ("sdb-vasque.jpg", "Salle de bains avec douche vitrée, double vasque et miroir en bois"),
 }
 
@@ -314,6 +318,17 @@ HEAD_CSS = """
   .page-index__links a:hover { border-color: var(--p-accent); color: var(--p-accent); }
   @media (max-width: 639px) { .page-index span { display: none; } }
   html { scroll-padding-top: 140px; }
+  /* étapes en bandeau défilant */
+  .flow__rows { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .flow__move { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; animation: assur 60s linear infinite; }
+  .flow__rows:hover .flow__move, .flow__rows:focus-within .flow__move { animation-play-state: paused; }
+  .flow__card { flex: none; width: clamp(280px, 30vw, 400px); margin-right: 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; padding-bottom: var(--s-5); }
+  .flow__card > :not(.flow__pic) { margin-inline: var(--s-5); }
+  .flow__pic { position: relative; margin: 0 0 var(--s-5); } .flow__pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .flow__n { position: absolute; left: var(--s-4); top: var(--s-4); padding: 6px 12px; border-radius: 999px; background: var(--p-accent); color: #fff; font-weight: 600; font-size: var(--t-small); }
+  .flow__n span { opacity: .7; font-weight: 500; }
+  .flow__card h3 { font-size: 20px; margin-bottom: var(--s-2); } .flow__card p { color: var(--muted); font-size: var(--t-small); }
+  @media (prefers-reduced-motion: reduce) { .flow__move { animation: none; width: auto; flex-wrap: wrap; justify-content: center; row-gap: 20px; } .flow__card[aria-hidden="true"] { display: none; } }
   /* étapes */
   .steps { list-style: none; padding: 0; margin: 0; counter-reset: none; }
   .step { padding: 0 0 var(--s-5); overflow: hidden; position: relative; } .step > :not(.step__pic) { margin-inline: var(--s-5); }
@@ -541,7 +556,7 @@ def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}",
       </div>
       <div class="hero__media span-6 start-7">
         {img(photo, cls="", lazy=False, extra=' style="--ly-pos: 55% 50%"')}
-        <div class="ly-float">
+        <div class="ly-float ly-float--br">
           <div class="ly-float__row"><span class="ly-live">Avant travaux</span></div>
           <div class="ly-float__title">{E(float_title)}</div>
         </div>
@@ -553,11 +568,12 @@ def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}",
 # Tarifs indicatifs TTC (main-d’œuvre, hors pièces), milieu de marché dans le Gard : à valider par l’entreprise.
 PRIX = {"recherche-de-fuite": (149, "la recherche de fuite"), "debouchage-canalisation": (89, "le débouchage"),
         "chauffe-eau": (99, "le dépannage"), "installation-sanitaire": (149, "la pose d’un WC ou d’un lavabo"),
-        "degat-des-eaux": (119, "la mise en sécurité"), "renovation-salle-de-bain": (4900, "une rénovation complète"),
+        "degat-des-eaux": (119, "la mise en sécurité"), "renovation-salle-de-bain": (None, "une rénovation complète"),
         "assainissement": (249, "la vidange ou le curage")}
 PRIX_NOTE = "Tarifs indicatifs TTC, main-d’œuvre, hors pièces. Le prix exact est annoncé après le diagnostic, avant les travaux."
 def euros(n): return f"{n:,}".replace(",", "\u202f") + "\u00a0€"
-def prix_txt(slug): return f"Dès {euros(PRIX[slug][0])}"
+def prix_txt(slug): return f"Dès {euros(PRIX[slug][0])}" if PRIX[slug][0] else "Sur devis"
+def prix_ttc(slug): return prix_txt(slug) + (" TTC" if PRIX[slug][0] else "")
 
 def devis_href(slug="", commune=""):
     q = "&".join(x for x in (f"prestation={slug}" if slug else "", f"commune={quote(commune)}" if commune else "") if x)
@@ -572,7 +588,7 @@ def services_section(where="", photo="cles", h2="Prestations de plomberie", comm
     by = {x["slug"]: x for x in SERVICES}
     tiles = "\n".join(f"""        <article class="tile {cls}">
           {img("svc-" + sl, cls="tile__img")}
-          <div class="tile__top"><span class="tile__cat">{cat}</span><span class="tile__prix" data-assumed>dès <strong>{euros(PRIX[sl][0])}</strong></span></div>
+          <div class="tile__top"><span class="tile__cat">{cat}</span><span class="tile__prix" data-assumed>{f"dès <strong>{euros(PRIX[sl][0])}</strong>" if PRIX[sl][0] else "<strong>Sur devis</strong>"}</span></div>
           <div class="tile__body">
             <h3><a class="tile__link" href="/{sl}/">{E(by[sl]["nom"])}</a></h3>
             <p>{E(MENU_LINE[sl])}</p>
@@ -613,19 +629,29 @@ def realisations_section(h2="Nos chantiers en images", ks=(0, 1, 2), line="Avant
   </section>
 """
 
+STEP_PICS = ("step-appel", "step-route", "step-diag", "step-fini")
 def chapters_section():
+    """Les 4 étapes en bandeau qui défile (comme les assureurs) : arrêt au survol, liste fixe si mouvement réduit."""
     src = tp("home", "Du premier appel")
-    items = "\n".join(f"""        <li class="card step span-3">
-          <figure class="step__pic">{img(k, cls="")}</figure>
-          <span class="step__n">{i + 1}</span>
+    def card(i, k, t, p, dup):
+        hid = ' aria-hidden="true"' if dup else ""
+        return f"""<li class="flow__card"{hid}>
+          <figure class="flow__pic">{img(k, cls="")}<span class="flow__n">Étape {i + 1}<span>/4</span></span></figure>
           <h3>{E(t)}</h3>
           <p>{E(p)}</p>
-        </li>""" for i, (k, (t, p)) in enumerate(zip(("devis", "tuyaux", "fuite", "robinet"), src["h3"])))
-    return f"""  <section class="section section--prose" id="intervention" aria-labelledby="intervention-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="intervention-h">Comment ça se passe</h2><p>{E(src["p"][0])}</p></div>
-      <ol class="grid cards-grid steps">
-{items}
+        </li>"""
+    cards = lambda dup: "\n        ".join(card(i, k, t, p, dup) for i, (k, (t, p)) in enumerate(zip(STEP_PICS, src["h3"])))
+    return f"""  <section class="section band-flow" id="intervention" aria-labelledby="intervention-h">
+    <div class="wrap"><div class="assur__head">
+      <h2 id="intervention-h">Comment ça se passe</h2>
+      <p>{E(src["p"][0])}</p>
+    </div></div>
+    <div class="flow__rows">
+      <ol class="flow__move">
+        {cards(False)}
+        {cards(True)}
+        {cards(True)}
+        {cards(True)}
       </ol>
     </div>
   </section>
@@ -994,7 +1020,7 @@ def prose_sections(secs, photos, prefix):
 """)
         else:
             if s["h2"].startswith("Combien") and photos.get("slug") in PRIX:
-                ps = [f"{prix_txt(photos['slug'])} TTC pour {PRIX[photos['slug']][1]} (main-d’œuvre, hors pièces)."] + ps
+                ps = [f"{prix_txt(photos['slug'])} TTC pour {PRIX[photos['slug']][1]} (main-d’œuvre, hors pièces)." if PRIX[photos['slug']][0] else f"Sur devis pour {PRIX[photos['slug']][1]} : chaque projet est chiffré après une visite gratuite, prix ferme avant travaux."] + ps
             nxt = secs[i + 1] if i + 1 < len(secs) else None
             if nxt and not (nxt["li"] or nxt.get("h3") or "chantiers" in nxt["h2"].lower()):
                 ps2 = [p for p in nxt["p"] if not p.startswith(CTA_LINES)]
@@ -1070,7 +1096,7 @@ def page_service(s):
     body = (head(f"{s['nom']} à Nîmes et dans le Gard | {BRAND}", t["lead"], f"/{s['slug']}/", moment=False,
                  ld={"crumbs": crumbs, "faq": faq, "service": s["nom"]})
             + nav("/prestations/") + '<main id="top">\n'
-            + hero(t["h1"], t["lead"], "svc-" + s["slug"], f"{prix_txt(s['slug'])} TTC, prix exact annoncé avant travaux", crumbs_html(crumbs), main=("Demander un devis gratuit", "#demande"))
+            + hero(t["h1"], t["lead"], "svc-" + s["slug"], f"{prix_ttc(s['slug'])}, prix exact annoncé avant travaux" if PRIX[s['slug']][0] else "Sur devis, visite et chiffrage gratuits", crumbs_html(crumbs), main=("Demander un devis gratuit", "#demande"))
             + page_index(toc)
             + confiance_strip()
             + prose
@@ -1081,7 +1107,7 @@ def page_service(s):
     write(f"/{s['slug']}/", body)
 
 def tarifs_section():
-    rows = "\n".join(f'          <li><a class="rows__name" href="/{x["slug"]}/">{E(x["nom"])}</a><p>{E(PRIX[x["slug"]][1][0].upper() + PRIX[x["slug"]][1][1:])}</p><span class="rows__value">{prix_txt(x["slug"])} TTC</span></li>' for x in SERVICES)
+    rows = "\n".join(f'          <li><a class="rows__name" href="/{x["slug"]}/">{E(x["nom"])}</a><p>{E(PRIX[x["slug"]][1][0].upper() + PRIX[x["slug"]][1][1:])}</p><span class="rows__value">{prix_ttc(x["slug"])}</span></li>' for x in SERVICES)
     return f"""  <section class="section section--prose ground-surface" id="tarifs" aria-labelledby="tarifs-h">
     <div class="wrap grid grid--top">
       <div class="span-5 section-head">
@@ -1305,6 +1331,7 @@ if __name__ == "__main__":
     legal("/credits/", f"Crédits photographiques | {BRAND}", "Crédits photographiques",
           ["La vidéo de l’en-tête (goutte d’eau) provient de Mixkit, sous la <a href=\"https://mixkit.co/license/#videoFree\">licence Mixkit</a>, recadrée et teintée.",
            "Les photos de chantiers (avant / après) sont celles de nos plombiers. Les logos des assureurs appartiennent à leurs propriétaires respectifs et illustrent des sinistres pris en charge sur nos factures.",
+           "Les photos des prestations et des étapes 1, 2 et 4 viennent du site Teddy-ets, l’autre enseigne de notre entreprise.",
            "Les autres photographies proviennent d’Unsplash, sous la <a href=\"https://unsplash.com/license\">licence Unsplash</a>.",
            "<ul>" + "".join(f"<li>{E(alt)} ({f})</li>" for f, alt in PH.values()) + "</ul>",
            "Liste des communes : geo.api.gouv.fr (Licence Ouverte)."])
