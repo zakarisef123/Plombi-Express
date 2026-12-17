@@ -179,6 +179,46 @@
   .qa__ico::before, .qa__ico::after { content: ""; position: absolute; left: 8px; right: 8px; top: 13px; height: 1.6px; background: currentColor; transition: transform .2s; }
   .qa__ico::after { transform: rotate(90deg); } .qa[open] .qa__ico::after { transform: rotate(0); }
   .qa p { padding-bottom: var(--s-5); color: var(--muted); max-width: 62ch; }
+  /* vidéo de goutte d’eau en fond de l’en-tête, sous un voile clair pour garder le texte lisible */
+  .hero--video { position: relative; isolation: isolate; }
+  .hero__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .hero__bg video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
+  .hero__bg::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgb(243 246 247 / .9) 0%, rgb(243 246 247 / .72) 42%, rgb(243 246 247 / .25) 100%); }
+  @media (max-width: 1023px) { .hero__bg::after { background: linear-gradient(180deg, rgb(243 246 247 / .88) 0%, rgb(243 246 247 / .7) 55%, rgb(243 246 247 / .35) 100%); } }
+  /* mosaïque des prestations */
+  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 260px; gap: 16px; }
+  .tile { position: relative; overflow: hidden; border-radius: var(--r-lg); color: #fff; isolation: isolate; background: var(--p-ink); }
+  .tile.t-big { grid-column: span 6; grid-row: span 2; } .tile.t-sm { grid-column: span 3; } .tile.t-wide { grid-column: span 6; }
+  .tile.t-third { grid-column: span 4; grid-row: span 1; }
+  .tile__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s var(--ease); }
+  .tile::after { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgb(15 42 51 / .1) 0%, rgb(15 42 51 / .25) 30%, rgb(15 42 51 / .78) 62%, rgb(15 42 51 / .95) 100%); }
+  .tile h3, .tile p { text-shadow: 0 1px 12px rgb(15 42 51 / .5); }
+  .tile:hover .tile__img { transform: scale(1.05); }
+  .tile__top { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .tile__cat { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px;
+    background: rgb(15 42 51 / .55); backdrop-filter: blur(6px); }
+  .tile__prix { font-size: 14px; padding: 6px 12px; border-radius: 999px; background: #fff; color: var(--p-ink); white-space: nowrap; }
+  .tile__prix strong { color: var(--p-accent); font-size: 16px; }
+  .tile__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px; }
+  .tile h3 { font-size: 22px; line-height: 1.2; margin: 0 0 4px; color: #fff; } .t-big h3 { font-size: clamp(26px, 2.4vw, 34px); }
+  .tile__link { color: inherit; text-decoration: none; }
+  .tile__link::before { content: ""; position: absolute; inset: 0; z-index: 0; }   /* toute la tuile mène à la prestation */
+  .tile p { color: rgb(255 255 255 / .82); font-size: 15px; margin: 0 0 14px; }
+  .tile__acts { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; }
+  .tile__acts .btn { height: 44px; padding-inline: 18px; font-size: 15px; }
+  .tile__call { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-btn); color: #fff;
+    background: rgb(255 255 255 / .16); border: 1px solid rgb(255 255 255 / .35); backdrop-filter: blur(6px); }
+  .tile__call:hover { background: #fff; color: var(--p-ink); }
+  .tile__more { margin-left: auto; font-size: 14px; color: rgb(255 255 255 / .85); display: inline-flex; align-items: center; gap: 6px; opacity: 0; transform: translateX(-6px); transition: .3s var(--ease); }
+  .tile:hover .tile__more { opacity: 1; transform: none; }
+  .t-sm .tile__more, .t-third .tile__more { display: none; }
+  @media (max-width: 1023px) { .bento { grid-auto-rows: 240px; } .tile.t-big { grid-column: span 12; grid-row: span 2; }
+    .tile.t-sm, .tile.t-wide, .tile.t-third { grid-column: span 6; } }
+  @media (max-width: 639px) { .bento { grid-auto-rows: 250px; gap: 12px; } .tile.t-big { grid-row: span 1; grid-column: span 12; }
+    .tile.t-sm, .tile.t-wide, .tile.t-third { grid-column: span 12; } .tile__more { display: none; } .tile h3 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { .tile__img, .tile__more { transition: none; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://plombi-express-gard.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://plombi-express-gard.netlify.app/contact/"}]}</script>
 

@@ -179,6 +179,46 @@
   .qa__ico::before, .qa__ico::after { content: ""; position: absolute; left: 8px; right: 8px; top: 13px; height: 1.6px; background: currentColor; transition: transform .2s; }
   .qa__ico::after { transform: rotate(90deg); } .qa[open] .qa__ico::after { transform: rotate(0); }
   .qa p { padding-bottom: var(--s-5); color: var(--muted); max-width: 62ch; }
+  /* vidéo de goutte d’eau en fond de l’en-tête, sous un voile clair pour garder le texte lisible */
+  .hero--video { position: relative; isolation: isolate; }
+  .hero__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .hero__bg video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
+  .hero__bg::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgb(243 246 247 / .9) 0%, rgb(243 246 247 / .72) 42%, rgb(243 246 247 / .25) 100%); }
+  @media (max-width: 1023px) { .hero__bg::after { background: linear-gradient(180deg, rgb(243 246 247 / .88) 0%, rgb(243 246 247 / .7) 55%, rgb(243 246 247 / .35) 100%); } }
+  /* mosaïque des prestations */
+  .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 260px; gap: 16px; }
+  .tile { position: relative; overflow: hidden; border-radius: var(--r-lg); color: #fff; isolation: isolate; background: var(--p-ink); }
+  .tile.t-big { grid-column: span 6; grid-row: span 2; } .tile.t-sm { grid-column: span 3; } .tile.t-wide { grid-column: span 6; }
+  .tile.t-third { grid-column: span 4; grid-row: span 1; }
+  .tile__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s var(--ease); }
+  .tile::after { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgb(15 42 51 / .1) 0%, rgb(15 42 51 / .25) 30%, rgb(15 42 51 / .78) 62%, rgb(15 42 51 / .95) 100%); }
+  .tile h3, .tile p { text-shadow: 0 1px 12px rgb(15 42 51 / .5); }
+  .tile:hover .tile__img { transform: scale(1.05); }
+  .tile__top { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .tile__cat { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px;
+    background: rgb(15 42 51 / .55); backdrop-filter: blur(6px); }
+  .tile__prix { font-size: 14px; padding: 6px 12px; border-radius: 999px; background: #fff; color: var(--p-ink); white-space: nowrap; }
+  .tile__prix strong { color: var(--p-accent); font-size: 16px; }
+  .tile__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px; }
+  .tile h3 { font-size: 22px; line-height: 1.2; margin: 0 0 4px; color: #fff; } .t-big h3 { font-size: clamp(26px, 2.4vw, 34px); }
+  .tile__link { color: inherit; text-decoration: none; }
+  .tile__link::before { content: ""; position: absolute; inset: 0; z-index: 0; }   /* toute la tuile mène à la prestation */
+  .tile p { color: rgb(255 255 255 / .82); font-size: 15px; margin: 0 0 14px; }
+  .tile__acts { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; }
+  .tile__acts .btn { height: 44px; padding-inline: 18px; font-size: 15px; }
+  .tile__call { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-btn); color: #fff;
+    background: rgb(255 255 255 / .16); border: 1px solid rgb(255 255 255 / .35); backdrop-filter: blur(6px); }
+  .tile__call:hover { background: #fff; color: var(--p-ink); }
+  .tile__more { margin-left: auto; font-size: 14px; color: rgb(255 255 255 / .85); display: inline-flex; align-items: center; gap: 6px; opacity: 0; transform: translateX(-6px); transition: .3s var(--ease); }
+  .tile:hover .tile__more { opacity: 1; transform: none; }
+  .t-sm .tile__more, .t-third .tile__more { display: none; }
+  @media (max-width: 1023px) { .bento { grid-auto-rows: 240px; } .tile.t-big { grid-column: span 12; grid-row: span 2; }
+    .tile.t-sm, .tile.t-wide, .tile.t-third { grid-column: span 6; } }
+  @media (max-width: 639px) { .bento { grid-auto-rows: 250px; gap: 12px; } .tile.t-big { grid-row: span 1; grid-column: span 12; }
+    .tile.t-sm, .tile.t-wide, .tile.t-third { grid-column: span 12; } .tile__more { display: none; } .tile h3 { font-size: 21px; } }
+  @media (prefers-reduced-motion: reduce) { .tile__img, .tile__more { transition: none; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://plombi-express-gard.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Zones d’intervention", "item": "https://plombi-express-gard.netlify.app/zones-intervention/"}, {"@type": "ListItem", "position": 3, "name": "Bagnols-sur-Cèze", "item": "https://plombi-express-gard.netlify.app/zones-intervention/#bagnols"}, {"@type": "ListItem", "position": 4, "name": "Laval-Saint-Roman", "item": "https://plombi-express-gard.netlify.app/plombier/laval-saint-roman/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Intervenez-vous à Laval-Saint-Roman le week-end ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, nous sommes joignables 7 jours sur 7, y compris le week-end et le soir. Appelez le 07 54 86 49 39 : nous vous annonçons un délai réaliste."}}, {"@type": "Question", "name": "Combien coûte une intervention ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque situation est différente selon la panne et l’accès à l’installation. C’est pourquoi nous annonçons un prix précis sur place, avant de commencer. Vous décidez en toute connaissance de cause."}}, {"@type": "Question", "name": "Intervenez-vous le weekend et en soirée ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, nous sommes joignables 7 jours sur 7, y compris le soir. Appelez-nous et nous vous dirons honnêtement le délai que nous pouvons tenir."}}, {"@type": "Question", "name": "Allez-vous devoir casser du carrelage ou un mur ?", "acceptedAnswer": {"@type": "Answer", "text": "Nous privilégions toujours les méthodes les moins invasives (caméra, détection acoustique) et n’ouvrons que si c’est vraiment nécessaire, avec votre accord."}}, {"@type": "Question", "name": "Que faire en attendant le plombier en cas de fuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Coupez l’arrivée d’eau au robinet d’arrêt général (souvent près du compteur), coupez l’électricité si l’eau approche des prises ou d’un appareil électrique, et épongez pour limiter les dégâts. Prenez quelques photos : elles seront utiles pour votre assurance. Si besoin, nous vous guidons par téléphone."}}, {"@type": "Question", "name": "Faut-il réparer ou remplacer mon chauffe-eau ?", "acceptedAnswer": {"@type": "Answer", "text": "Tout dépend de son âge et de la panne. Une résistance, un thermostat ou un groupe de sécurité se remplacent facilement. Si la cuve elle-même fuit ou si l’appareil est très ancien, le remplacement est souvent plus rentable. Nous vous donnons un avis honnête, chiffres à l’appui."}}, {"@type": "Question", "name": "Le devis est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, le devis est gratuit et sans engagement. Pour un dépannage, le prix est annoncé sur place avant de commencer ; pour des travaux (installation, rénovation de salle de bain), nous établissons un devis écrit et détaillé."}}]}</script>
@@ -208,7 +248,10 @@
   </div>
 </header>
 <main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--split hero--video" data-enter aria-labelledby="hero-h">
+    <div class="hero__bg"><video class="hero__video" autoplay muted loop playsinline preload="auto" poster="/assets/video/goutte.jpg" aria-hidden="true" tabindex="-1">
+          <source src="/assets/video/goutte.webm" type="video/webm"><source src="/assets/video/goutte.mp4" type="video/mp4"></video>
+        <script>matchMedia('(prefers-reduced-motion: reduce)').matches && document.currentScript.previousElementSibling.removeAttribute('autoplay')</script></div>
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> › <a href="/zones-intervention/">Zones d’intervention</a> › <a href="/zones-intervention/#bagnols">Bagnols-sur-Cèze</a> › <span aria-current="page">Laval-Saint-Roman</span></nav><p class="hero__kicker">Dépannage 7 jours sur 7 dans tout le Gard</p>
@@ -257,86 +300,99 @@
   <section class="section section--prose" id="services" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head section-head--split">
-        <div><h2 id="services-h">De quoi avez-vous besoin à Laval-Saint-Roman ?</h2><p>Choisissez votre problème : chaque prestation a sa page détaillée. Appelez, ou demandez un devis gratuit en une minute.</p></div>
+        <div><h2 id="services-h">De quoi avez-vous besoin à Laval-Saint-Roman ?</h2><p>Choisissez votre problème. Devis gratuit en une minute, ou appel direct au 07 54 86 49 39.</p></div>
         <a class="btn btn--secondary" href="/prestations/">Toutes les prestations</a>
       </div>
-      <div class="grid cards-grid">
-        <article class="card svc span-3">
-          <a class="svc__pic" href="/recherche-de-fuite/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/recherche-de-fuite.jpg" alt="Un plombier utilise un détecteur de fuite électronique" loading="lazy" data-source="library" data-subject="Un plombier utilise un détecteur de fuite électronique"></a>
-          <h3><a href="/recherche-de-fuite/">Recherche &amp; réparation de fuite</a></h3>
-          <p class="svc__prix" data-assumed><strong>Dès 149 €</strong> TTC · la recherche de fuite</p>
-          <p>Fuite invisible, facture d’eau qui explose ? Nous localisons l’origine sans casser inutilement.</p>
-          <div class="svc__btns">
-            <a class="btn btn--primary" href="/contact/?prestation=recherche-de-fuite&commune=Laval-Saint-Roman#demande">Devis gratuit</a>
-            <a class="btn btn--secondary" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour recherche &amp; réparation de fuite">Appeler</a>
+      <div class="bento">
+        <article class="tile t-big">
+          <img class="tile__img" src="/assets/img/services/recherche-de-fuite.jpg" alt="Un plombier utilise un détecteur de fuite électronique" loading="lazy" data-source="library" data-subject="Un plombier utilise un détecteur de fuite électronique">
+          <div class="tile__top"><span class="tile__cat">Dépannage</span><span class="tile__prix" data-assumed>dès <strong>149 €</strong></span></div>
+          <div class="tile__body">
+            <h3><a class="tile__link" href="/recherche-de-fuite/">Recherche &amp; réparation de fuite</a></h3>
+            <p>Fuite cachée, compteur qui tourne</p>
+            <div class="tile__acts">
+              <a class="btn btn--primary" href="/contact/?prestation=recherche-de-fuite&commune=Laval-Saint-Roman#demande">Devis gratuit</a>
+              <a class="tile__call" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour recherche &amp; réparation de fuite"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></a>
+              <span class="tile__more" aria-hidden="true">Voir la prestation<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span>
+            </div>
           </div>
         </article>
-        <article class="card svc span-3">
-          <a class="svc__pic" href="/debouchage-canalisation/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/debouchage-canalisation.jpg" alt="Débouchage d’un WC à la pompe" loading="lazy" data-source="library" data-subject="Débouchage d’un WC à la pompe"></a>
-          <h3><a href="/debouchage-canalisation/">Débouchage de canalisation</a></h3>
-          <p class="svc__prix" data-assumed><strong>Dès 89 €</strong> TTC · le débouchage</p>
-          <p>Évier, WC, douche bouchés : nous débouchons rapidement vos canalisations, sans produit agressif.</p>
-          <div class="svc__btns">
-            <a class="btn btn--primary" href="/contact/?prestation=debouchage-canalisation&commune=Laval-Saint-Roman#demande">Devis gratuit</a>
-            <a class="btn btn--secondary" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour débouchage de canalisation">Appeler</a>
+        <article class="tile t-sm">
+          <img class="tile__img" src="/assets/img/services/debouchage-canalisation.jpg" alt="Débouchage d’un WC à la pompe" loading="lazy" data-source="library" data-subject="Débouchage d’un WC à la pompe">
+          <div class="tile__top"><span class="tile__cat">Dépannage</span><span class="tile__prix" data-assumed>dès <strong>89 €</strong></span></div>
+          <div class="tile__body">
+            <h3><a class="tile__link" href="/debouchage-canalisation/">Débouchage de canalisation</a></h3>
+            <p>WC, évier, douche bouchés</p>
+            <div class="tile__acts">
+              <a class="btn btn--primary" href="/contact/?prestation=debouchage-canalisation&commune=Laval-Saint-Roman#demande">Devis gratuit</a>
+              <a class="tile__call" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour débouchage de canalisation"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></a>
+              <span class="tile__more" aria-hidden="true">Voir la prestation<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span>
+            </div>
           </div>
         </article>
-        <article class="card svc span-3">
-          <a class="svc__pic" href="/chauffe-eau/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/chauffe-eau.jpg" alt="Chauffe-eau électrique mural dans une buanderie" loading="lazy" data-source="library" data-subject="Chauffe-eau électrique mural dans une buanderie"></a>
-          <h3><a href="/chauffe-eau/">Chauffe-eau &amp; ballon</a></h3>
-          <p class="svc__prix" data-assumed><strong>Dès 99 €</strong> TTC · le dépannage</p>
-          <p>Plus d’eau chaude, chauffe-eau qui fuit ou qui fait du bruit : diagnostic et réparation rapide.</p>
-          <div class="svc__btns">
-            <a class="btn btn--primary" href="/contact/?prestation=chauffe-eau&commune=Laval-Saint-Roman#demande">Devis gratuit</a>
-            <a class="btn btn--secondary" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour chauffe-eau &amp; ballon">Appeler</a>
+        <article class="tile t-sm">
+          <img class="tile__img" src="/assets/img/services/chauffe-eau.jpg" alt="Chauffe-eau électrique mural dans une buanderie" loading="lazy" data-source="library" data-subject="Chauffe-eau électrique mural dans une buanderie">
+          <div class="tile__top"><span class="tile__cat">Dépannage</span><span class="tile__prix" data-assumed>dès <strong>99 €</strong></span></div>
+          <div class="tile__body">
+            <h3><a class="tile__link" href="/chauffe-eau/">Chauffe-eau &amp; ballon</a></h3>
+            <p>Plus d’eau chaude, ballon qui fuit</p>
+            <div class="tile__acts">
+              <a class="btn btn--primary" href="/contact/?prestation=chauffe-eau&commune=Laval-Saint-Roman#demande">Devis gratuit</a>
+              <a class="tile__call" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour chauffe-eau &amp; ballon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></a>
+              <span class="tile__more" aria-hidden="true">Voir la prestation<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span>
+            </div>
           </div>
         </article>
-        <article class="card svc span-3">
-          <a class="svc__pic" href="/installation-sanitaire/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/installation-sanitaire.jpg" alt="WC suspendu et bidet neufs posés dans une salle de bain" loading="lazy" data-source="library" data-subject="WC suspendu et bidet neufs posés dans une salle de bain"></a>
-          <h3><a href="/installation-sanitaire/">Installation sanitaire</a></h3>
-          <p class="svc__prix" data-assumed><strong>Dès 149 €</strong> TTC · la pose d’un WC ou d’un lavabo</p>
-          <p>Pose ou remplacement de WC, douche, robinetterie et lavabo, dans les règles de l’art.</p>
-          <div class="svc__btns">
-            <a class="btn btn--primary" href="/contact/?prestation=installation-sanitaire&commune=Laval-Saint-Roman#demande">Devis gratuit</a>
-            <a class="btn btn--secondary" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour installation sanitaire">Appeler</a>
+        <article class="tile t-wide">
+          <img class="tile__img" src="/assets/img/services/degat-des-eaux.jpg" alt="Sol de cuisine inondé après une fuite" loading="lazy" data-source="library" data-subject="Sol de cuisine inondé après une fuite">
+          <div class="tile__top"><span class="tile__cat">Urgence</span><span class="tile__prix" data-assumed>dès <strong>119 €</strong></span></div>
+          <div class="tile__body">
+            <h3><a class="tile__link" href="/degat-des-eaux/">Dégât des eaux</a></h3>
+            <p>Fuite soudaine, plafond qui coule</p>
+            <div class="tile__acts">
+              <a class="btn btn--primary" href="/contact/?prestation=degat-des-eaux&commune=Laval-Saint-Roman#demande">Devis gratuit</a>
+              <a class="tile__call" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour dégât des eaux"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></a>
+              <span class="tile__more" aria-hidden="true">Voir la prestation<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span>
+            </div>
           </div>
         </article>
-        <article class="card svc span-3">
-          <a class="svc__pic" href="/degat-des-eaux/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/degat-des-eaux.jpg" alt="Sol de cuisine inondé après une fuite" loading="lazy" data-source="library" data-subject="Sol de cuisine inondé après une fuite"></a>
-          <h3><a href="/degat-des-eaux/">Dégât des eaux</a></h3>
-          <p class="svc__prix" data-assumed><strong>Dès 119 €</strong> TTC · la mise en sécurité</p>
-          <p>Fuite soudaine, canalisation éclatée : intervention rapide pour limiter les dégâts et sécuriser votre logement.</p>
-          <div class="svc__btns">
-            <a class="btn btn--primary" href="/contact/?prestation=degat-des-eaux&commune=Laval-Saint-Roman#demande">Devis gratuit</a>
-            <a class="btn btn--secondary" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour dégât des eaux">Appeler</a>
+        <article class="tile t-third">
+          <img class="tile__img" src="/assets/img/services/installation-sanitaire.jpg" alt="WC suspendu et bidet neufs posés dans une salle de bain" loading="lazy" data-source="library" data-subject="WC suspendu et bidet neufs posés dans une salle de bain">
+          <div class="tile__top"><span class="tile__cat">Travaux</span><span class="tile__prix" data-assumed>dès <strong>149 €</strong></span></div>
+          <div class="tile__body">
+            <h3><a class="tile__link" href="/installation-sanitaire/">Installation sanitaire</a></h3>
+            <p>WC, douche, lavabo, robinetterie</p>
+            <div class="tile__acts">
+              <a class="btn btn--primary" href="/contact/?prestation=installation-sanitaire&commune=Laval-Saint-Roman#demande">Devis gratuit</a>
+              <a class="tile__call" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour installation sanitaire"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></a>
+              <span class="tile__more" aria-hidden="true">Voir la prestation<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span>
+            </div>
           </div>
         </article>
-        <article class="card svc span-3">
-          <a class="svc__pic" href="/renovation-salle-de-bain/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/renovation-salle-de-bain.jpg" alt="Salle de bain rénovée avec double vasque, douche et baignoire" loading="lazy" data-source="library" data-subject="Salle de bain rénovée avec double vasque, douche et baignoire"></a>
-          <h3><a href="/renovation-salle-de-bain/">Rénovation de salle de bain</a></h3>
-          <p class="svc__prix" data-assumed><strong>Dès 4 900 €</strong> TTC · une rénovation complète</p>
-          <p>Douche, baignoire, carrelage, plomberie : nous rénovons votre salle de bain de A à Z.</p>
-          <div class="svc__btns">
-            <a class="btn btn--primary" href="/contact/?prestation=renovation-salle-de-bain&commune=Laval-Saint-Roman#demande">Devis gratuit</a>
-            <a class="btn btn--secondary" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour rénovation de salle de bain">Appeler</a>
+        <article class="tile t-third">
+          <img class="tile__img" src="/assets/img/services/renovation-salle-de-bain.jpg" alt="Salle de bain rénovée avec double vasque, douche et baignoire" loading="lazy" data-source="library" data-subject="Salle de bain rénovée avec double vasque, douche et baignoire">
+          <div class="tile__top"><span class="tile__cat">Travaux</span><span class="tile__prix" data-assumed>dès <strong>4 900 €</strong></span></div>
+          <div class="tile__body">
+            <h3><a class="tile__link" href="/renovation-salle-de-bain/">Rénovation de salle de bain</a></h3>
+            <p>Salle de bain refaite de A à Z</p>
+            <div class="tile__acts">
+              <a class="btn btn--primary" href="/contact/?prestation=renovation-salle-de-bain&commune=Laval-Saint-Roman#demande">Devis gratuit</a>
+              <a class="tile__call" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour rénovation de salle de bain"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></a>
+              <span class="tile__more" aria-hidden="true">Voir la prestation<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span>
+            </div>
           </div>
         </article>
-        <article class="card svc span-3">
-          <a class="svc__pic" href="/assainissement/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/assainissement.jpg" alt="Un technicien contrôle une fosse septique dans un jardin" loading="lazy" data-source="library" data-subject="Un technicien contrôle une fosse septique dans un jardin"></a>
-          <h3><a href="/assainissement/">Assainissement</a></h3>
-          <p class="svc__prix" data-assumed><strong>Dès 249 €</strong> TTC · la vidange ou le curage</p>
-          <p>Fosse septique, regard bouché, odeurs, raccordement au tout-à-l’égout ou contrôle du SPANC : diagnostic, curage et travaux.</p>
-          <div class="svc__btns">
-            <a class="btn btn--primary" href="/contact/?prestation=assainissement&commune=Laval-Saint-Roman#demande">Devis gratuit</a>
-            <a class="btn btn--secondary" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour assainissement">Appeler</a>
-          </div>
-        </article>
-        <article class="card svc svc--urgence span-3">
-          <h3>Une urgence ?</h3>
-          <p>Fuite qui ne s’arrête pas, WC qui déborde, plafond qui coule : appelez, nous vous guidons au téléphone et envoyons le plombier le plus proche.</p>
-          <div class="svc__btns svc__btns--stack">
-            <a class="btn btn--primary" href="tel:+33754864939">Appeler le 07 54 86 49 39</a>
-            <a class="btn btn--secondary" href="/urgence-plombier/">Les gestes d’urgence</a>
+        <article class="tile t-third">
+          <img class="tile__img" src="/assets/img/services/assainissement.jpg" alt="Un technicien contrôle une fosse septique dans un jardin" loading="lazy" data-source="library" data-subject="Un technicien contrôle une fosse septique dans un jardin">
+          <div class="tile__top"><span class="tile__cat">Travaux</span><span class="tile__prix" data-assumed>dès <strong>249 €</strong></span></div>
+          <div class="tile__body">
+            <h3><a class="tile__link" href="/assainissement/">Assainissement</a></h3>
+            <p>Fosse septique, curage, raccordement</p>
+            <div class="tile__acts">
+              <a class="btn btn--primary" href="/contact/?prestation=assainissement&commune=Laval-Saint-Roman#demande">Devis gratuit</a>
+              <a class="tile__call" href="tel:+33754864939" aria-label="Appeler le 07 54 86 49 39 pour assainissement"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></a>
+              <span class="tile__more" aria-hidden="true">Voir la prestation<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></span>
+            </div>
           </div>
         </article>
       </div>
