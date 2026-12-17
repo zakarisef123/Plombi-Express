@@ -70,7 +70,7 @@
   .verif__link { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--p-orange-text); text-decoration: underline; text-underline-offset: 3px; }
   /* bloc confiance unique */
   .trust__sub { margin-top: clamp(48px, 6vw, 80px); }
-  .verif__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  .verif__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
   .verif__card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-5); display: grid; gap: var(--s-2); align-content: start; }
   .verif__card h4 { font-size: 17px; font-weight: 600; margin: 0; } .verif__card p { color: var(--muted); font-size: var(--t-small); margin: 0; }
   .verif__card .verif__link { margin-top: var(--s-2); }
@@ -78,7 +78,7 @@
   .douteux__list li:nth-child(2) { border-top: 0; padding-top: 4px; }
   .trust__assur { margin-top: clamp(48px, 6vw, 80px); padding-top: var(--s-6); border-top: 1px solid var(--line); }
   .trust__assur-label { font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s-4); }
-  @media (max-width: 1023px) { .verif__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1023px) { .verif__cols { grid-template-columns: 1fr; } }
   @media (max-width: 639px) { .verif__cols, .douteux__list { grid-template-columns: 1fr; } .douteux__list li:nth-child(2) { border-top: 1px solid var(--line); padding-top: 14px; } }
   /* preuves sous les boutons de l’en-tête */
   .hero__proof { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 28px; font-size: 15px; font-weight: 500; color: var(--ink); }
@@ -272,12 +272,12 @@
   .hero__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
   /* photo réduite, à cheval entre l’en-tête et la section suivante (ordinateur) */
   @media (min-width: 1024px) {
-    main > section.hero--video { overflow: visible !important; z-index: 2; }
-    .hero--video .hero__media { height: auto !important; aspect-ratio: 4 / 3; align-self: end !important; margin-bottom: calc(-1 * var(--overlap)); grid-column: 8 / span 5;
+    main > section.hero--straddle { overflow: visible !important; z-index: 2; }
+    .hero--straddle .hero__media { height: auto !important; aspect-ratio: 4 / 3; align-self: end !important; margin-bottom: calc(-1 * var(--overlap)); grid-column: 8 / span 5;
       box-shadow: 0 24px 60px -24px rgb(13 15 18 / .45); }
-    .hero--video { --overlap: clamp(110px, 11vw, 170px); }
-    .hero--video .ly-float { width: min(270px, 62%); padding: var(--s-3) var(--s-4); right: var(--s-4); bottom: var(--s-4); } .hero--video .ly-float__title { font-size: 15px; line-height: 1.35; }
-    .hero--video + section:not(.hero):not([data-moment]) { padding-top: calc(var(--overlap) + clamp(48px, 5vw, 72px)) !important; }
+    .hero--straddle { --overlap: clamp(110px, 11vw, 170px); }
+    .hero--straddle .ly-float { width: min(270px, 62%); padding: var(--s-3) var(--s-4); right: var(--s-4); bottom: var(--s-4); } .hero--straddle .ly-float__title { font-size: 15px; line-height: 1.35; }
+    .hero--straddle + section:not(.hero):not([data-moment]) { padding-top: calc(var(--overlap) + clamp(48px, 5vw, 72px)) !important; }
   }
   .hero__bg video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
   .hero__bg::after { content: ""; position: absolute; inset: 0;
@@ -347,7 +347,10 @@
   </div>
 </header>
 <main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--split hero--video" data-enter aria-labelledby="hero-h">
+    <div class="hero__bg"><video class="hero__video" autoplay muted loop playsinline preload="auto" poster="/assets/video/degat.jpg" aria-hidden="true" tabindex="-1">
+          <source src="/assets/video/degat.webm" type="video/webm"><source src="/assets/video/degat.mp4" type="video/mp4"></video>
+        <script>matchMedia('(prefers-reduced-motion: reduce)').matches && document.currentScript.previousElementSibling.removeAttribute('autoplay')</script></div>
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> › <a href="/prestations/">Prestations</a> › <span aria-current="page">Dégât des eaux</span></nav><p class="hero__kicker">Dépannage 7 jours sur 7 dans tout le Gard</p>
@@ -449,7 +452,6 @@
       </div>
       <h3 class="promesse__label trust__sub">Ne nous croyez pas sur parole : vérifiez</h3>
       <div class="verif__cols">
-          <div class="verif__card"><h4>Notre immatriculation</h4><p>SOS RENOV, SIREN 102 042 009 : notre fiche est publique sur l’Annuaire des entreprises de l’État, avec notre date de création et notre activité.</p><a class="verif__link" href="https://annuaire-entreprises.data.gouv.fr/entreprise/102042009" rel="noopener">Voir la fiche officielle</a></div>
           <div class="verif__card"><h4>Notre adresse</h4><p>22 rue Canteduc, 30000 Nîmes. Une vraie adresse dans le Gard, pas une boîte postale ni un standard à l’autre bout de la France.</p></div>
           <div class="verif__card"><h4>Notre assurance</h4><p>Décennale et responsabilité civile professionnelle. Les références figurent sur nos devis et nos factures, comme la loi le demande. Demandez l’attestation, nous vous l’envoyons.</p></div>
           <div class="verif__card"><h4>Vos garanties</h4><p>Selon les travaux, vous êtes couvert par les garanties prévues par la loi : parfait achèvement, biennale, décennale. Gardez la facture, c’est votre preuve.</p></div>

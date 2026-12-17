@@ -226,7 +226,7 @@ HEAD_CSS = """
   .verif__link { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--p-orange-text); text-decoration: underline; text-underline-offset: 3px; }
   /* bloc confiance unique */
   .trust__sub { margin-top: clamp(48px, 6vw, 80px); }
-  .verif__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  .verif__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
   .verif__card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-5); display: grid; gap: var(--s-2); align-content: start; }
   .verif__card h4 { font-size: 17px; font-weight: 600; margin: 0; } .verif__card p { color: var(--muted); font-size: var(--t-small); margin: 0; }
   .verif__card .verif__link { margin-top: var(--s-2); }
@@ -234,7 +234,7 @@ HEAD_CSS = """
   .douteux__list li:nth-child(2) { border-top: 0; padding-top: 4px; }
   .trust__assur { margin-top: clamp(48px, 6vw, 80px); padding-top: var(--s-6); border-top: 1px solid var(--line); }
   .trust__assur-label { font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s-4); }
-  @media (max-width: 1023px) { .verif__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 1023px) { .verif__cols { grid-template-columns: 1fr; } }
   @media (max-width: 639px) { .verif__cols, .douteux__list { grid-template-columns: 1fr; } .douteux__list li:nth-child(2) { border-top: 1px solid var(--line); padding-top: 14px; } }
   /* preuves sous les boutons de l’en-tête */
   .hero__proof { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 10px 28px; font-size: 15px; font-weight: 500; color: var(--ink); }
@@ -428,12 +428,12 @@ HEAD_CSS = """
   .hero__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
   /* photo réduite, à cheval entre l’en-tête et la section suivante (ordinateur) */
   @media (min-width: 1024px) {
-    main > section.hero--video { overflow: visible !important; z-index: 2; }
-    .hero--video .hero__media { height: auto !important; aspect-ratio: 4 / 3; align-self: end !important; margin-bottom: calc(-1 * var(--overlap)); grid-column: 8 / span 5;
+    main > section.hero--straddle { overflow: visible !important; z-index: 2; }
+    .hero--straddle .hero__media { height: auto !important; aspect-ratio: 4 / 3; align-self: end !important; margin-bottom: calc(-1 * var(--overlap)); grid-column: 8 / span 5;
       box-shadow: 0 24px 60px -24px rgb(13 15 18 / .45); }
-    .hero--video { --overlap: clamp(110px, 11vw, 170px); }
-    .hero--video .ly-float { width: min(270px, 62%); padding: var(--s-3) var(--s-4); right: var(--s-4); bottom: var(--s-4); } .hero--video .ly-float__title { font-size: 15px; line-height: 1.35; }
-    .hero--video + section:not(.hero):not([data-moment]) { padding-top: calc(var(--overlap) + clamp(48px, 5vw, 72px)) !important; }
+    .hero--straddle { --overlap: clamp(110px, 11vw, 170px); }
+    .hero--straddle .ly-float { width: min(270px, 62%); padding: var(--s-3) var(--s-4); right: var(--s-4); bottom: var(--s-4); } .hero--straddle .ly-float__title { font-size: 15px; line-height: 1.35; }
+    .hero--straddle + section:not(.hero):not([data-moment]) { padding-top: calc(var(--overlap) + clamp(48px, 5vw, 72px)) !important; }
   }
   .hero__bg video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
   .hero__bg::after { content: ""; position: absolute; inset: 0;
@@ -641,13 +641,17 @@ def footer(close_h, close_line, photo="sdb-vasque"):
 </html>
 """
 
-VIDEO = """<video class="hero__video" autoplay muted loop playsinline preload="auto" poster="/assets/video/goutte.jpg" aria-hidden="true" tabindex="-1">
-          <source src="/assets/video/goutte.webm" type="video/webm"><source src="/assets/video/goutte.mp4" type="video/mp4"></video>
+def VIDEO(v="goutte"): return f"""<video class="hero__video" autoplay muted loop playsinline preload="auto" poster="/assets/video/{v}.jpg" aria-hidden="true" tabindex="-1">
+          <source src="/assets/video/{v}.webm" type="video/webm"><source src="/assets/video/{v}.mp4" type="video/mp4"></video>
         <script>matchMedia('(prefers-reduced-motion: reduce)').matches && document.currentScript.previousElementSibling.removeAttribute('autoplay')</script>"""
 
-def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}", TEL), main=(MAIN, MAIN_HREF), video=False):
-    bg = f'<div class="hero__bg">{VIDEO}</div>\n    ' if video else ""
-    return f"""  <section class="hero hero--split{" hero--video" if video else ""}" data-enter aria-labelledby="hero-h">
+# Vidéo de fond du header, choisie selon le sujet de la page
+VID_SVC = {"recherche-de-fuite": "fuite", "debouchage-canalisation": "debouchage", "chauffe-eau": "chauffe-eau",
+           "installation-sanitaire": "sanitaire", "degat-des-eaux": "degat", "renovation-salle-de-bain": "douche",
+           "assainissement": "chasse"}
+def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}", TEL), main=(MAIN, MAIN_HREF), video="goutte", proof=False):
+    bg = f'<div class="hero__bg">{VIDEO(video)}</div>\n    '
+    return f"""  <section class="hero hero--split hero--video{" hero--straddle" if proof else ""}" data-enter aria-labelledby="hero-h">
     {bg}<div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         {crumbs}<p class="hero__kicker">Dépannage {HOURS} dans tout le Gard</p>
@@ -657,7 +661,7 @@ def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}",
           <a class="btn btn--primary" href="{main[1]}">{E(main[0])}{ARROW}</a>
           <a class="btn btn--secondary" href="{second[1]}">{E(second[0])}</a>
         </div>
-        {hero_proof() if video else ""}
+        {hero_proof() if proof else ""}
       </div>
       <div class="hero__media span-6 start-7">
         {img(photo, cls="", lazy=False, extra=' style="--ly-pos: 55% 50%"')}
@@ -1092,7 +1096,7 @@ def confiance_block(sid="confiance", douteux=False, assur=True):
     x = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
     non = "\n".join(f'          <li>{x}<span>{E(t)}</span></li>' for t in PROMESSE_NON)
     verif = "\n".join(f"""          <div class="verif__card"><h4>{E(t)}</h4><p>{E(p)}</p>{f'<a class="verif__link" href="{l[1]}" rel="noopener">{E(l[0])}</a>' if l else ""}</div>"""
-                      for t, p, l in (VERIF[0], VERIF[1], VERIF[2], VERIF[4]))
+                      for t, p, l in (VERIF[1], VERIF[2], VERIF[4]))
     bad = ""
     if douteux:
         items = "\n".join(f'            <li>{WARN_ICO}<span>{E(t)}</span></li>' for t in DOUTEUX)
@@ -1284,7 +1288,7 @@ def page_home():
             + nav() + '<main id="top">\n'
             + hero("Plombier à Nîmes et dans tout le Gard, 7 jours sur 7",
                    "Fuite d’eau, canalisation bouchée, chauffe-eau en panne : un seul numéro, et c’est le plombier de notre équipe le plus proche de chez vous qui intervient. Prix annoncé avant travaux.",
-                   "hero", "Devis gratuit, prix annoncé avant travaux", video=True)
+                   "hero", "Devis gratuit, prix annoncé avant travaux", proof=True)
             + assurances_band()
             + services_section(h2="De quoi avez-vous besoin ?")
             + urgence_strip()
@@ -1316,7 +1320,7 @@ def page_service(s):
     body = (head(f"{s['nom']} à Nîmes et dans le Gard | {BRAND}", t["lead"], f"/{s['slug']}/", moment=False,
                  ld={"crumbs": crumbs, "faq": faq, "service": s["nom"]})
             + nav("/prestations/") + '<main id="top">\n'
-            + hero(t["h1"], t["lead"], "svc-" + s["slug"], f"{prix_ttc(s['slug'])}, prix exact annoncé avant travaux" if PRIX[s['slug']][0] else "Sur devis, visite et chiffrage gratuits", crumbs_html(crumbs), main=("Demander un devis gratuit", "#demande"))
+            + hero(t["h1"], t["lead"], "svc-" + s["slug"], f"{prix_ttc(s['slug'])}, prix exact annoncé avant travaux" if PRIX[s['slug']][0] else "Sur devis, visite et chiffrage gratuits", crumbs_html(crumbs), video=VID_SVC[s["slug"]], main=("Demander un devis gratuit", "#demande"))
             + page_index(toc)
             + urgence_strip()
             + prose
@@ -1349,7 +1353,7 @@ def page_prestations():
                  "/prestations/", moment=False, ld={"crumbs": crumbs}) + nav("/prestations/") + '<main id="top">\n'
             + hero("Prestations de plomberie dans le Gard",
                    "Sept métiers de la plomberie, du dépannage urgent à la salle de bain refaite. Chaque prestation a sa page : les signes à surveiller, comment intervient le plombier, le prix et l’assurance.",
-                   "cles", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), second=("Voir les zones", "/zones-intervention/"))
+                   "cles", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), second=("Voir les zones", "/zones-intervention/"), video="plombier")
             + urgence_strip()
             + services_section(photo="robinet", h2="Nos sept prestations", all_link=False) + tarifs_section() + chapters_section() + confiance_block() + form_section()
             + "</main>\n" + footer(*CLOSE))
@@ -1360,13 +1364,13 @@ def page_urgence():
     faq = faq_of(secs)
     crumbs = [("Urgence plomberie", "/urgence-plombier/")]
     TOC.clear()
-    prose = prose_sections(secs, {"cycle": ["fuite", "tuyaux"]}, "u")
+    prose = prose_sections(secs, {"cycle": ["svc-debouchage-canalisation", "tuyaux"]}, "u")
     body = (head(f"Plombier en urgence à Nîmes et dans le Gard, 7j/7 | {BRAND}",
                  "Fuite, canalisation éclatée, WC qui déborde, dégât des eaux : les gestes à faire tout de suite et un plombier de votre secteur, 7 jours sur 7 dans le Gard.",
                  "/urgence-plombier/", moment=False, ld={"crumbs": crumbs, "faq": faq}) + nav("/urgence-plombier/") + '<main id="top">\n'
             + hero("Plombier en urgence dans le Gard, 7 jours sur 7",
                    "Une fuite qui ne s’arrête pas, une canalisation éclatée, un WC qui déborde : coupez l’eau, puis appelez. Nous vous guidons au téléphone et envoyons le plombier le plus proche.",
-                   "fuite", "Prix annoncé, même en urgence", crumbs_html(crumbs))
+                   "svc-degat-des-eaux", "Prix annoncé, même en urgence", crumbs_html(crumbs), video="urgence")
             + page_index([("u-1", "4 gestes"), ("u-2", "Votre urgence"), ("u-3", "Intervention"), ("u-4", "Prix"), ("questions", "Questions"), ("demande", "Demande")])
             + prose
             + confiance_block(douteux=True)
@@ -1384,7 +1388,7 @@ def page_entreprise():
                  "/notre-entreprise/", ld={"crumbs": crumbs, "faq": faq}) + nav("/notre-entreprise/") + '<main id="top">\n'
             + hero("Une entreprise de plomberie à Nîmes et dans tout le Gard",
                    "Un seul numéro, et c’est le plombier de notre équipe le plus proche de chez vous qui intervient. 10 ans d’expérience, une entreprise assurée, les mêmes engagements partout dans le Gard.",
-                   "cles", "Une seule entreprise, sans sous-traitant", crumbs_html(crumbs))
+                   "hero", "Une seule entreprise, sans sous-traitant", crumbs_html(crumbs), video="plombier-2")
             + prose_sections(secs, {"cycle": ["devis", "tuyaux", "cles"]}, "e")
             + confiance_block(douteux=True)
             + faq_section(faq, h2="Vos questions sur l’entreprise", line="Qui intervient, sous-traitance, assurance, suivi.")
@@ -1405,7 +1409,7 @@ def page_faq():
                  "/faq/", ld={"crumbs": crumbs, "faq": allq}) + nav("/faq/") + '<main id="top">\n'
             + hero("Questions fréquentes sur la plomberie",
                    "Prix et devis, urgences, assurance, chauffe-eau, débouchage : les réponses de nos plombiers. Une autre question ? Un conseil au téléphone est gratuit, 7 jours sur 7.",
-                   "robinet", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs))
+                   "tuyaux", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), video="sanitaire")
             + page_index([(f"q-{i + 1}", x["h2"]) for i, x in enumerate(secs)] + [("demande", "Poser ma question")])
             + parts + form_section()
             + "</main>\n" + footer(*CLOSE))
@@ -1418,7 +1422,7 @@ def page_realisations():
                  "/realisations/", ld={"crumbs": crumbs}) + nav() + '<main id="top">\n'
             + hero("Nos chantiers de plomberie dans le Gard",
                    "Salles de bain rénovées de A à Z, douches à l’italienne, WC et lave-mains, chauffe-eau remplacés : avant / après, des interventions réalisées par nos plombiers.",
-                   "sdb-grise", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs))
+                   "sdb-grise", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), video="douche")
             + realisations_section(h2="Avant / après", ks=(0, 1, 2, 3, 4, 5), line="Six chantiers réalisés par nos plombiers.").replace(
                 '<a class="btn btn--secondary" href="/realisations/">Voir tous nos chantiers</a>', f'<a class="btn btn--secondary" href="{MAIN_HREF}">Demander un devis</a>')
             + confiance_block() + form_section()
@@ -1463,7 +1467,7 @@ def page_zones():
                  "/zones-intervention/", ld={"crumbs": crumbs}) + nav("/zones-intervention/") + '<main id="top">\n'
             + hero("Plombier dans les 350 communes du Gard",
                    "Six secteurs, de Nîmes aux Cévennes et de la Camargue gardoise au Gard rhodanien. C’est un plombier de votre secteur qui se déplace.",
-                   "tuyaux", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), second=("Trouver ma commune", "#trouver"))
+                   "hero", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), second=("Trouver ma commune", "#trouver"))
             + finder + "".join(secs) + form_section()
             + "</main>\n" + footer(*CLOSE))
     write("/zones-intervention/", body)
@@ -1493,7 +1497,7 @@ def page_commune(c):
             + nav("/zones-intervention/") + '<main id="top">\n'
             + hero(f"Plombier {a}, 7 jours sur 7",
                    f"Fuite d’eau, canalisation bouchée ou chauffe-eau en panne {a} : un seul numéro, et c’est le plombier de notre équipe le plus proche qui intervient. Prix annoncé avant travaux.",
-                   "hero", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), video=True)
+                   "hero", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), proof=True)
             + assurances_band()
             + services_section(h2=f"De quoi avez-vous besoin {a} ?", commune=c["nom"])
             + urgence_strip()
@@ -1543,14 +1547,14 @@ if __name__ == "__main__":
                 "Formulaire de demande d’intervention de plomberie dans le Gard : nous rappelons pour fixer l’heure de passage.",
                 "Contact et demande d’intervention",
                 "Décrivez la panne, laissez un numéro et la commune : nous rappelons pour fixer l’heure de passage, partout dans le Gard.",
-                "cles", form_section(photo="sdb-blanche") + faq_section(FAQ_GEN))
+                "devis", form_section(photo="sdb-blanche") + faq_section(FAQ_GEN))
     legal("/confidentialite/", f"Confidentialité | {BRAND}", "Confidentialité",
           ["Le responsable du traitement est SOS RENOV (Plombi Express), 22 rue Canteduc, 30000 Nîmes. Le formulaire de demande d’intervention recueille votre nom, votre téléphone, votre e-mail, votre commune et la description de la panne. Ces informations servent uniquement à vous rappeler et à préparer l’intervention. Elles ne sont ni vendues ni transmises à des tiers.",
            "Pour consulter ou effacer vos données, écrivez-nous par le formulaire du site."])
     legal("/credits/", f"Crédits photographiques | {BRAND}", "Crédits photographiques",
-          ["La vidéo de l’en-tête (goutte d’eau) provient de Mixkit, sous la <a href=\"https://mixkit.co/license/#videoFree\">licence Mixkit</a>, recadrée et teintée.",
+          ["Les vidéos des en-têtes (goutte d’eau, robinets, douches, évacuations, plombier au travail) proviennent de Mixkit, sous la <a href=\"https://mixkit.co/license/#videoFree\">licence Mixkit</a>, recadrée et teintée.",
            "Les photos de chantiers (avant / après) sont celles de nos plombiers. Les logos des assureurs appartiennent à leurs propriétaires respectifs et illustrent des sinistres pris en charge sur nos factures.",
-           "Les photos des prestations viennent du site Teddy-ets, l’autre enseigne de notre entreprise. La vidéo « Comment ça se passe » est un montage de plans Mixkit (même licence) et d’une photo Teddy-ets.",
+           "Les photos des prestations viennent du site Teddy-ets, l’autre enseigne de notre entreprise. La vidéo « Comment ça se passe » est un montage de plans Mixkit (même licence).",
            "Les autres photographies proviennent d’Unsplash, sous la <a href=\"https://unsplash.com/license\">licence Unsplash</a>.",
            "<ul>" + "".join(f"<li>{E(alt)} ({f})</li>" for f, alt in PH.values()) + "</ul>",
            "Liste des communes : geo.api.gouv.fr (Licence Ouverte)."])
