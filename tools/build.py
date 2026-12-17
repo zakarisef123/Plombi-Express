@@ -1086,7 +1086,7 @@ def assur_logos():
                     for dup in (False, True) for f, n in items)
     return f'<div class="assur__rows"><div class="assur__row"><div class="assur__move">{logos}</div></div></div>'
 
-def confiance_block(sid="confiance", douteux=False):
+def confiance_block(sid="confiance", douteux=False, assur=True):
     """Bloc confiance unique : engagements, ce qu’on ne fait jamais, ce que vous pouvez vérifier, assureurs (et, au besoin, les signes d’un dépanneur douteux)."""
     oui = "\n".join(f'          <li><span class="rows__name">{E(t)}</span><p>{E(p)}</p></li>' for t, p in PROMESSE_OUI)
     x = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
@@ -1131,10 +1131,10 @@ def confiance_block(sid="confiance", douteux=False):
 {verif}
       </div>{bad}
     </div>
-    <div class="trust__assur">
+    {f'''<div class="trust__assur">
       <p class="wrap trust__assur-label">Nos factures ont déjà été prises en charge par ces assureurs</p>
       {assur_logos()}
-    </div>
+    </div>''' if assur else ""}
   </section>
 """
 
@@ -1285,10 +1285,11 @@ def page_home():
             + hero("Plombier à Nîmes et dans tout le Gard, 7 jours sur 7",
                    "Fuite d’eau, canalisation bouchée, chauffe-eau en panne : un seul numéro, et c’est le plombier de notre équipe le plus proche de chez vous qui intervient. Prix annoncé avant travaux.",
                    "hero", "Devis gratuit, prix annoncé avant travaux", video=True)
+            + assurances_band()
             + services_section(h2="De quoi avez-vous besoin ?")
             + urgence_strip()
             + chapters_section()
-            + confiance_block()
+            + confiance_block(assur=False)
             + realisations_section()
             + faq_section(HOME_FAQ[:6], h2="Avant d’appeler", line="Les questions qu’on nous pose le plus souvent.", more=True)
             + form_section()
@@ -1493,6 +1494,7 @@ def page_commune(c):
             + hero(f"Plombier {a}, 7 jours sur 7",
                    f"Fuite d’eau, canalisation bouchée ou chauffe-eau en panne {a} : un seul numéro, et c’est le plombier de notre équipe le plus proche qui intervient. Prix annoncé avant travaux.",
                    "hero", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), video=True)
+            + assurances_band()
             + services_section(h2=f"De quoi avez-vous besoin {a} ?", commune=c["nom"])
             + urgence_strip()
             + chapters_section()
