@@ -210,6 +210,7 @@ HEAD_CSS = """
     .links-cols li { padding-block: 0; } .links-cols a, .rows a.rows__name { display: flex; align-items: center; min-height: 44px; } }
   @media (min-width: 640px) and (max-width: 1279px) { #services { --h: 2; } }
   .btn--primary:hover { background: #f37d3d; }
+  #realisations .cards-grid { row-gap: var(--s-6); }
   /* bouton urgence dans le menu */
   .btn-urg { display: inline-flex; align-items: center; gap: 8px; height: var(--btn-h); padding-inline: 16px; border-radius: var(--r-sm, 4px);
     background: #c62828; color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; flex: none; }
@@ -646,7 +647,7 @@ def services_section(where="", photo="cles", h2="Prestations de plomberie", comm
   </section>
 """
 
-def realisations_section(h2="Nos chantiers en images", ks=(0, 1, 2), line="Avant / après : quelques interventions réalisées par nos plombiers dans le Gard."):
+def realisations_section(h2="Nos chantiers en images", ks=(0, 1, 2, 3, 4, 5), line="Avant / après : quelques interventions réalisées par nos plombiers dans le Gard."):
     figs = "\n".join(f'        <figure class="chantier span-{12 // min(3, len(ks))}"><img src="/assets/img/chantiers/{CHANTIERS[k][0]}" alt="{E(CHANTIERS[k][1])}" loading="lazy"><figcaption>{E(CHANTIERS[k][1])}</figcaption></figure>'
                      for k in ks)
     return f"""  <section class="section section--prose ground-inverse" id="realisations" aria-labelledby="realisations-h">
