@@ -16,7 +16,10 @@ YEAR = 2026
 BRAND = "Plombi Express"
 MAIN = "Demander une intervention"
 MAIN_HREF = "/contact/#demande"
-HOURS = "7 jours sur 7, de 7 h à 22 h"   # supposé : à confirmer par le client
+HOURS = "7 jours sur 7"
+PHONE = "07 54 86 49 39"
+TEL = "tel:+33754864939"
+STREET = "Rue Canteduc, Nîmes"   # rue et ville seulement ; l’adresse complète est dans les mentions légales
 ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
 
 # ---------------------------------------------------------------- données
@@ -155,7 +158,7 @@ FAQ_GEN = [
     ("Faut-il couper l’eau en attendant ?", "Oui, si l’eau coule. Fermez le robinet d’arrêt général, souvent près du compteur ou sous l’évier de la cuisine."),
     ("Que faire si le WC déborde ?", "Fermez le petit robinet sous le réservoir, ne tirez plus la chasse et épongez le sol. Nous venons avec un furet."),
     ("Le chauffe-eau fuit par le bas, est-ce grave ?", "Souvent la cuve est percée ou le groupe de sécurité est usé. Coupez le courant du ballon et l’arrivée d’eau froide."),
-    ("Intervenez-vous le week-end ?", f'<span data-assumed>Oui, {HOURS}.</span>'),
+    ("Intervenez-vous le week-end ?", f"Oui, {HOURS}, week-ends compris. Appelez le {PHONE}."),
     ("Faut-il être présent pendant les travaux ?", "Au début pour signer le devis, à la fin pour vérifier le travail. Entre les deux, un voisin peut nous ouvrir."),
 ]
 
@@ -168,14 +171,14 @@ HEAD_CSS = """
 <link rel="stylesheet" href="/assets/ui/cards.css">
 <link rel="stylesheet" href="/assets/motion/motion.css">
 <link rel="stylesheet" href="/assets/layout/layout.css">
-<!-- palette : encre, fond et filets d'après design-md-library stripe.md (encre marine #0d253d, fond #f6f9fc),
-     le violet de Stripe remplacé par un bleu eau profond #0b5cad ; typo tirée par start.mjs (schibsted) -->
+<!-- palette plomberie : cuivre des tuyaux (#b4531c, boutons et liens), bleu pétrole de l'eau (#0f2a33, texte et
+     bande sombre), gris chromé (#f3f6f7 / #e2eaed, fonds) ; structure d'après design-md-library stripe.md ; typo schibsted -->
 <style>
 :root {
-  --p-bg: #f6f9fc; --p-surface: #e9eff5; --p-ink: #0d253d; --p-muted: #4f6077;
-  --p-accent: #0b5cad; --p-accent-ink: #f6f9fc; --p-action: #0b5cad; --p-action-ink: #f6f9fc;
-  --p-inv-bg: #0d253d; --p-inv-surface: #1b3249; --p-inv-ink: #f6f9fc; --p-inv-muted: #96a2af;
-  --p-inv-accent: #f6f9fc; --p-inv-accent-ink: #0d253d; --p-inv-action: #f6f9fc; --p-inv-action-ink: #0d253d;
+  --p-bg: #f3f6f7; --p-surface: #e2eaed; --p-ink: #0f2a33; --p-muted: #4a5f67;
+  --p-accent: #b4531c; --p-accent-ink: #f3f6f7; --p-action: #b4531c; --p-action-ink: #f3f6f7;
+  --p-inv-bg: #0f2a33; --p-inv-surface: #1e363f; --p-inv-ink: #f3f6f7; --p-inv-muted: #95a2a7;
+  --p-inv-accent: #f3f6f7; --p-inv-accent-ink: #0f2a33; --p-inv-action: #f3f6f7; --p-inv-action-ink: #0f2a33;
   --font-display: "Schibsted Grotesk", system-ui, sans-serif;
   --font-text: "Schibsted Grotesk", system-ui, sans-serif;
   --display-weight: 400;
@@ -199,6 +202,7 @@ HEAD_CSS = """
   @media (max-width: 639px) { .form-panel { padding: var(--s-5); }
     .links-cols li { padding-block: 0; } .links-cols a, .rows a.rows__name { display: flex; align-items: center; min-height: 44px; } }
   @media (min-width: 640px) and (max-width: 1279px) { #services { --h: 2; } }
+  @media (max-width: 1279px) { .nav__actions > .nav__link { display: none; } }
 </style>"""
 
 MOMENT_HEAD = """<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -217,11 +221,11 @@ def head(title, desc, path, moment=False):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="/share.jpg">
+<meta property="og:image" content="https://plombi-express-gard.netlify.app/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f6f9fc">
-<!-- <link rel="canonical" href="https://[domaine du client]{path}"> : à ajouter quand le domaine est connu -->
+<meta name="theme-color" content="#f3f6f7">
+<link rel="canonical" href="https://plombi-express-gard.netlify.app{path}">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">{HEAD_CSS}
 {MOMENT_HEAD if moment else ""}
@@ -230,7 +234,7 @@ def head(title, desc, path, moment=False):
 """
 
 NAV_ITEMS = [("/prestations/", "Prestations"), ("/urgence-plombier/", "Urgence"), ("/zones-intervention/", "Zones"),
-             ("/realisations/", "Réalisations"), ("/faq/", "Questions")]
+             ("/faq/", "Questions")]
 
 def nav(current=None):
     items = "\n".join(
@@ -244,6 +248,7 @@ def nav(current=None):
 {items}
     </nav>
     <div class="nav__actions">
+      <a class="nav__link" href="{TEL}">{PHONE}</a>
       <a class="btn btn--primary" href="{MAIN_HREF}">{MAIN}</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
@@ -270,13 +275,15 @@ def footer(close_h, close_line, photo="sdb-vasque"):
         <div class="span-3 stack-4">
           <a class="nav__logo" href="/"><span class="mark" data-mark="arc" aria-hidden="true"></span>{BRAND}</a>
           <p class="footer__lede">Plomberie et dépannage dans le Gard.</p>
+          <p><a class="link" href="{TEL}">{PHONE}</a></p>
+          <address>{STREET}</address>
         </div>
         <div class="span-3 footer__col"><h3>Prestations</h3><ul>{serv}</ul></div>
         <div class="span-3 footer__col"><h3>Secteurs</h3><ul>{sect}</ul></div>
         <div class="span-3 footer__col"><h3>Entreprise</h3><ul><li><a href="/urgence-plombier/">Urgence</a></li><li><a href="/realisations/">Réalisations</a></li><li><a href="/faq/">Questions</a></li><li><a href="/contact/">Contact</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; {YEAR} {BRAND} &nbsp; <a href="/confidentialite/">Confidentialité</a></span>
+        <span>&copy; {YEAR} {BRAND} &nbsp; <a href="/mentions-legales/">Mentions légales</a> &nbsp; <a href="/confidentialite/">Confidentialité</a></span>
         <div class="socials"></div>
         <a class="credits" href="/credits/">Photographies via Unsplash</a>
       </div>
@@ -284,7 +291,8 @@ def footer(close_h, close_line, photo="sdb-vasque"):
   </div>
 </footer>
 <nav class="actionbar" aria-label="Actions rapides">
-  <a class="btn btn--primary" href="{MAIN_HREF}">{MAIN}</a>
+  <a class="btn btn--secondary" href="{TEL}">Appeler</a>
+  <a class="btn btn--primary" href="{MAIN_HREF}">Intervention</a>
 </nav>
 <script type="module" src="/assets/system.js"></script>
 <script type="module" src="/assets/motion/motion.js"></script>
@@ -293,11 +301,11 @@ def footer(close_h, close_line, photo="sdb-vasque"):
 </html>
 """
 
-def hero(h1, lead, photo, float_title, crumbs="", second=("Voir les prestations", "/prestations/")):
+def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}", TEL)):
     return f"""  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        {crumbs}<p class="hero__kicker"><span data-assumed>Dépannage {HOURS}</span></p>
+        {crumbs}<p class="hero__kicker">Dépannage {HOURS} dans tout le Gard</p>
         <h1 id="hero-h"{' style="font-size: clamp(34px, 4.2vw, 60px)"' if len(h1) > 40 else ""}>{E(h1)}</h1>
         <p class="hero__lead">{E(lead)}</p>
         <div class="btn-row">
@@ -309,7 +317,7 @@ def hero(h1, lead, photo, float_title, crumbs="", second=("Voir les prestations"
         {img(photo, cls="", lazy=False, extra=' style="--ly-pos: 55% 50%"')}
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Avant travaux</span></div>
-          <div class="ly-float__title" data-assumed>{E(float_title)}</div>
+          <div class="ly-float__title">{E(float_title)}</div>
         </div>
       </div>
     </div></div>
@@ -340,7 +348,7 @@ def services_section(where="", photo="cles", h2="Prestations de plomberie"):
 def realisations_section(h2="Salles de bains rénovées dans le Gard"):
     figs = "\n".join(f'        <figure class="frame frame--photo frame--fill span-4">{img(k)}</figure>'
                      for k in ("sdb-sombre", "sdb-grise", "sdb-bois"))
-    return f"""  <section class="section ground-surface" id="realisations" style="--hm: 2" aria-labelledby="realisations-h">
+    return f"""  <section class="section ground-inverse" id="realisations" style="--hm: 2" aria-labelledby="realisations-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="realisations-h">{E(h2)}</h2>
@@ -356,7 +364,7 @@ def realisations_section(h2="Salles de bains rénovées dans le Gard"):
 def chapters_section():
     ch = [("fuite", "Vous décrivez la panne", "Par le formulaire, avec une photo si possible. Nous rappelons pour fixer l’heure de passage."),
           ("tuyaux", "Diagnostic sur place", "Le plombier trouve l’origine de la fuite ou du bouchon, puis vous explique ce qu’il faut changer."),
-          ("devis", "Devis écrit avant travaux", "Le prix est noté et signé avant de commencer. Vous pouvez refuser et ne payer que le diagnostic."),
+          ("devis", "Devis écrit avant travaux", "Le devis est gratuit et le prix annoncé avant de commencer : vous décidez, puis nous signons."),
           ("robinet", "Réparation et remise en eau", "Raccords, essai d’étanchéité, puis nettoyage. Vous vérifiez avec nous avant la facture.")]
     items = "\n".join(f"""        <li class="mo-ph__ch">
           <figure class="mo-ph__pic">{img(k, cls="", lazy=False)}</figure>
@@ -395,12 +403,14 @@ def form_section(commune="", photo="sdb-blanche", h2="Demande d’intervention")
       <div class="span-5 stack-6">
         <div class="section-head">
           <h2 id="demande-h">{E(h2)}</h2>
-          <p>Dites-nous ce qui se passe et laissez un numéro. Nous rappelons pour fixer l’heure de passage.</p>
+          <p>Dites-nous ce qui se passe et laissez un numéro. Nous rappelons pour fixer l’heure de passage. Pour une urgence, appelez le <a class="link" href="{TEL}">{PHONE}</a>.</p>
         </div>
         <figure class="pl-photo" style="--pl-r: 1.1">{img(photo, cls="")}</figure>
       </div>
       <div class="card form-panel span-6 start-7">
-        <form class="form" action="mailto:intervention@plombi-express.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Votre demande d’intervention est envoyée. Nous vous rappelons pour fixer l’heure." novalidate>
+        <form class="form" name="demande" action="/merci/" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-sent="Votre demande d’intervention est envoyée. Nous vous rappelons pour fixer l’heure." novalidate>
+          <input type="hidden" name="form-name" value="demande">
+          <p hidden><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <div class="field"><label for="f-name">Nom</label>
             <input id="f-name" name="nom" type="text" autocomplete="name" required aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>Écrivez votre nom.</p></div>
@@ -449,7 +459,7 @@ def write(path, content):
     p.write_text(content, encoding="utf-8")
 
 # ---------------------------------------------------------------- pages
-CLOSE = ("Une fuite ou un WC bouché ?", "Devis écrit avant chaque intervention, prix fixé avant le premier coup de clé.")
+CLOSE = ("Une fuite ou un WC bouché ?", f"Devis gratuit, prix annoncé avant travaux. Plombiers joignables {HOURS} au {PHONE}.")
 
 def page_home():
     body = (head(f"{BRAND} : plombier dépanneur dans le Gard",
@@ -458,7 +468,7 @@ def page_home():
             + nav() + '<main id="top">\n'
             + hero("Dépannage de plomberie dans le Gard",
                    "Fuite, WC bouché ou chauffe-eau en panne, de Nîmes à Alès : nous rappelons, venons avec les pièces courantes et remettons un devis écrit avant de commencer.",
-                   "hero", "Devis écrit et signé, prix fixé")
+                   "hero", "Devis gratuit, prix annoncé avant travaux")
             + services_section() + realisations_section() + chapters_section()
             + faq_section(FAQ_GEN) + zones_teaser() + form_section()
             + "</main>\n" + footer(*CLOSE))
@@ -493,7 +503,7 @@ def page_service(s):
 """
     crumbs = f'<p class="crumbs"><a href="/">Accueil</a> › <a href="/prestations/">Prestations</a></p>'
     body = (head(f"{s['h1']} | {BRAND}", s["lead"], f"/{s['slug']}/", moment=True) + nav("/prestations/") + '<main id="top">\n'
-            + hero(s["h1"], s["lead"], s["photo"], "Devis écrit et signé, prix fixé", crumbs)
+            + hero(s["h1"], s["lead"], s["photo"], "Devis gratuit, prix annoncé avant travaux", crumbs)
             + signes + chapters_section()
             + faq_section(s["faq"] + FAQ_GEN[3:4], h2=f"Questions fréquentes sur {s['nom'][0].lower() + s['nom'][1:]}", line="Les réponses courtes avant de nous appeler.")
             + autres + form_section()
@@ -506,7 +516,7 @@ def page_prestations():
                  "/prestations/", moment=True) + nav("/prestations/") + '<main id="top">\n'
             + hero("Prestations de plomberie dans le Gard",
                    "Sept métiers de la plomberie, du dépannage urgent à la salle de bains refaite. Chaque prestation a sa page avec les signes à surveiller et les questions fréquentes.",
-                   "cles", "Devis écrit et signé, prix fixé", second=("Voir les zones", "/zones-intervention/"))
+                   "cles", "Devis gratuit, prix annoncé avant travaux", second=("Voir les zones", "/zones-intervention/"))
             + services_section(photo="robinet") + chapters_section() + form_section()
             + "</main>\n" + footer(*CLOSE))
     write("/prestations/", body)
@@ -535,7 +545,7 @@ def page_urgence():
                  "/urgence-plombier/", moment=True) + nav("/urgence-plombier/") + '<main id="top">\n'
             + hero("Plombier en urgence dans le Gard",
                    "Une fuite qui ne s’arrête pas, une canalisation éclatée, un WC qui déborde : coupez l’eau, puis décrivez la panne. Nous rappelons pour fixer l’heure de passage.",
-                   "hero", "Devis écrit et signé, prix fixé")
+                   "hero", "Devis gratuit, prix annoncé avant travaux")
             + sec + chapters_section() + faq_section(FAQ_GEN) + form_section()
             + "</main>\n" + footer(*CLOSE))
     write("/urgence-plombier/", body)
@@ -557,7 +567,7 @@ def page_zones():
                  "/zones-intervention/") + nav("/zones-intervention/") + '<main id="top">\n'
             + hero("Plombier dans les 350 communes du Gard",
                    "Six secteurs, de Nîmes aux Cévennes et de la Camargue gardoise au Gard rhodanien. Trouvez votre commune ci-dessous.",
-                   "tuyaux", "Devis écrit et signé, prix fixé", second=("Voir les secteurs", "#nimes"))
+                   "tuyaux", "Devis gratuit, prix annoncé avant travaux", second=("Voir les secteurs", "#nimes"))
             + "".join(secs) + form_section()
             + "</main>\n" + footer(*CLOSE))
     write("/zones-intervention/", body)
@@ -583,14 +593,14 @@ def page_commune(c):
     </div>
   </section>
 """
-    faq = [(f"Intervenez-vous {a} le week-end ?", f'<span data-assumed>Oui, {HOURS}.</span>')] + FAQ_GEN[:3] + FAQ_GEN[4:]
+    faq = [(f"Intervenez-vous {a} le week-end ?", f"Oui, {HOURS}, week-ends compris. Appelez le {PHONE}.")] + FAQ_GEN[:3] + FAQ_GEN[4:]
     crumbs = f'<p class="crumbs"><a href="/">Accueil</a> › <a href="/zones-intervention/#{s["id"]}">{E(s["court"])}</a></p>'
     body = (head(f"Plombier {c['nom']} : dépannage et travaux | {BRAND}",
                  f"Plombier {a} (Gard) : fuites, WC bouchés, chauffe-eau et salles de bains, devis écrit avant chaque intervention.",
                  f"/plombier/{c['slug']}/", moment=True) + nav("/zones-intervention/") + '<main id="top">\n'
             + hero(f"Dépannage de plomberie {a}",
                    f"Fuite, WC bouché ou chauffe-eau en panne {a} : nous rappelons, venons avec les pièces courantes et remettons un devis écrit avant de commencer.",
-                   hero_photo, "Devis écrit et signé, prix fixé", crumbs)
+                   hero_photo, "Devis gratuit, prix annoncé avant travaux", crumbs)
             + services_section()
             + local + chapters_section()
             + faq_section(faq, h2=f"Questions sur le dépannage {a}")
@@ -600,7 +610,7 @@ def page_commune(c):
 
 def page_simple(path, title, desc, h1, lead, photo, sections, current=None, moment=False):
     body = (head(title, desc, path, moment) + nav(current) + '<main id="top">\n'
-            + hero(h1, lead, photo, "Devis écrit et signé, prix fixé") + sections
+            + hero(h1, lead, photo, "Devis gratuit, prix annoncé avant travaux") + sections
             + "</main>\n" + footer(*CLOSE))
     write(path, body)
 
@@ -610,7 +620,7 @@ def legal(path, title, h1, paras):
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(h1)} du site {BRAND}.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>body{{font:16px/1.6 system-ui,sans-serif;color:#0d253d;background:#f6f9fc;max-width:62ch;margin:64px auto;padding:0 24px}}a{{color:#0b5cad}}li{{margin:6px 0}}</style></head>
+<style>body{{font:16px/1.6 system-ui,sans-serif;color:#0f2a33;background:#f3f6f7;max-width:62ch;margin:64px auto;padding:0 24px}}a{{color:#b4531c}}li{{margin:6px 0}}</style></head>
 <body><h1>{E(h1)}</h1>{ps}<p><a href="/">Retour au site</a></p></body></html>
 """)
 
@@ -619,8 +629,8 @@ def sitemap():
     urls += [f"/{s['slug']}/" for s in SERVICES] + [f"/plombier/{c['slug']}/" for c in COMMUNES]
     # domaine à remplacer quand il est connu
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>https://plombi-express.example{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
-    (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://plombi-express.example/sitemap.xml\n", encoding="utf-8")
+        + "".join(f"  <url><loc>https://plombi-express-gard.netlify.app{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://plombi-express-gard.netlify.app/sitemap.xml\n", encoding="utf-8")
 
 if __name__ == "__main__":
     page_home()
@@ -645,12 +655,23 @@ if __name__ == "__main__":
                 "Décrivez la panne, laissez un numéro et la commune : nous rappelons pour fixer l’heure de passage, partout dans le Gard.",
                 "cles", form_section(photo="sdb-blanche") + faq_section(FAQ_GEN))
     legal("/confidentialite/", f"Confidentialité | {BRAND}", "Confidentialité",
-          ["Le formulaire de demande d’intervention recueille votre nom, votre téléphone, votre e-mail, votre commune et la description de la panne. Ces informations servent uniquement à vous rappeler et à préparer l’intervention. Elles ne sont ni vendues ni transmises à des tiers.",
+          ["Le responsable du traitement est SOS RENOV (Plombi Express), 22 rue Canteduc, 30000 Nîmes. Le formulaire de demande d’intervention recueille votre nom, votre téléphone, votre e-mail, votre commune et la description de la panne. Ces informations servent uniquement à vous rappeler et à préparer l’intervention. Elles ne sont ni vendues ni transmises à des tiers.",
            "Pour consulter ou effacer vos données, écrivez-nous par le formulaire du site."])
     legal("/credits/", f"Crédits photographiques | {BRAND}", "Crédits photographiques",
           ["Les photographies proviennent d’Unsplash, sous la <a href=\"https://unsplash.com/license\">licence Unsplash</a>.",
            "<ul>" + "".join(f"<li>{E(alt)} ({f})</li>" for f, alt in PH.values()) + "</ul>",
            "Liste des communes : geo.api.gouv.fr (Licence Ouverte)."])
+    legal("/mentions-legales/", f"Mentions légales | {BRAND}", "Mentions légales", [
+        "<strong>Éditeur du site.</strong> SOS RENOV, qui exerce sous les noms commerciaux Plombi Express et Teddy-ets. SASU (société par actions simplifiée unipersonnelle) au capital de 1 000 €.",
+        "Siège : 22 rue Canteduc, 30000 Nîmes, France. SIREN 102 042 009, SIRET (siège) 102 042 009 00013. Immatriculation au Registre national des entreprises le 06/03/2026, code APE 4399C.",
+        f"Téléphone : <a href=\"{TEL}\">{PHONE}</a>. Contact écrit : <a href=\"/contact/\">formulaire de contact</a>.",
+        "Directeur de la publication : Mickaël Morelli, Président.",
+        "<strong>Interventions.</strong> Les interventions sont réalisées par les plombiers de SOS RENOV dans tout le département du Gard. Les devis et les factures sont établis par SOS RENOV.",
+        "<strong>Hébergement.</strong> Netlify, Inc., San Francisco, Californie, États-Unis (www.netlify.com).",
+        "<strong>Photographies.</strong> Certaines photographies sont des illustrations ; voir les <a href=\"/credits/\">crédits</a>.",
+        "<strong>Données personnelles.</strong> Voir la <a href=\"/confidentialite/\">politique de confidentialité</a>."])
+    legal("/merci/", f"Demande envoyée | {BRAND}", "Votre demande d’intervention est envoyée",
+          [f"Nous vous rappelons pour fixer l’heure de passage. Pour une urgence, appelez le <a href=\"{TEL}\">{PHONE}</a>."])
     sitemap()
     n = sum(1 for _ in ROOT.rglob("index.html") if "assets" not in _.parts and ".taste-skill" not in _.parts)
     print(f"{n} pages générées")

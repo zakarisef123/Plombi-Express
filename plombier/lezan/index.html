@@ -8,11 +8,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Plombier Lézan : dépannage et travaux | Plombi Express">
 <meta property="og:description" content="Plombier à Lézan (Gard) : fuites, WC bouchés, chauffe-eau et salles de bains, devis écrit avant chaque intervention.">
-<meta property="og:image" content="/share.jpg">
+<meta property="og:image" content="https://plombi-express-gard.netlify.app/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f6f9fc">
-<!-- <link rel="canonical" href="https://[domaine du client]/plombier/lezan/"> : à ajouter quand le domaine est connu -->
+<meta name="theme-color" content="#f3f6f7">
+<link rel="canonical" href="https://plombi-express-gard.netlify.app/plombier/lezan/">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,14 +22,14 @@
 <link rel="stylesheet" href="/assets/ui/cards.css">
 <link rel="stylesheet" href="/assets/motion/motion.css">
 <link rel="stylesheet" href="/assets/layout/layout.css">
-<!-- palette : encre, fond et filets d'après design-md-library stripe.md (encre marine #0d253d, fond #f6f9fc),
-     le violet de Stripe remplacé par un bleu eau profond #0b5cad ; typo tirée par start.mjs (schibsted) -->
+<!-- palette plomberie : cuivre des tuyaux (#b4531c, boutons et liens), bleu pétrole de l'eau (#0f2a33, texte et
+     bande sombre), gris chromé (#f3f6f7 / #e2eaed, fonds) ; structure d'après design-md-library stripe.md ; typo schibsted -->
 <style>
 :root {
-  --p-bg: #f6f9fc; --p-surface: #e9eff5; --p-ink: #0d253d; --p-muted: #4f6077;
-  --p-accent: #0b5cad; --p-accent-ink: #f6f9fc; --p-action: #0b5cad; --p-action-ink: #f6f9fc;
-  --p-inv-bg: #0d253d; --p-inv-surface: #1b3249; --p-inv-ink: #f6f9fc; --p-inv-muted: #96a2af;
-  --p-inv-accent: #f6f9fc; --p-inv-accent-ink: #0d253d; --p-inv-action: #f6f9fc; --p-inv-action-ink: #0d253d;
+  --p-bg: #f3f6f7; --p-surface: #e2eaed; --p-ink: #0f2a33; --p-muted: #4a5f67;
+  --p-accent: #b4531c; --p-accent-ink: #f3f6f7; --p-action: #b4531c; --p-action-ink: #f3f6f7;
+  --p-inv-bg: #0f2a33; --p-inv-surface: #1e363f; --p-inv-ink: #f3f6f7; --p-inv-muted: #95a2a7;
+  --p-inv-accent: #f3f6f7; --p-inv-accent-ink: #0f2a33; --p-inv-action: #f3f6f7; --p-inv-action-ink: #0f2a33;
   --font-display: "Schibsted Grotesk", system-ui, sans-serif;
   --font-text: "Schibsted Grotesk", system-ui, sans-serif;
   --display-weight: 400;
@@ -53,6 +53,7 @@
   @media (max-width: 639px) { .form-panel { padding: var(--s-5); }
     .links-cols li { padding-block: 0; } .links-cols a, .rows a.rows__name { display: flex; align-items: center; min-height: 44px; } }
   @media (min-width: 640px) and (max-width: 1279px) { #services { --h: 2; } }
+  @media (max-width: 1279px) { .nav__actions > .nav__link { display: none; } }
 </style>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="/assets/moments/moments.js">
@@ -68,10 +69,10 @@
       <div class="nav__item"><a class="nav__link" href="/prestations/">Prestations</a></div>
       <div class="nav__item"><a class="nav__link" href="/urgence-plombier/">Urgence</a></div>
       <div class="nav__item"><a class="nav__link" href="/zones-intervention/" aria-current="page">Zones</a></div>
-      <div class="nav__item"><a class="nav__link" href="/realisations/">Réalisations</a></div>
       <div class="nav__item"><a class="nav__link" href="/faq/">Questions</a></div>
     </nav>
     <div class="nav__actions">
+      <a class="nav__link" href="tel:+33754864939">07 54 86 49 39</a>
       <a class="btn btn--primary" href="/contact/#demande">Demander une intervention</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
@@ -83,19 +84,19 @@
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <p class="crumbs"><a href="/">Accueil</a> › <a href="/zones-intervention/#sommieres">Sommières</a></p><p class="hero__kicker"><span data-assumed>Dépannage 7 jours sur 7, de 7 h à 22 h</span></p>
+        <p class="crumbs"><a href="/">Accueil</a> › <a href="/zones-intervention/#sommieres">Sommières</a></p><p class="hero__kicker">Dépannage 7 jours sur 7 dans tout le Gard</p>
         <h1 id="hero-h">Dépannage de plomberie à Lézan</h1>
         <p class="hero__lead">Fuite, WC bouché ou chauffe-eau en panne à Lézan : nous rappelons, venons avec les pièces courantes et remettons un devis écrit avant de commencer.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/contact/#demande">Demander une intervention<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="/prestations/">Voir les prestations</a>
+          <a class="btn btn--secondary" href="tel:+33754864939">Appeler le 07 54 86 49 39</a>
         </div>
       </div>
       <div class="hero__media span-6 start-7">
         <img class="" src="/assets/img/hero.jpg" alt="Un plombier remplace le siphon en PVC sous un évier" fetchpriority="high" data-source="library" data-subject="Un plombier remplace le siphon en PVC sous un évier" style="--ly-pos: 55% 50%">
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Avant travaux</span></div>
-          <div class="ly-float__title" data-assumed>Devis écrit et signé, prix fixé</div>
+          <div class="ly-float__title">Devis gratuit, prix annoncé avant travaux</div>
         </div>
       </div>
     </div></div>
@@ -151,7 +152,7 @@
         <li class="mo-ph__ch">
           <figure class="mo-ph__pic"><img class="" src="/assets/img/devis.jpg" alt="Deux personnes signent un document sur une table" fetchpriority="high" data-source="library" data-subject="Deux personnes signent un document sur une table"></figure>
           <h3>Devis écrit avant travaux</h3>
-          <p>Le prix est noté et signé avant de commencer. Vous pouvez refuser et ne payer que le diagnostic.</p>
+          <p>Le devis est gratuit et le prix annoncé avant de commencer : vous décidez, puis nous signons.</p>
         </li>
         <li class="mo-ph__ch">
           <figure class="mo-ph__pic"><img class="" src="/assets/img/robinet-bain.jpg" alt="Robinet chromé neuf au-dessus d’une baignoire" fetchpriority="high" data-source="library" data-subject="Robinet chromé neuf au-dessus d’une baignoire"></figure>
@@ -168,7 +169,7 @@
         <p>Les gestes à faire en attendant notre passage.</p>
       </div>
       <div class="faq span-6 start-7">
-        <div class="faq__item"><h3>Intervenez-vous à Lézan le week-end ?</h3><p><span data-assumed>Oui, 7 jours sur 7, de 7 h à 22 h.</span></p></div>
+        <div class="faq__item"><h3>Intervenez-vous à Lézan le week-end ?</h3><p>Oui, 7 jours sur 7, week-ends compris. Appelez le 07 54 86 49 39.</p></div>
         <div class="faq__item"><h3>Faut-il couper l’eau en attendant ?</h3><p>Oui, si l’eau coule. Fermez le robinet d’arrêt général, souvent près du compteur ou sous l’évier de la cuisine.</p></div>
         <div class="faq__item"><h3>Que faire si le WC déborde ?</h3><p>Fermez le petit robinet sous le réservoir, ne tirez plus la chasse et épongez le sol. Nous venons avec un furet.</p></div>
         <div class="faq__item"><h3>Le chauffe-eau fuit par le bas, est-ce grave ?</h3><p>Souvent la cuve est percée ou le groupe de sécurité est usé. Coupez le courant du ballon et l’arrivée d’eau froide.</p></div>
@@ -181,12 +182,14 @@
       <div class="span-5 stack-6">
         <div class="section-head">
           <h2 id="demande-h">Demande d’intervention à Lézan</h2>
-          <p>Dites-nous ce qui se passe et laissez un numéro. Nous rappelons pour fixer l’heure de passage.</p>
+          <p>Dites-nous ce qui se passe et laissez un numéro. Nous rappelons pour fixer l’heure de passage. Pour une urgence, appelez le <a class="link" href="tel:+33754864939">07 54 86 49 39</a>.</p>
         </div>
         <figure class="pl-photo" style="--pl-r: 1.1"><img class="" src="/assets/img/sdb-blanche.jpg" alt="Salle de bains blanche avec baignoire îlot et vasque posée" loading="lazy" data-source="library" data-subject="Salle de bains blanche avec baignoire îlot et vasque posée"></figure>
       </div>
       <div class="card form-panel span-6 start-7">
-        <form class="form" action="mailto:intervention@plombi-express.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Votre demande d’intervention est envoyée. Nous vous rappelons pour fixer l’heure." novalidate>
+        <form class="form" name="demande" action="/merci/" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-sent="Votre demande d’intervention est envoyée. Nous vous rappelons pour fixer l’heure." novalidate>
+          <input type="hidden" name="form-name" value="demande">
+          <p hidden><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <div class="field"><label for="f-name">Nom</label>
             <input id="f-name" name="nom" type="text" autocomplete="name" required aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>Écrivez votre nom.</p></div>
@@ -214,7 +217,7 @@
   <div class="wrap">
     <div class="closing__cta close--photo">
       <div class="section-head--split">
-        <div><h2 id="close-h">Une fuite à Lézan ?</h2><p class="t-lead">Devis écrit avant chaque intervention, prix fixé avant le premier coup de clé.</p></div>
+        <div><h2 id="close-h">Une fuite à Lézan ?</h2><p class="t-lead">Devis gratuit, prix annoncé avant travaux. Plombiers joignables 7 jours sur 7 au 07 54 86 49 39.</p></div>
         <a class="btn btn--primary" href="/contact/#demande">Demander une intervention<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <div class="close__media"><img class="" src="/assets/img/sdb-vasque.jpg" alt="Salle de bains avec douche vitrée, double vasque et miroir en bois" loading="lazy" data-source="library" data-subject="Salle de bains avec douche vitrée, double vasque et miroir en bois"></div>
@@ -224,13 +227,15 @@
         <div class="span-3 stack-4">
           <a class="nav__logo" href="/"><span class="mark" data-mark="arc" aria-hidden="true"></span>Plombi Express</a>
           <p class="footer__lede">Plomberie et dépannage dans le Gard.</p>
+          <p><a class="link" href="tel:+33754864939">07 54 86 49 39</a></p>
+          <address>Rue Canteduc, Nîmes</address>
         </div>
         <div class="span-3 footer__col"><h3>Prestations</h3><ul><li><a href="/recherche-de-fuite/">Fuites</a></li><li><a href="/debouchage-canalisation/">Débouchage</a></li><li><a href="/chauffe-eau/">Chauffe-eau</a></li><li><a href="/renovation-salle-de-bain/">Salles de bains</a></li><li><a href="/prestations/">Toutes les prestations</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Secteurs</h3><ul><li><a href="/zones-intervention/#nimes">Nîmes</a></li><li><a href="/zones-intervention/#ales">Alès</a></li><li><a href="/zones-intervention/#uzes">Uzès</a></li><li><a href="/zones-intervention/#bagnols">Bagnols-sur-Cèze</a></li><li><a href="/zones-intervention/#camargue">Beaucaire</a></li><li><a href="/zones-intervention/#sommieres">Sommières</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Entreprise</h3><ul><li><a href="/urgence-plombier/">Urgence</a></li><li><a href="/realisations/">Réalisations</a></li><li><a href="/faq/">Questions</a></li><li><a href="/contact/">Contact</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 Plombi Express &nbsp; <a href="/confidentialite/">Confidentialité</a></span>
+        <span>&copy; 2026 Plombi Express &nbsp; <a href="/mentions-legales/">Mentions légales</a> &nbsp; <a href="/confidentialite/">Confidentialité</a></span>
         <div class="socials"></div>
         <a class="credits" href="/credits/">Photographies via Unsplash</a>
       </div>
@@ -238,7 +243,8 @@
   </div>
 </footer>
 <nav class="actionbar" aria-label="Actions rapides">
-  <a class="btn btn--primary" href="/contact/#demande">Demander une intervention</a>
+  <a class="btn btn--secondary" href="tel:+33754864939">Appeler</a>
+  <a class="btn btn--primary" href="/contact/#demande">Intervention</a>
 </nav>
 <script type="module" src="/assets/system.js"></script>
 <script type="module" src="/assets/motion/motion.js"></script>
