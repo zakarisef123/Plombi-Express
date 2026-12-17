@@ -272,12 +272,12 @@
   .hero__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
   /* photo réduite, à cheval entre l’en-tête et la section suivante (ordinateur) */
   @media (min-width: 1024px) {
-    main > section.hero--video { overflow: visible !important; z-index: 2; }
-    .hero--video .hero__media { height: auto !important; aspect-ratio: 4 / 3; align-self: end !important; margin-bottom: calc(-1 * var(--overlap)); grid-column: 8 / span 5;
+    main > section.hero--straddle { overflow: visible !important; z-index: 2; }
+    .hero--straddle .hero__media { height: auto !important; aspect-ratio: 4 / 3; align-self: end !important; margin-bottom: calc(-1 * var(--overlap)); grid-column: 8 / span 5;
       box-shadow: 0 24px 60px -24px rgb(13 15 18 / .45); }
-    .hero--video { --overlap: clamp(110px, 11vw, 170px); }
-    .hero--video .ly-float { width: min(270px, 62%); padding: var(--s-3) var(--s-4); right: var(--s-4); bottom: var(--s-4); } .hero--video .ly-float__title { font-size: 15px; line-height: 1.35; }
-    .hero--video + section:not(.hero):not([data-moment]) { padding-top: calc(var(--overlap) + clamp(48px, 5vw, 72px)) !important; }
+    .hero--straddle { --overlap: clamp(110px, 11vw, 170px); }
+    .hero--straddle .ly-float { width: min(270px, 62%); padding: var(--s-3) var(--s-4); right: var(--s-4); bottom: var(--s-4); } .hero--straddle .ly-float__title { font-size: 15px; line-height: 1.35; }
+    .hero--straddle + section:not(.hero):not([data-moment]) { padding-top: calc(var(--overlap) + clamp(48px, 5vw, 72px)) !important; }
   }
   .hero__bg video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
   .hero__bg::after { content: ""; position: absolute; inset: 0;
@@ -347,7 +347,10 @@
   </div>
 </header>
 <main id="top">
-  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--split hero--video" data-enter aria-labelledby="hero-h">
+    <div class="hero__bg"><video class="hero__video" autoplay muted loop playsinline preload="auto" poster="/assets/video/fuite.jpg" aria-hidden="true" tabindex="-1">
+          <source src="/assets/video/fuite.webm" type="video/webm"><source src="/assets/video/fuite.mp4" type="video/mp4"></video>
+        <script>matchMedia('(prefers-reduced-motion: reduce)').matches && document.currentScript.previousElementSibling.removeAttribute('autoplay')</script></div>
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> › <a href="/prestations/">Prestations</a> › <span aria-current="page">Recherche &amp; réparation de fuite</span></nav><p class="hero__kicker">Dépannage 7 jours sur 7 dans tout le Gard</p>
