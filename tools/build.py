@@ -365,6 +365,15 @@ HEAD_CSS = """
   /* vidéo de goutte d’eau en fond de l’en-tête, sous un voile clair pour garder le texte lisible */
   .hero--video { position: relative; isolation: isolate; }
   .hero__bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  /* photo réduite, à cheval entre l’en-tête et la section suivante (ordinateur) */
+  @media (min-width: 1024px) {
+    main > section.hero--video { overflow: visible !important; z-index: 2; }
+    .hero--video .hero__media { height: auto !important; aspect-ratio: 4 / 3; align-self: end !important; margin-bottom: calc(-1 * var(--overlap)); grid-column: 8 / span 5;
+      box-shadow: 0 24px 60px -24px rgb(15 42 51 / .45); }
+    .hero--video { --overlap: clamp(110px, 11vw, 170px); }
+    .hero--video .ly-float { width: min(270px, 62%); padding: var(--s-3) var(--s-4); right: var(--s-4); bottom: var(--s-4); } .hero--video .ly-float__title { font-size: 15px; line-height: 1.35; }
+    .hero--video + section:not(.hero):not([data-moment]) { padding-top: calc(var(--overlap) + clamp(48px, 5vw, 72px)) !important; }
+  }
   .hero__bg video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
   .hero__bg::after { content: ""; position: absolute; inset: 0;
     background: linear-gradient(90deg, rgb(243 246 247 / .9) 0%, rgb(243 246 247 / .72) 42%, rgb(243 246 247 / .25) 100%); }
