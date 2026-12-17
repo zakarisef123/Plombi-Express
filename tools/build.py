@@ -553,11 +553,12 @@ def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}",
 # Tarifs indicatifs TTC (main-d’œuvre, hors pièces), milieu de marché dans le Gard : à valider par l’entreprise.
 PRIX = {"recherche-de-fuite": (149, "la recherche de fuite"), "debouchage-canalisation": (89, "le débouchage"),
         "chauffe-eau": (99, "le dépannage"), "installation-sanitaire": (149, "la pose d’un WC ou d’un lavabo"),
-        "degat-des-eaux": (119, "la mise en sécurité"), "renovation-salle-de-bain": (4900, "une rénovation complète"),
+        "degat-des-eaux": (119, "la mise en sécurité"), "renovation-salle-de-bain": (None, "une rénovation complète"),
         "assainissement": (249, "la vidange ou le curage")}
 PRIX_NOTE = "Tarifs indicatifs TTC, main-d’œuvre, hors pièces. Le prix exact est annoncé après le diagnostic, avant les travaux."
 def euros(n): return f"{n:,}".replace(",", "\u202f") + "\u00a0€"
-def prix_txt(slug): return f"Dès {euros(PRIX[slug][0])}"
+def prix_txt(slug): return f"Dès {euros(PRIX[slug][0])}" if PRIX[slug][0] else "Sur devis"
+def prix_ttc(slug): return prix_txt(slug) + (" TTC" if PRIX[slug][0] else "")
 
 def devis_href(slug="", commune=""):
     q = "&".join(x for x in (f"prestation={slug}" if slug else "", f"commune={quote(commune)}" if commune else "") if x)
@@ -572,7 +573,7 @@ def services_section(where="", photo="cles", h2="Prestations de plomberie", comm
     by = {x["slug"]: x for x in SERVICES}
     tiles = "\n".join(f"""        <article class="tile {cls}">
           {img("svc-" + sl, cls="tile__img")}
-          <div class="tile__top"><span class="tile__cat">{cat}</span><span class="tile__prix" data-assumed>dès <strong>{euros(PRIX[sl][0])}</strong></span></div>
+          <div class="tile__top"><span class="tile__cat">{cat}</span><span class="tile__prix" data-assumed>{f"dès <strong>{euros(PRIX[sl][0])}</strong>" if PRIX[sl][0] else "<strong>Sur devis</strong>"}</span></div>
           <div class="tile__body">
             <h3><a class="tile__link" href="/{sl}/">{E(by[sl]["nom"])}</a></h3>
             <p>{E(MENU_LINE[sl])}</p>
@@ -994,7 +995,7 @@ def prose_sections(secs, photos, prefix):
 """)
         else:
             if s["h2"].startswith("Combien") and photos.get("slug") in PRIX:
-                ps = [f"{prix_txt(photos['slug'])} TTC pour {PRIX[photos['slug']][1]} (main-d’œuvre, hors pièces)."] + ps
+                ps = [f"{prix_txt(photos['slug'])} TTC pour {PRIX[photos['slug']][1]} (main-d’œuvre, hors pièces)." if PRIX[photos['slug']][0] else f"Sur devis pour {PRIX[photos['slug']][1]} : chaque projet est chiffré après une visite gratuite, prix ferme avant travaux."] + ps
             nxt = secs[i + 1] if i + 1 < len(secs) else None
             if nxt and not (nxt["li"] or nxt.get("h3") or "chantiers" in nxt["h2"].lower()):
                 ps2 = [p for p in nxt["p"] if not p.startswith(CTA_LINES)]
@@ -1070,7 +1071,7 @@ def page_service(s):
     body = (head(f"{s['nom']} à Nîmes et dans le Gard | {BRAND}", t["lead"], f"/{s['slug']}/", moment=False,
                  ld={"crumbs": crumbs, "faq": faq, "service": s["nom"]})
             + nav("/prestations/") + '<main id="top">\n'
-            + hero(t["h1"], t["lead"], "svc-" + s["slug"], f"{prix_txt(s['slug'])} TTC, prix exact annoncé avant travaux", crumbs_html(crumbs), main=("Demander un devis gratuit", "#demande"))
+            + hero(t["h1"], t["lead"], "svc-" + s["slug"], f"{prix_ttc(s['slug'])}, prix exact annoncé avant travaux" if PRIX[s['slug']][0] else "Sur devis, visite et chiffrage gratuits", crumbs_html(crumbs), main=("Demander un devis gratuit", "#demande"))
             + page_index(toc)
             + confiance_strip()
             + prose
@@ -1081,7 +1082,7 @@ def page_service(s):
     write(f"/{s['slug']}/", body)
 
 def tarifs_section():
-    rows = "\n".join(f'          <li><a class="rows__name" href="/{x["slug"]}/">{E(x["nom"])}</a><p>{E(PRIX[x["slug"]][1][0].upper() + PRIX[x["slug"]][1][1:])}</p><span class="rows__value">{prix_txt(x["slug"])} TTC</span></li>' for x in SERVICES)
+    rows = "\n".join(f'          <li><a class="rows__name" href="/{x["slug"]}/">{E(x["nom"])}</a><p>{E(PRIX[x["slug"]][1][0].upper() + PRIX[x["slug"]][1][1:])}</p><span class="rows__value">{prix_ttc(x["slug"])}</span></li>' for x in SERVICES)
     return f"""  <section class="section section--prose ground-surface" id="tarifs" aria-labelledby="tarifs-h">
     <div class="wrap grid grid--top">
       <div class="span-5 section-head">
