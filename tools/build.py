@@ -76,11 +76,14 @@ PH = {
     "sdb-vasque": ("sdb-vasque.jpg", "Salle de bains avec douche vitrée, double vasque et miroir en bois"),
 }
 
-SVC_ALT = {"recherche-de-fuite": "Un plombier utilise un détecteur de fuite électronique", "debouchage-canalisation": "Débouchage d’un WC à la pompe",
-           "chauffe-eau": "Chauffe-eau électrique mural dans une buanderie", "installation-sanitaire": "WC suspendu et bidet neufs posés dans une salle de bain",
-           "degat-des-eaux": "Sol de cuisine inondé après une fuite", "renovation-salle-de-bain": "Salle de bain rénovée avec double vasque, douche et baignoire",
-           "assainissement": "Un technicien contrôle une fosse septique dans un jardin"}
+SVC_ALT = {"recherche-de-fuite": "Caméra thermique et humidimètre utilisés pour localiser une fuite sous une douche", "debouchage-canalisation": "Débouchage d’un WC avec une pompe manuelle",
+           "chauffe-eau": "Chauffe-eau électrique installé dans un placard, avec groupe de sécurité", "installation-sanitaire": "Un plombier pose un lavabo à côté d’un WC neuf",
+           "degat-des-eaux": "Sol inondé dans un couloir après une fuite", "renovation-salle-de-bain": "Salle de bain rénovée en marbre blanc avec douche vitrée, lavabo et WC suspendu",
+           "assainissement": "Un technicien débouche une canalisation d’égout avec un furet motorisé"}
 for _k, _a in SVC_ALT.items(): PH["svc-" + _k] = ("services/" + _k + ".jpg", _a)
+# Point d’intérêt de chaque photo de prestation (cadrage dans les tuiles larges et l’en-tête)
+FOCUS = {"svc-chauffe-eau": "50% 28%", "svc-debouchage-canalisation": "50% 78%", "svc-degat-des-eaux": "50% 96%",
+         "svc-installation-sanitaire": "50% 58%", "svc-renovation-salle-de-bain": "50% 62%", "svc-assainissement": "45% 55%"}
 
 def img(key, cls="frame__img", lazy=True, extra=""):
     f, alt = PH[key]
@@ -664,7 +667,7 @@ def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}",
         {hero_proof() if proof else ""}
       </div>
       <div class="hero__media span-6 start-7">
-        {img(photo, cls="", lazy=False, extra=' style="--ly-pos: 55% 50%"')}
+        {img(photo, cls="", lazy=False, extra=f' style="--ly-pos: {FOCUS.get(photo, "55% 50%")}"')}
         <div class="ly-float ly-float--br">
           <div class="ly-float__row"><span class="ly-live">Avant travaux</span></div>
           <div class="ly-float__title">{E(float_title)}</div>
@@ -696,7 +699,7 @@ def services_section(where="", photo="cles", h2="Prestations de plomberie", comm
     """Prestations en mosaïque : photo plein cadre, prix en pastille, devis et appel directs."""
     by = {x["slug"]: x for x in SERVICES}
     tiles = "\n".join(f"""        <article class="tile {cls}">
-          {img("svc-" + sl, cls="tile__img")}
+          {img("svc-" + sl, cls="tile__img", extra=f' style="object-position: {FOCUS.get("svc-" + sl, "50% 50%")}"')}
           <div class="tile__top"><span class="tile__cat">{cat}</span><span class="tile__prix" data-assumed>{f"dès <strong>{euros(PRIX[sl][0])}</strong>" if PRIX[sl][0] else "<strong>Sur devis</strong>"}</span></div>
           <div class="tile__body">
             <h3><a class="tile__link" href="/{sl}/">{E(by[sl]["nom"])}</a></h3>
@@ -747,8 +750,8 @@ def chapters_section():
     caps = "".join(f"""<div class="reel__cap{' is-on' if i == 0 else ''}" data-i="{i}"><p class="reel__k">Étape {i + 1} sur 4</p><h3>{E(t)}</h3><p>{E(p)}</p></div>""" for i, (t, p) in enumerate(steps))
     return f"""  <section class="band-reel" id="intervention" aria-labelledby="intervention-h">
     <div class="reel">
-      <video class="reel__video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/etapes.jpg" aria-hidden="true" tabindex="-1">
-        <source src="/assets/video/etapes.webm" type="video/webm"><source src="/assets/video/etapes.mp4" type="video/mp4"></video>
+      <video class="reel__video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/etapes-v2.jpg" aria-hidden="true" tabindex="-1">
+        <source src="/assets/video/etapes-v2.webm" type="video/webm"><source src="/assets/video/etapes-v2.mp4" type="video/mp4"></video>
       <div class="reel__shade" aria-hidden="true"></div>
       <div class="wrap reel__in">
         <div class="reel__head"><h2 id="intervention-h">Comment ça se passe</h2><p>{E(src["p"][0])}</p></div>
@@ -1554,7 +1557,7 @@ if __name__ == "__main__":
     legal("/credits/", f"Crédits photographiques | {BRAND}", "Crédits photographiques",
           ["Les vidéos des en-têtes (goutte d’eau, robinets, douches, évacuations, plombier au travail) proviennent de Mixkit, sous la <a href=\"https://mixkit.co/license/#videoFree\">licence Mixkit</a>, recadrée et teintée.",
            "Les photos de chantiers (avant / après) sont celles de nos plombiers. Les logos des assureurs appartiennent à leurs propriétaires respectifs et illustrent des sinistres pris en charge sur nos factures.",
-           "Les photos des prestations viennent du site Teddy-ets, l’autre enseigne de notre entreprise. La vidéo « Comment ça se passe » est un montage de plans Mixkit (même licence).",
+           "Les photos des prestations ont été fournies par l’entreprise ; les autres photos viennent du site Teddy-ets, l’autre enseigne de notre entreprise. La vidéo « Comment ça se passe » est un montage de plans Mixkit (même licence).",
            "Les autres photographies proviennent d’Unsplash, sous la <a href=\"https://unsplash.com/license\">licence Unsplash</a>.",
            "<ul>" + "".join(f"<li>{E(alt)} ({f})</li>" for f, alt in PH.values()) + "</ul>",
            "Liste des communes : geo.api.gouv.fr (Licence Ouverte)."])
