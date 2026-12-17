@@ -132,6 +132,53 @@
   @media (max-width: 639px) { .gar__pt { padding: var(--s-3) var(--s-2); gap: 10px; font-size: 14px; } .alert__actions { width: 100%; justify-content: space-between; } .alert__call { flex: 1 0 100%; justify-content: center; } }
   @media (prefers-reduced-motion: reduce) { .alert__pulse { animation: none; } }
   main > section.band-assur { border-bottom: 0; }
+  /* engagements écrits */
+  .promesse__head { max-width: 760px; } .promesse__head p { font-size: var(--t-lead, 19px); }
+  .promesse__label { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--p-accent); margin-bottom: var(--s-4); font-weight: 600; }
+  .promesse__oui .rows__name { font-size: 18px; }
+  .promesse__non-box { background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: var(--r-lg); padding: var(--s-7) var(--s-6); }
+  .promesse__non-box .promesse__label { color: #e9a47c; }
+  .promesse__non { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  .promesse__non li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; line-height: 1.45; }
+  .promesse__non svg { color: #e9a47c; margin-top: 3px; }
+  .promesse__sign { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid rgb(255 255 255 / .15); color: var(--p-inv-muted); font-size: var(--t-small); }
+  .promesse__id { margin-top: var(--s-7); display: flex; gap: var(--s-4); align-items: flex-start; padding: var(--s-5) var(--s-6);
+    border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; }
+  .promesse__id svg { flex: none; color: var(--p-accent); margin-top: 2px; } .promesse__id p { color: var(--muted); max-width: none; }
+  .promesse__id strong { color: var(--ink); }
+  @media (max-width: 1023px) { .promesse__grid > * { grid-column: 1 / -1; } .promesse__non-box { margin-top: var(--s-6); padding: var(--s-6) var(--s-5); } }
+  /* sommaire de page */
+  .page-index { position: sticky; top: var(--nav, 72px); z-index: 20; background: color-mix(in oklab, var(--p-bg) 92%, transparent);
+    backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
+  .page-index .wrap { display: flex; align-items: center; gap: var(--s-5); min-height: 56px; }
+  .page-index span { font-size: 13px; color: var(--muted); white-space: nowrap; text-transform: uppercase; letter-spacing: .06em; }
+  .page-index__links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
+  .page-index__links a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px;
+    color: var(--ink); text-decoration: none; font-size: 15px; border: 1px solid var(--line); background: #fff; }
+  .page-index__links a:hover { border-color: var(--p-accent); color: var(--p-accent); }
+  @media (max-width: 639px) { .page-index span { display: none; } }
+  html { scroll-padding-top: 140px; }
+  /* étapes */
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: none; }
+  .step { padding: 0 0 var(--s-5); overflow: hidden; position: relative; } .step > :not(.step__pic) { margin-inline: var(--s-5); }
+  .step__pic { margin: 0 0 var(--s-5); } .step__pic img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .step__n { position: absolute; top: var(--s-4); left: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--p-accent); color: #fff; font-weight: 700; }
+  .step h3 { font-size: 19px; margin-bottom: var(--s-2); } .step p { color: var(--muted); font-size: var(--t-small); }
+  @media (min-width: 640px) and (max-width: 1023px) { .steps .step { grid-column: span 6; } }
+  /* prix */
+  .svc .svc__prix { color: var(--ink); font-size: 15px; margin-bottom: var(--s-2); } .svc__prix strong { color: var(--p-accent); font-size: 18px; }
+  .prix-note { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); }
+  .rows--prix .rows__value { font-weight: 700; color: var(--p-accent); white-space: nowrap; }
+  /* questions en accordéon */
+  .qa { border-bottom: 1px solid var(--line); } .qa:first-child summary { padding-top: 0; }
+  .qa summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding-block: var(--s-4); min-height: 56px; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary h3 { font-size: 18px; margin: 0; } .qa summary:hover h3 { color: var(--p-accent); }
+  .qa__ico { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); position: relative; }
+  .qa__ico::before, .qa__ico::after { content: ""; position: absolute; left: 8px; right: 8px; top: 13px; height: 1.6px; background: currentColor; transition: transform .2s; }
+  .qa__ico::after { transform: rotate(90deg); } .qa[open] .qa__ico::after { transform: rotate(0); }
+  .qa p { padding-bottom: var(--s-5); color: var(--muted); max-width: 62ch; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://plombi-express-gard.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Prestations", "item": "https://plombi-express-gard.netlify.app/prestations/"}, {"@type": "ListItem", "position": 3, "name": "Chauffe-eau & ballon", "item": "https://plombi-express-gard.netlify.app/chauffe-eau/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Intervenez-vous sur toutes les marques de chauffe-eau ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, nos plombiers interviennent sur toutes les marques de chauffe-eau électriques et ballons d’eau chaude, et peuvent vous conseiller sur les modèles thermodynamiques."}}, {"@type": "Question", "name": "Mon groupe de sécurité goutte, est-ce grave ?", "acceptedAnswer": {"@type": "Answer", "text": "Quelques gouttes pendant la chauffe sont normales. S’il goutte en permanence, le groupe de sécurité est probablement usé ou la pression d’arrivée est trop forte : il faut le faire vérifier, ce n’est pas une réparation lourde."}}, {"@type": "Question", "name": "Combien de temps pour remplacer un chauffe-eau ?", "acceptedAnswer": {"@type": "Answer", "text": "Le remplacement se fait généralement dans la journée, une fois l’appareil choisi. Le plombier vous indique le délai réel au moment du devis."}}]}</script>
@@ -153,7 +200,7 @@
     </nav>
     <div class="nav__actions">
       <a class="nav__link" href="tel:+33754864939">07 54 86 49 39</a>
-      <a class="btn btn--primary" href="/contact/#demande">Demander une intervention</a>
+      <a class="btn btn--primary" href="/contact/#demande">Devis gratuit</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -176,11 +223,12 @@
         <img class="" src="/assets/img/services/chauffe-eau.jpg" alt="Chauffe-eau électrique mural dans une buanderie" fetchpriority="high" data-source="library" data-subject="Chauffe-eau électrique mural dans une buanderie" style="--ly-pos: 55% 50%">
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Avant travaux</span></div>
-          <div class="ly-float__title">Devis gratuit, prix annoncé avant travaux</div>
+          <div class="ly-float__title">Dès 99 € TTC, prix exact annoncé avant travaux</div>
         </div>
       </div>
     </div></div>
   </section>
+  <nav class="page-index" aria-label="Sur cette page"><div class="wrap"><span>Sur cette page</span><div class="page-index__links"><a href="#s-1">Pannes</a><a href="#s-2">Réparer ou remplacer</a><a href="#s-4">Prix</a><a href="#s-5">Chantiers</a><a href="#questions">Questions</a><a href="#demande">Devis gratuit</a><a href="#autres">Autres prestations</a></div></div></nav>
   <section class="band-assur" id="assurances" aria-labelledby="assurances-h">
     <div class="wrap"><div class="assur__head">
       <h2 id="assurances-h">Une facture reconnue par votre assureur</h2>
@@ -244,7 +292,7 @@
   </section>
   <section class="section section--prose ground-surface" id="s-4" aria-labelledby="s-4-h">
     <div class="wrap grid grid--top">
-      <div class="span-6 prose"><h2 id="s-4-h">Combien ça coûte ?</h2><p>Le prix dépend de la panne, de l’accès à l’installation et des pièces à remplacer : c’est pourquoi nous ne donnons pas de tarif « au hasard » au téléphone. En revanche, nous vous expliquons dès l’appel comment se compose le prix, et le plombier vous annonce le montant exact sur place, avant de commencer. Vous acceptez ou non : rien n’est fait sans votre accord.</p><p>Pour les travaux plus importants, un devis écrit et détaillé vous est remis. À la fin, vous recevez une facture détaillée, utile si votre assurance habitation prend en charge le sinistre.</p></div>
+      <div class="span-6 prose"><h2 id="s-4-h">Combien ça coûte ?</h2><p>Dès 99 € TTC pour le dépannage (main-d’œuvre, hors pièces).</p><p>Le prix dépend de la panne, de l’accès à l’installation et des pièces à remplacer : c’est pourquoi nous ne donnons pas de tarif « au hasard » au téléphone. En revanche, nous vous expliquons dès l’appel comment se compose le prix, et le plombier vous annonce le montant exact sur place, avant de commencer. Vous acceptez ou non : rien n’est fait sans votre accord.</p><p>Pour les travaux plus importants, un devis écrit et détaillé vous est remis. À la fin, vous recevez une facture détaillée, utile si votre assurance habitation prend en charge le sinistre.</p></div>
       <div class="span-6 prose"><h2>Entretenir son chauffe-eau</h2><p>Pour prolonger sa durée de vie : manœuvrez le groupe de sécurité une fois par mois pour éviter qu’il ne s’entartre, et faites contrôler l’anode et la résistance régulièrement, d’autant plus que l’eau est très calcaire dans une grande partie du Gard.</p></div>
     </div>
   </section>
@@ -254,14 +302,40 @@
       <div class="grid"><figure class="chantier span-6"><img src="/assets/img/chantiers/chauffe-eau-avant-apres.jpg" alt="Remplacement d’un chauffe-eau : avant / après" loading="lazy"><figcaption>Remplacement d’un chauffe-eau : avant / après</figcaption></figure></div>
     </div>
   </section>
-  <section class="section section--prose ground-surface" id="confiance" aria-labelledby="confiance-h">
+  <section class="section section--prose" id="promesse" aria-labelledby="promesse-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="confiance-h">Pourquoi nous faire confiance</h2><p>Les mêmes engagements, quel que soit le plombier de notre équipe qui intervient chez vous.</p></div>
-      <div class="grid">
-        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 16.8 6.1 20l1.3-6.6L2.5 8.9l6.6-.8z"/></svg><h3>10 ans d’expérience</h3><p>Des plombiers de métier qui ont déjà rencontré à peu près toutes les pannes.</p></div>
-        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></svg><h3>Une seule entreprise</h3><p>Pas d’intermédiaire : ce sont nos propres plombiers qui interviennent, avec les mêmes méthodes partout.</p></div>
-        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><h3>Prix annoncé avant travaux</h3><p>Diagnostic d’abord, prix ensuite, intervention seulement avec votre accord.</p></div>
-        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><h3>Facture pour l’assurance</h3><p>Facture détaillée remise systématiquement, reconnue par les assureurs habitation.</p></div>
+      <div class="section-head promesse__head">
+        <h2 id="promesse-h">Nos engagements, noir sur blanc</h2>
+        <p>Le dépannage à domicile a mauvaise réputation, et souvent à raison : prix gonflés, travaux inutiles, paiement exigé d’avance. Voici, par écrit, ce que vous pouvez attendre de nous à chaque intervention, et ce que nous ne ferons jamais.</p>
+      </div>
+      <div class="grid grid--top promesse__grid">
+        <div class="span-7">
+          <h3 class="promesse__label">Ce que nous faisons, à chaque fois</h3>
+          <ul class="rows promesse__oui">
+          <li><span class="rows__name">Le prix avant les travaux</span><p>Le plombier fait le diagnostic, vous explique ce qu’il a trouvé et vous donne le prix. Rien ne commence sans votre accord.</p></li>
+          <li><span class="rows__name">Un devis écrit au-delà de 150 €</span><p>Comme le prévoit la réglementation du dépannage à domicile, vous le recevez avant le début des travaux, et vous avez le temps de le lire.</p></li>
+          <li><span class="rows__name">La réparation qui suffit</span><p>Si un joint ou un raccord règle le problème, on change le joint. Si un remplacement s’impose, on vous montre pourquoi.</p></li>
+          <li><span class="rows__name">Un logement respecté</span><p>Sols et meubles protégés, ouvertures limitées au strict nécessaire, pièce nettoyée avant de partir.</p></li>
+          <li><span class="rows__name">Une facture détaillée</span><p>Pièces, main-d’œuvre, origine de la panne : tout y est écrit, pour vous et pour votre assureur.</p></li>
+          <li><span class="rows__name">Le même numéro après</span><p>Une question, un souci dans les jours qui suivent : vous rappelez le 07 54 86 49 39 et c’est la même entreprise qui répond.</p></li>
+          </ul>
+        </div>
+        <div class="span-5 promesse__non-box">
+          <h3 class="promesse__label">Ce que nous ne ferons jamais</h3>
+          <ul class="promesse__non">
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Vous faire payer avant que le travail soit fait.</span></li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Ajouter des frais de déplacement ou de soirée que vous n’avez pas acceptés au téléphone.</span></li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Vous pousser à signer dans l’urgence, sur le pas de la porte.</span></li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Casser un mur ou un carrelage sans vous avoir montré pourquoi.</span></li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Changer un appareil qui se répare.</span></li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Envoyer un sous-traitant que vous ne connaissez pas.</span></li>
+          </ul>
+          <p class="promesse__sign">Si l’une de ces règles n’est pas respectée chez vous, appelez-nous : la direction reprend le dossier.</p>
+        </div>
+      </div>
+      <div class="promesse__id">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><strong>Une entreprise que vous pouvez vérifier.</strong> Plombi Express est le nom commercial de SOS RENOV, SASU immatriculée au Registre national des entreprises, SIRET 102 042 009 00013, siège 22 rue Canteduc à Nîmes. Assurance décennale et responsabilité civile professionnelle. <a class="link" href="/mentions-legales/">Mentions légales</a></p>
       </div>
     </div>
   </section>
@@ -270,18 +344,13 @@
       <div class="span-5 section-head">
         <h2 id="questions-h">Vos questions fréquentes</h2>
         <p>Chauffe-eau &amp; ballon : les réponses courtes avant de nous appeler.</p>
+        
       </div>
-      <div class="faq span-6 start-7">
-        <div class="faq__item"><h3>Intervenez-vous sur toutes les marques de chauffe-eau ?</h3><p>Oui, nos plombiers interviennent sur toutes les marques de chauffe-eau électriques et ballons d’eau chaude, et peuvent vous conseiller sur les modèles thermodynamiques.</p></div>
-        <div class="faq__item"><h3>Mon groupe de sécurité goutte, est-ce grave ?</h3><p>Quelques gouttes pendant la chauffe sont normales. S’il goutte en permanence, le groupe de sécurité est probablement usé ou la pression d’arrivée est trop forte : il faut le faire vérifier, ce n’est pas une réparation lourde.</p></div>
-        <div class="faq__item"><h3>Combien de temps pour remplacer un chauffe-eau ?</h3><p>Le remplacement se fait généralement dans la journée, une fois l’appareil choisi. Le plombier vous indique le délai réel au moment du devis.</p></div>
+      <div class="faq-acc span-6 start-7">
+        <details class="qa" open><summary><h3>Intervenez-vous sur toutes les marques de chauffe-eau ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Oui, nos plombiers interviennent sur toutes les marques de chauffe-eau électriques et ballons d’eau chaude, et peuvent vous conseiller sur les modèles thermodynamiques.</p></details>
+        <details class="qa"><summary><h3>Mon groupe de sécurité goutte, est-ce grave ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Quelques gouttes pendant la chauffe sont normales. S’il goutte en permanence, le groupe de sécurité est probablement usé ou la pression d’arrivée est trop forte : il faut le faire vérifier, ce n’est pas une réparation lourde.</p></details>
+        <details class="qa"><summary><h3>Combien de temps pour remplacer un chauffe-eau ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Le remplacement se fait généralement dans la journée, une fois l’appareil choisi. Le plombier vous indique le délai réel au moment du devis.</p></details>
       </div>
-    </div>
-  </section>
-  <section class="section section--prose" id="autres" aria-labelledby="autres-h">
-    <div class="wrap grid grid--top">
-      <div class="span-5 section-head"><h2 id="autres-h">Nous pouvons aussi vous aider pour</h2><p>Le même plombier peut traiter plusieurs problèmes lors d’un seul passage.</p></div>
-      <ul class="links-cols span-6 start-7" style="columns: 2 220px"><li><a href="/recherche-de-fuite/">Recherche &amp; réparation de fuite</a></li><li><a href="/debouchage-canalisation/">Débouchage de canalisation</a></li><li><a href="/installation-sanitaire/">Installation sanitaire</a></li><li><a href="/degat-des-eaux/">Dégât des eaux</a></li><li><a href="/renovation-salle-de-bain/">Rénovation de salle de bain</a></li><li><a href="/assainissement/">Assainissement</a></li></ul>
     </div>
   </section>
   <section class="section" id="demande" style="--hm: 2" aria-labelledby="demande-h">
@@ -325,6 +394,12 @@
           if (sl) { const o = f.querySelector('#f-presta option[data-slug="' + CSS.escape(sl) + '"]'); if (o) o.selected = true; }
           if (c && !f.querySelector('#f-ville').value) f.querySelector('#f-ville').value = c; })();</script>
       </div>
+    </div>
+  </section>
+  <section class="section section--prose" id="autres" aria-labelledby="autres-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head"><h2 id="autres-h">Nous pouvons aussi vous aider pour</h2><p>Le même plombier peut traiter plusieurs problèmes lors d’un seul passage.</p></div>
+      <ul class="links-cols span-6 start-7" style="columns: 2 220px"><li><a href="/recherche-de-fuite/">Recherche &amp; réparation de fuite</a></li><li><a href="/debouchage-canalisation/">Débouchage de canalisation</a></li><li><a href="/installation-sanitaire/">Installation sanitaire</a></li><li><a href="/degat-des-eaux/">Dégât des eaux</a></li><li><a href="/renovation-salle-de-bain/">Rénovation de salle de bain</a></li><li><a href="/assainissement/">Assainissement</a></li></ul>
     </div>
   </section>
 </main>

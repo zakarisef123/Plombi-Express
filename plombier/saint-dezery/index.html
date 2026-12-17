@@ -132,15 +132,59 @@
   @media (max-width: 639px) { .gar__pt { padding: var(--s-3) var(--s-2); gap: 10px; font-size: 14px; } .alert__actions { width: 100%; justify-content: space-between; } .alert__call { flex: 1 0 100%; justify-content: center; } }
   @media (prefers-reduced-motion: reduce) { .alert__pulse { animation: none; } }
   main > section.band-assur { border-bottom: 0; }
+  /* engagements écrits */
+  .promesse__head { max-width: 760px; } .promesse__head p { font-size: var(--t-lead, 19px); }
+  .promesse__label { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--p-accent); margin-bottom: var(--s-4); font-weight: 600; }
+  .promesse__oui .rows__name { font-size: 18px; }
+  .promesse__non-box { background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: var(--r-lg); padding: var(--s-7) var(--s-6); }
+  .promesse__non-box .promesse__label { color: #e9a47c; }
+  .promesse__non { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  .promesse__non li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; line-height: 1.45; }
+  .promesse__non svg { color: #e9a47c; margin-top: 3px; }
+  .promesse__sign { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid rgb(255 255 255 / .15); color: var(--p-inv-muted); font-size: var(--t-small); }
+  .promesse__id { margin-top: var(--s-7); display: flex; gap: var(--s-4); align-items: flex-start; padding: var(--s-5) var(--s-6);
+    border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; }
+  .promesse__id svg { flex: none; color: var(--p-accent); margin-top: 2px; } .promesse__id p { color: var(--muted); max-width: none; }
+  .promesse__id strong { color: var(--ink); }
+  @media (max-width: 1023px) { .promesse__grid > * { grid-column: 1 / -1; } .promesse__non-box { margin-top: var(--s-6); padding: var(--s-6) var(--s-5); } }
+  /* sommaire de page */
+  .page-index { position: sticky; top: var(--nav, 72px); z-index: 20; background: color-mix(in oklab, var(--p-bg) 92%, transparent);
+    backdrop-filter: blur(8px); border-block: 1px solid var(--line); }
+  .page-index .wrap { display: flex; align-items: center; gap: var(--s-5); min-height: 56px; }
+  .page-index span { font-size: 13px; color: var(--muted); white-space: nowrap; text-transform: uppercase; letter-spacing: .06em; }
+  .page-index__links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
+  .page-index__links a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px;
+    color: var(--ink); text-decoration: none; font-size: 15px; border: 1px solid var(--line); background: #fff; }
+  .page-index__links a:hover { border-color: var(--p-accent); color: var(--p-accent); }
+  @media (max-width: 639px) { .page-index span { display: none; } }
+  html { scroll-padding-top: 140px; }
+  /* étapes */
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: none; }
+  .step { padding: 0 0 var(--s-5); overflow: hidden; position: relative; } .step > :not(.step__pic) { margin-inline: var(--s-5); }
+  .step__pic { margin: 0 0 var(--s-5); } .step__pic img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .step__n { position: absolute; top: var(--s-4); left: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--p-accent); color: #fff; font-weight: 700; }
+  .step h3 { font-size: 19px; margin-bottom: var(--s-2); } .step p { color: var(--muted); font-size: var(--t-small); }
+  @media (min-width: 640px) and (max-width: 1023px) { .steps .step { grid-column: span 6; } }
+  /* prix */
+  .svc .svc__prix { color: var(--ink); font-size: 15px; margin-bottom: var(--s-2); } .svc__prix strong { color: var(--p-accent); font-size: 18px; }
+  .prix-note { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); }
+  .rows--prix .rows__value { font-weight: 700; color: var(--p-accent); white-space: nowrap; }
+  /* questions en accordéon */
+  .qa { border-bottom: 1px solid var(--line); } .qa:first-child summary { padding-top: 0; }
+  .qa summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding-block: var(--s-4); min-height: 56px; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary h3 { font-size: 18px; margin: 0; } .qa summary:hover h3 { color: var(--p-accent); }
+  .qa__ico { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); position: relative; }
+  .qa__ico::before, .qa__ico::after { content: ""; position: absolute; left: 8px; right: 8px; top: 13px; height: 1.6px; background: currentColor; transition: transform .2s; }
+  .qa__ico::after { transform: rotate(90deg); } .qa[open] .qa__ico::after { transform: rotate(0); }
+  .qa p { padding-bottom: var(--s-5); color: var(--muted); max-width: 62ch; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://plombi-express-gard.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Zones d’intervention", "item": "https://plombi-express-gard.netlify.app/zones-intervention/"}, {"@type": "ListItem", "position": 3, "name": "Uzès", "item": "https://plombi-express-gard.netlify.app/zones-intervention/#uzes"}, {"@type": "ListItem", "position": 4, "name": "Saint-Dézéry", "item": "https://plombi-express-gard.netlify.app/plombier/saint-dezery/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Intervenez-vous à Saint-Dézéry le week-end ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, nous sommes joignables 7 jours sur 7, y compris le week-end et le soir. Appelez le 07 54 86 49 39 : nous vous annonçons un délai réaliste."}}, {"@type": "Question", "name": "Combien coûte une intervention ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque situation est différente selon la panne et l’accès à l’installation. C’est pourquoi nous annonçons un prix précis sur place, avant de commencer. Vous décidez en toute connaissance de cause."}}, {"@type": "Question", "name": "Intervenez-vous le weekend et en soirée ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, nous sommes joignables 7 jours sur 7, y compris le soir. Appelez-nous et nous vous dirons honnêtement le délai que nous pouvons tenir."}}, {"@type": "Question", "name": "Allez-vous devoir casser du carrelage ou un mur ?", "acceptedAnswer": {"@type": "Answer", "text": "Nous privilégions toujours les méthodes les moins invasives (caméra, détection acoustique) et n’ouvrons que si c’est vraiment nécessaire, avec votre accord."}}, {"@type": "Question", "name": "Que faire en attendant le plombier en cas de fuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Coupez l’arrivée d’eau au robinet d’arrêt général (souvent près du compteur), coupez l’électricité si l’eau approche des prises ou d’un appareil électrique, et épongez pour limiter les dégâts. Prenez quelques photos : elles seront utiles pour votre assurance. Si besoin, nous vous guidons par téléphone."}}, {"@type": "Question", "name": "Faut-il réparer ou remplacer mon chauffe-eau ?", "acceptedAnswer": {"@type": "Answer", "text": "Tout dépend de son âge et de la panne. Une résistance, un thermostat ou un groupe de sécurité se remplacent facilement. Si la cuve elle-même fuit ou si l’appareil est très ancien, le remplacement est souvent plus rentable. Nous vous donnons un avis honnête, chiffres à l’appui."}}, {"@type": "Question", "name": "Le devis est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, le devis est gratuit et sans engagement. Pour un dépannage, le prix est annoncé sur place avant de commencer ; pour des travaux (installation, rénovation de salle de bain), nous établissons un devis écrit et détaillé."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Plomberie et dépannage", "provider": {"@id": "https://plombi-express-gard.netlify.app/#entreprise"}, "areaServed": "Saint-Dézéry (Gard)"}</script>
 
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="/assets/moments/moments.js">
-<link rel="modulepreload" href="/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/moments/photo-chapters/moment.js">
+
 </head>
 <body>
 <header class="nav nav--centre">
@@ -156,7 +200,7 @@
     </nav>
     <div class="nav__actions">
       <a class="nav__link" href="tel:+33754864939">07 54 86 49 39</a>
-      <a class="btn btn--primary" href="/contact/#demande">Demander une intervention</a>
+      <a class="btn btn--primary" href="/contact/#demande">Devis gratuit</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -213,13 +257,14 @@
   <section class="section section--prose" id="services" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head section-head--split">
-        <div><h2 id="services-h">Nos interventions de plomberie à Saint-Dézéry</h2><p>Chaque prestation a sa page détaillée. Appelez, ou demandez un devis gratuit en une minute.</p></div>
+        <div><h2 id="services-h">De quoi avez-vous besoin à Saint-Dézéry ?</h2><p>Choisissez votre problème : chaque prestation a sa page détaillée. Appelez, ou demandez un devis gratuit en une minute.</p></div>
         <a class="btn btn--secondary" href="/prestations/">Toutes les prestations</a>
       </div>
       <div class="grid cards-grid">
         <article class="card svc span-3">
           <a class="svc__pic" href="/recherche-de-fuite/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/recherche-de-fuite.jpg" alt="Un plombier utilise un détecteur de fuite électronique" loading="lazy" data-source="library" data-subject="Un plombier utilise un détecteur de fuite électronique"></a>
           <h3><a href="/recherche-de-fuite/">Recherche &amp; réparation de fuite</a></h3>
+          <p class="svc__prix" data-assumed><strong>Dès 149 €</strong> TTC · la recherche de fuite</p>
           <p>Fuite invisible, facture d’eau qui explose ? Nous localisons l’origine sans casser inutilement.</p>
           <div class="svc__btns">
             <a class="btn btn--primary" href="/contact/?prestation=recherche-de-fuite&commune=Saint-D%C3%A9z%C3%A9ry#demande">Devis gratuit</a>
@@ -229,6 +274,7 @@
         <article class="card svc span-3">
           <a class="svc__pic" href="/debouchage-canalisation/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/debouchage-canalisation.jpg" alt="Débouchage d’un WC à la pompe" loading="lazy" data-source="library" data-subject="Débouchage d’un WC à la pompe"></a>
           <h3><a href="/debouchage-canalisation/">Débouchage de canalisation</a></h3>
+          <p class="svc__prix" data-assumed><strong>Dès 89 €</strong> TTC · le débouchage</p>
           <p>Évier, WC, douche bouchés : nous débouchons rapidement vos canalisations, sans produit agressif.</p>
           <div class="svc__btns">
             <a class="btn btn--primary" href="/contact/?prestation=debouchage-canalisation&commune=Saint-D%C3%A9z%C3%A9ry#demande">Devis gratuit</a>
@@ -238,6 +284,7 @@
         <article class="card svc span-3">
           <a class="svc__pic" href="/chauffe-eau/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/chauffe-eau.jpg" alt="Chauffe-eau électrique mural dans une buanderie" loading="lazy" data-source="library" data-subject="Chauffe-eau électrique mural dans une buanderie"></a>
           <h3><a href="/chauffe-eau/">Chauffe-eau &amp; ballon</a></h3>
+          <p class="svc__prix" data-assumed><strong>Dès 99 €</strong> TTC · le dépannage</p>
           <p>Plus d’eau chaude, chauffe-eau qui fuit ou qui fait du bruit : diagnostic et réparation rapide.</p>
           <div class="svc__btns">
             <a class="btn btn--primary" href="/contact/?prestation=chauffe-eau&commune=Saint-D%C3%A9z%C3%A9ry#demande">Devis gratuit</a>
@@ -247,6 +294,7 @@
         <article class="card svc span-3">
           <a class="svc__pic" href="/installation-sanitaire/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/installation-sanitaire.jpg" alt="WC suspendu et bidet neufs posés dans une salle de bain" loading="lazy" data-source="library" data-subject="WC suspendu et bidet neufs posés dans une salle de bain"></a>
           <h3><a href="/installation-sanitaire/">Installation sanitaire</a></h3>
+          <p class="svc__prix" data-assumed><strong>Dès 149 €</strong> TTC · la pose d’un WC ou d’un lavabo</p>
           <p>Pose ou remplacement de WC, douche, robinetterie et lavabo, dans les règles de l’art.</p>
           <div class="svc__btns">
             <a class="btn btn--primary" href="/contact/?prestation=installation-sanitaire&commune=Saint-D%C3%A9z%C3%A9ry#demande">Devis gratuit</a>
@@ -256,6 +304,7 @@
         <article class="card svc span-3">
           <a class="svc__pic" href="/degat-des-eaux/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/degat-des-eaux.jpg" alt="Sol de cuisine inondé après une fuite" loading="lazy" data-source="library" data-subject="Sol de cuisine inondé après une fuite"></a>
           <h3><a href="/degat-des-eaux/">Dégât des eaux</a></h3>
+          <p class="svc__prix" data-assumed><strong>Dès 119 €</strong> TTC · la mise en sécurité</p>
           <p>Fuite soudaine, canalisation éclatée : intervention rapide pour limiter les dégâts et sécuriser votre logement.</p>
           <div class="svc__btns">
             <a class="btn btn--primary" href="/contact/?prestation=degat-des-eaux&commune=Saint-D%C3%A9z%C3%A9ry#demande">Devis gratuit</a>
@@ -265,6 +314,7 @@
         <article class="card svc span-3">
           <a class="svc__pic" href="/renovation-salle-de-bain/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/renovation-salle-de-bain.jpg" alt="Salle de bain rénovée avec double vasque, douche et baignoire" loading="lazy" data-source="library" data-subject="Salle de bain rénovée avec double vasque, douche et baignoire"></a>
           <h3><a href="/renovation-salle-de-bain/">Rénovation de salle de bain</a></h3>
+          <p class="svc__prix" data-assumed><strong>Dès 4 900 €</strong> TTC · une rénovation complète</p>
           <p>Douche, baignoire, carrelage, plomberie : nous rénovons votre salle de bain de A à Z.</p>
           <div class="svc__btns">
             <a class="btn btn--primary" href="/contact/?prestation=renovation-salle-de-bain&commune=Saint-D%C3%A9z%C3%A9ry#demande">Devis gratuit</a>
@@ -274,6 +324,7 @@
         <article class="card svc span-3">
           <a class="svc__pic" href="/assainissement/" tabindex="-1" aria-hidden="true"><img class="" src="/assets/img/services/assainissement.jpg" alt="Un technicien contrôle une fosse septique dans un jardin" loading="lazy" data-source="library" data-subject="Un technicien contrôle une fosse septique dans un jardin"></a>
           <h3><a href="/assainissement/">Assainissement</a></h3>
+          <p class="svc__prix" data-assumed><strong>Dès 249 €</strong> TTC · la vidange ou le curage</p>
           <p>Fosse septique, regard bouché, odeurs, raccordement au tout-à-l’égout ou contrôle du SPANC : diagnostic, curage et travaux.</p>
           <div class="svc__btns">
             <a class="btn btn--primary" href="/contact/?prestation=assainissement&commune=Saint-D%C3%A9z%C3%A9ry#demande">Devis gratuit</a>
@@ -289,17 +340,38 @@
           </div>
         </article>
       </div>
+      <p class="prix-note">Tarifs indicatifs TTC, main-d’œuvre, hors pièces. Le prix exact est annoncé après le diagnostic, avant les travaux.</p>
     </div>
   </section>
-  <section class="section section--prose ground-surface" id="confiance" aria-labelledby="confiance-h">
+  <section class="section section--prose" id="intervention" aria-labelledby="intervention-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="confiance-h">Pourquoi nous faire confiance</h2><p>Les mêmes engagements, quel que soit le plombier de notre équipe qui intervient chez vous.</p></div>
-      <div class="grid">
-        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 16.8 6.1 20l1.3-6.6L2.5 8.9l6.6-.8z"/></svg><h3>10 ans d’expérience</h3><p>Des plombiers de métier qui ont déjà rencontré à peu près toutes les pannes.</p></div>
-        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></svg><h3>Une seule entreprise</h3><p>Pas d’intermédiaire : ce sont nos propres plombiers qui interviennent, avec les mêmes méthodes partout.</p></div>
-        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><h3>Prix annoncé avant travaux</h3><p>Diagnostic d’abord, prix ensuite, intervention seulement avec votre accord.</p></div>
-        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><h3>Facture pour l’assurance</h3><p>Facture détaillée remise systématiquement, reconnue par les assureurs habitation.</p></div>
-      </div>
+      <div class="section-head"><h2 id="intervention-h">Comment ça se passe</h2><p>Quatre étapes pour retrouver l’esprit tranquille, du premier appel à la facture.</p></div>
+      <ol class="grid cards-grid steps">
+        <li class="card step span-3">
+          <figure class="step__pic"><img class="" src="/assets/img/devis.jpg" alt="Deux personnes signent un document sur une table" loading="lazy" data-source="library" data-subject="Deux personnes signent un document sur une table"></figure>
+          <span class="step__n">1</span>
+          <h3>Un seul numéro</h3>
+          <p>Vous nous expliquez la situation, nous vous conseillons tout de suite par téléphone.</p>
+        </li>
+        <li class="card step span-3">
+          <figure class="step__pic"><img class="" src="/assets/img/tuyaux.jpg" alt="Canalisations et vannes grises fixées sur un mur de briques" loading="lazy" data-source="library" data-subject="Canalisations et vannes grises fixées sur un mur de briques"></figure>
+          <span class="step__n">2</span>
+          <h3>Le plombier le plus proche</h3>
+          <p>Nous envoyons le plombier de notre équipe le plus proche de chez vous et vous annonçons le délai.</p>
+        </li>
+        <li class="card step span-3">
+          <figure class="step__pic"><img class="" src="/assets/img/fuite.jpg" alt="De l’eau jaillit d’un robinet de cuisine" loading="lazy" data-source="library" data-subject="De l’eau jaillit d’un robinet de cuisine"></figure>
+          <span class="step__n">3</span>
+          <h3>Diagnostic &amp; prix</h3>
+          <p>Sur place, il identifie l’origine du problème et vous annonce le prix avant de commencer.</p>
+        </li>
+        <li class="card step span-3">
+          <figure class="step__pic"><img class="" src="/assets/img/robinet-bain.jpg" alt="Robinet chromé neuf au-dessus d’une baignoire" loading="lazy" data-source="library" data-subject="Robinet chromé neuf au-dessus d’une baignoire"></figure>
+          <span class="step__n">4</span>
+          <h3>Intervention &amp; suivi</h3>
+          <p>Travail soigné, facture détaillée, et le même numéro pour tout suivi.</p>
+        </li>
+      </ol>
     </div>
   </section>
   <section class="section section--prose" id="secteur" aria-labelledby="secteur-h">
@@ -312,47 +384,21 @@
       <ul class="links-cols span-6 start-7" style="columns: 2"><li><a href="/plombier/castelnau-valence/">Castelnau-Valence</a></li><li><a href="/plombier/collorgues/">Collorgues</a></li><li><a href="/plombier/garrigues-sainte-eulalie/">Garrigues-Sainte-Eulalie</a></li><li><a href="/plombier/moussac/">Moussac</a></li><li><a href="/plombier/saint-chaptes/">Saint-Chaptes</a></li><li><a href="/plombier/brignon/">Brignon</a></li><li><a href="/plombier/saint-maurice-de-cazevieille/">Saint-Maurice-de-Cazevieille</a></li><li><a href="/plombier/foissac/">Foissac</a></li><li><a href="/plombier/aubussargues/">Aubussargues</a></li><li><a href="/plombier/sauzet/">Sauzet</a></li></ul>
     </div>
   </section>
-  <section class="section" id="intervention" data-moment="photo-chapters" aria-labelledby="intervention-h">
-    <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="intervention-h">Du premier appel à la facture : simple et sans surprise</h2><p>Quatre étapes pour retrouver l’esprit tranquille, du premier appel à la facture.</p></div>
-      <ol class="mo-ph__list">
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img class="" src="/assets/img/devis.jpg" alt="Deux personnes signent un document sur une table" fetchpriority="high" data-source="library" data-subject="Deux personnes signent un document sur une table"></figure>
-          <h3>Un seul numéro</h3>
-          <p>Vous nous expliquez la situation, nous vous conseillons tout de suite par téléphone.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img class="" src="/assets/img/tuyaux.jpg" alt="Canalisations et vannes grises fixées sur un mur de briques" fetchpriority="high" data-source="library" data-subject="Canalisations et vannes grises fixées sur un mur de briques"></figure>
-          <h3>Le plombier le plus proche</h3>
-          <p>Nous envoyons le plombier de notre équipe le plus proche de chez vous et vous annonçons le délai.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img class="" src="/assets/img/fuite.jpg" alt="De l’eau jaillit d’un robinet de cuisine" fetchpriority="high" data-source="library" data-subject="De l’eau jaillit d’un robinet de cuisine"></figure>
-          <h3>Diagnostic &amp; prix</h3>
-          <p>Sur place, il identifie l’origine du problème et vous annonce le prix avant de commencer.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img class="" src="/assets/img/robinet-bain.jpg" alt="Robinet chromé neuf au-dessus d’une baignoire" fetchpriority="high" data-source="library" data-subject="Robinet chromé neuf au-dessus d’une baignoire"></figure>
-          <h3>Intervention &amp; suivi</h3>
-          <p>Travail soigné, facture détaillée, et le même numéro pour tout suivi.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
   <section class="section" id="questions" aria-labelledby="questions-h">
     <div class="wrap grid grid--top">
       <div class="span-5 section-head">
         <h2 id="questions-h">Questions sur le plombier à Saint-Dézéry</h2>
         <p>Les gestes à faire en attendant notre passage.</p>
+        
       </div>
-      <div class="faq span-6 start-7">
-        <div class="faq__item"><h3>Intervenez-vous à Saint-Dézéry le week-end ?</h3><p>Oui, nous sommes joignables 7 jours sur 7, y compris le week-end et le soir. Appelez le 07 54 86 49 39 : nous vous annonçons un délai réaliste.</p></div>
-        <div class="faq__item"><h3>Combien coûte une intervention ?</h3><p>Chaque situation est différente selon la panne et l’accès à l’installation. C’est pourquoi nous annonçons un prix précis sur place, avant de commencer. Vous décidez en toute connaissance de cause.</p></div>
-        <div class="faq__item"><h3>Intervenez-vous le weekend et en soirée ?</h3><p>Oui, nous sommes joignables 7 jours sur 7, y compris le soir. Appelez-nous et nous vous dirons honnêtement le délai que nous pouvons tenir.</p></div>
-        <div class="faq__item"><h3>Allez-vous devoir casser du carrelage ou un mur ?</h3><p>Nous privilégions toujours les méthodes les moins invasives (caméra, détection acoustique) et n’ouvrons que si c’est vraiment nécessaire, avec votre accord.</p></div>
-        <div class="faq__item"><h3>Que faire en attendant le plombier en cas de fuite ?</h3><p>Coupez l’arrivée d’eau au robinet d’arrêt général (souvent près du compteur), coupez l’électricité si l’eau approche des prises ou d’un appareil électrique, et épongez pour limiter les dégâts. Prenez quelques photos : elles seront utiles pour votre assurance. Si besoin, nous vous guidons par téléphone.</p></div>
-        <div class="faq__item"><h3>Faut-il réparer ou remplacer mon chauffe-eau ?</h3><p>Tout dépend de son âge et de la panne. Une résistance, un thermostat ou un groupe de sécurité se remplacent facilement. Si la cuve elle-même fuit ou si l’appareil est très ancien, le remplacement est souvent plus rentable. Nous vous donnons un avis honnête, chiffres à l’appui.</p></div>
-        <div class="faq__item"><h3>Le devis est-il gratuit ?</h3><p>Oui, le devis est gratuit et sans engagement. Pour un dépannage, le prix est annoncé sur place avant de commencer ; pour des travaux (installation, rénovation de salle de bain), nous établissons un devis écrit et détaillé.</p></div>
+      <div class="faq-acc span-6 start-7">
+        <details class="qa" open><summary><h3>Intervenez-vous à Saint-Dézéry le week-end ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Oui, nous sommes joignables 7 jours sur 7, y compris le week-end et le soir. Appelez le 07 54 86 49 39 : nous vous annonçons un délai réaliste.</p></details>
+        <details class="qa"><summary><h3>Combien coûte une intervention ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Chaque situation est différente selon la panne et l’accès à l’installation. C’est pourquoi nous annonçons un prix précis sur place, avant de commencer. Vous décidez en toute connaissance de cause.</p></details>
+        <details class="qa"><summary><h3>Intervenez-vous le weekend et en soirée ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Oui, nous sommes joignables 7 jours sur 7, y compris le soir. Appelez-nous et nous vous dirons honnêtement le délai que nous pouvons tenir.</p></details>
+        <details class="qa"><summary><h3>Allez-vous devoir casser du carrelage ou un mur ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Nous privilégions toujours les méthodes les moins invasives (caméra, détection acoustique) et n’ouvrons que si c’est vraiment nécessaire, avec votre accord.</p></details>
+        <details class="qa"><summary><h3>Que faire en attendant le plombier en cas de fuite ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Coupez l’arrivée d’eau au robinet d’arrêt général (souvent près du compteur), coupez l’électricité si l’eau approche des prises ou d’un appareil électrique, et épongez pour limiter les dégâts. Prenez quelques photos : elles seront utiles pour votre assurance. Si besoin, nous vous guidons par téléphone.</p></details>
+        <details class="qa"><summary><h3>Faut-il réparer ou remplacer mon chauffe-eau ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Tout dépend de son âge et de la panne. Une résistance, un thermostat ou un groupe de sécurité se remplacent facilement. Si la cuve elle-même fuit ou si l’appareil est très ancien, le remplacement est souvent plus rentable. Nous vous donnons un avis honnête, chiffres à l’appui.</p></details>
+        <details class="qa"><summary><h3>Le devis est-il gratuit ?</h3><span class="qa__ico" aria-hidden="true"></span></summary><p>Oui, le devis est gratuit et sans engagement. Pour un dépannage, le prix est annoncé sur place avant de commencer ; pour des travaux (installation, rénovation de salle de bain), nous établissons un devis écrit et détaillé.</p></details>
       </div>
     </div>
   </section>
