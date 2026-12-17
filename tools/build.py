@@ -8,6 +8,7 @@ Les données des communes viennent de geo.api.gouv.fr (data/communes-gard.json).
 Les faits que le client n'a pas encore confirmés portent data-assumed (horaires, devis écrit).
 """
 import json, math, os, html
+from urllib.parse import quote
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,6 +75,12 @@ PH = {
     "sdb-blanche": ("sdb-blanche.jpg", "Salle de bains blanche avec baignoire îlot et vasque posée"),
     "sdb-vasque": ("sdb-vasque.jpg", "Salle de bains avec douche vitrée, double vasque et miroir en bois"),
 }
+
+SVC_ALT = {"recherche-de-fuite": "Un plombier utilise un détecteur de fuite électronique", "debouchage-canalisation": "Débouchage d’un WC à la pompe",
+           "chauffe-eau": "Chauffe-eau électrique mural dans une buanderie", "installation-sanitaire": "WC suspendu et bidet neufs posés dans une salle de bain",
+           "degat-des-eaux": "Sol de cuisine inondé après une fuite", "renovation-salle-de-bain": "Salle de bain rénovée avec double vasque, douche et baignoire",
+           "assainissement": "Un technicien contrôle une fosse septique dans un jardin"}
+for _k, _a in SVC_ALT.items(): PH["svc-" + _k] = ("services/" + _k + ".jpg", _a)
 
 def img(key, cls="frame__img", lazy=True, extra=""):
     f, alt = PH[key]
@@ -210,8 +217,21 @@ HEAD_CSS = """
     padding-block: clamp(64px, 8vw, 112px) !important; display: block !important; }
   main > section:not(.hero):not([data-moment]) > .wrap, footer.closing > .wrap { height: auto !important; }
   main > section:not(.hero):not([data-moment]) > .wrap > .fill { flex: none; }
-  #services .frame--fill { min-height: 420px; } #services .rows { margin-bottom: 0; }
-  @media (max-width: 1023px) { #services .frame--fill { display: none; } }
+  .svc { display: flex; flex-direction: column; padding: 0 0 var(--s-5); overflow: hidden; }
+  .svc > :not(.svc__pic) { margin-inline: var(--s-5); }
+  .svc__pic { display: block; margin-bottom: var(--s-4); }
+  .svc__pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s var(--ease); }
+  .svc:hover .svc__pic img { transform: scale(1.03); }
+  .svc h3 { font-size: 19px; margin-bottom: var(--s-2); } .svc h3 a { color: var(--ink); text-decoration: none; }
+  .svc h3 a:hover { color: var(--action); }
+  .svc p { color: var(--muted); font-size: var(--t-small); margin-bottom: var(--s-4); }
+  .svc__btns { margin-top: auto; display: grid; grid-template-columns: 1fr auto; gap: var(--s-2); }
+  .svc__btns .btn { height: 44px; padding-inline: var(--s-4); font-size: 15px; justify-content: center; }
+  .svc__btns--stack { grid-template-columns: 1fr; }
+  .svc--urgence { background: var(--p-inv-bg); color: var(--p-inv-ink); padding-top: var(--s-6); }
+  .svc--urgence h3 { color: var(--p-inv-ink); font-size: 26px; } .svc--urgence p { color: var(--p-inv-muted); font-size: var(--t-body); }
+  .svc--urgence .btn--secondary { color: var(--p-inv-ink); border-color: color-mix(in oklab, var(--p-inv-ink) 35%, transparent); }
+  @media (min-width: 640px) and (max-width: 1023px) { #services .svc { grid-column: span 6; } }
   .prose h2 { margin-bottom: var(--s-4); } .prose p { max-width: 62ch; color: var(--muted); } .prose p + p { margin-top: var(--s-3); }
   .section--prose .section-head { margin-bottom: var(--s-7); }
   .rows--steps { counter-reset: st; } .rows--steps > li { counter-increment: st; padding-left: 48px; position: relative; }
@@ -389,7 +409,7 @@ def footer(close_h, close_line, photo="sdb-vasque"):
 </html>
 """
 
-def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}", TEL)):
+def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}", TEL), main=(MAIN, MAIN_HREF)):
     return f"""  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
@@ -397,7 +417,7 @@ def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}",
         <h1 id="hero-h"{' style="font-size: clamp(34px, 4.2vw, 60px)"' if len(h1) > 40 else ""}>{E(h1)}</h1>
         <p class="hero__lead">{E(lead)}</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="{MAIN_HREF}">{MAIN}{ARROW}</a>
+          <a class="btn btn--primary" href="{main[1]}">{E(main[0])}{ARROW}</a>
           <a class="btn btn--secondary" href="{second[1]}">{E(second[0])}</a>
         </div>
       </div>
@@ -412,22 +432,37 @@ def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}",
   </section>
 """
 
-def services_section(where="", photo="cles", h2="Prestations de plomberie"):
-    rows = "\n".join(
-        f'          <li><a class="rows__name" href="/{s["slug"]}/">{E(s["nom"])}</a><p>{E(s["ligne"])}</p></li>'
-        for s in SERVICES)
-    return f"""  <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
-    <div class="wrap grid grid--top fill">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="services-h">{E(h2)}</h2>
-        </div>
-        <ul class="rows">
-{rows}
-        </ul>
+def devis_href(slug="", commune=""):
+    q = "&".join(x for x in (f"prestation={slug}" if slug else "", f"commune={quote(commune)}" if commune else "") if x)
+    return f"/contact/{'?' + q if q else ''}#demande"
+
+def services_section(where="", photo="cles", h2="Prestations de plomberie", commune="", all_link=True):
+    cards = "\n".join(f"""        <article class="card svc span-3">
+          <a class="svc__pic" href="/{s['slug']}/" tabindex="-1" aria-hidden="true">{img("svc-" + s["slug"], cls="", lazy=True)}</a>
+          <h3><a href="/{s['slug']}/">{E(s["nom"])}</a></h3>
+          <p>{E(s["ligne"])}</p>
+          <div class="svc__btns">
+            <a class="btn btn--primary" href="{devis_href(s['slug'], commune)}">Devis gratuit</a>
+            <a class="btn btn--secondary" href="{TEL}" aria-label="Appeler le {PHONE} pour {E(s['nom'].lower())}">Appeler</a>
+          </div>
+        </article>""" for s in SERVICES)
+    urgence = f"""        <article class="card svc svc--urgence span-3">
+          <h3>Une urgence ?</h3>
+          <p>Fuite qui ne s’arrête pas, WC qui déborde, plafond qui coule : appelez, nous vous guidons au téléphone et envoyons le plombier le plus proche.</p>
+          <div class="svc__btns svc__btns--stack">
+            <a class="btn btn--primary" href="{TEL}">Appeler le {PHONE}</a>
+            <a class="btn btn--secondary" href="/urgence-plombier/">Les gestes d’urgence</a>
+          </div>
+        </article>"""
+    return f"""  <section class="section section--prose" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div><h2 id="services-h">{E(h2)}</h2><p>Chaque prestation a sa page détaillée. Appelez, ou demandez un devis gratuit en une minute.</p></div>
+        {'<a class="btn btn--secondary" href="/prestations/">Toutes les prestations</a>' if all_link else ''}
       </div>
-      <div class="frame frame--photo frame--fill span-6 start-7">
-        {img(photo)}
+      <div class="grid cards-grid">
+{cards}
+{urgence}
       </div>
     </div>
   </section>
@@ -482,8 +517,9 @@ def faq_section(items, h2="Questions sur le dépannage", line="Les gestes à fai
   </section>
 """
 
-def form_section(commune="", photo="sdb-blanche", h2="Demande d’intervention"):
+def form_section(commune="", photo="sdb-blanche", h2="Demande d’intervention", service=""):
     val = f' value="{E(commune)}"' if commune else ""
+    opts = "".join(f'<option value="{E(x["nom"])}" data-slug="{x["slug"]}"{" selected" if x["slug"] == service else ""}>{E(x["nom"])}</option>' for x in SERVICES)
     return f"""  <section class="section" id="demande" style="--hm: 2" aria-labelledby="demande-h">
     <div class="wrap grid grid--top fill">
       <div class="span-5 stack-6">
@@ -509,13 +545,21 @@ def form_section(commune="", photo="sdb-blanche", h2="Demande d’intervention")
           <div class="field"><label for="f-ville">Commune</label>
             <input id="f-ville" name="commune" type="text" autocomplete="address-level2"{val} required aria-describedby="f-ville-err">
             <p class="field__error" id="f-ville-err" hidden>Écrivez la commune du Gard où intervenir.</p></div>
+          <div class="field"><label for="f-presta">Prestation</label>
+            <select id="f-presta" name="prestation"><option value="">Je ne sais pas encore</option>{opts}<option value="Autre">Autre demande</option></select></div>
+          <div class="field"><label for="f-delai">Délai souhaité</label>
+            <select id="f-delai" name="delai"><option>Urgent, aujourd’hui</option><option>Dans la semaine</option><option selected>Simple devis, pas pressé</option></select></div>
           <div class="field field--full"><label for="f-panne">Ce qui se passe</label>
             <textarea id="f-panne" name="panne" rows="4" required aria-describedby="f-panne-err"></textarea>
             <p class="field__error" id="f-panne-err" hidden>Décrivez la panne en une ou deux phrases.</p></div>
           <div class="btn-row"><button class="btn btn--primary" type="submit">{MAIN}</button></div>
           <p class="form__status" role="status" data-form-status></p>
-          <p class="t-small muted">Nous rappelons pour convenir d’un créneau avant de nous déplacer.</p>
+          <p class="t-small muted">Devis gratuit et sans engagement. Nous rappelons pour convenir d’un créneau avant de nous déplacer.</p>
         </form>
+        <script>(() => {{ const q = new URLSearchParams(location.search), f = document.currentScript.previousElementSibling;
+          const sl = q.get('prestation'), c = q.get('commune');
+          if (sl) {{ const o = f.querySelector('#f-presta option[data-slug="' + CSS.escape(sl) + '"]'); if (o) o.selected = true; }}
+          if (c && !f.querySelector('#f-ville').value) f.querySelector('#f-ville').value = c; }})();</script>
       </div>
     </div>
   </section>
@@ -788,16 +832,16 @@ def page_service(s):
 """
     faq = faq_of(t["sections"])
     crumbs = [("Prestations", "/prestations/"), (s["nom"], f"/{s['slug']}/")]
-    photos = {"cycle": [k for k in SVC_PHOTOS[s["slug"]] if k != s["photo"]], "chantiers": CHANTIERS_PAR_SERVICE.get(s["slug"], [])}
+    photos = {"cycle": SVC_PHOTOS[s["slug"]], "chantiers": CHANTIERS_PAR_SERVICE.get(s["slug"], [])}
     body = (head(f"{s['nom']} à Nîmes et dans le Gard | {BRAND}", t["lead"], f"/{s['slug']}/", moment=False,
                  ld={"crumbs": crumbs, "faq": faq, "service": s["nom"]})
             + nav("/prestations/") + '<main id="top">\n'
-            + hero(t["h1"], t["lead"], s["photo"], "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs))
+            + hero(t["h1"], t["lead"], "svc-" + s["slug"], "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), main=("Demander un devis gratuit", "#demande"))
             + assurances_band()
             + prose_sections(t["sections"], photos, "s")
             + confiance_section()
             + faq_section(faq, h2="Vos questions fréquentes", line=f"{s['nom']} : les réponses courtes avant de nous appeler.")
-            + autres + form_section()
+            + autres + form_section(service=s["slug"], h2="Demande de devis gratuit")
             + "</main>\n" + footer(*CLOSE))
     write(f"/{s['slug']}/", body)
 
@@ -810,7 +854,7 @@ def page_prestations():
                    "Sept métiers de la plomberie, du dépannage urgent à la salle de bain refaite. Chaque prestation a sa page : les signes à surveiller, comment intervient le plombier, le prix et l’assurance.",
                    "cles", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), second=("Voir les zones", "/zones-intervention/"))
             + assurances_band()
-            + services_section(photo="robinet", h2="Nos sept prestations") + confiance_section() + chapters_section() + form_section()
+            + services_section(photo="robinet", h2="Nos sept prestations", all_link=False) + confiance_section() + chapters_section() + form_section()
             + "</main>\n" + footer(*CLOSE))
     write("/prestations/", body)
 
@@ -952,7 +996,7 @@ def page_commune(c):
                    f"Fuite d’eau, canalisation bouchée ou chauffe-eau en panne {a} : un seul numéro, et c’est le plombier de notre équipe le plus proche qui intervient. Prix annoncé avant travaux.",
                    "hero", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs))
             + assurances_band()
-            + services_section(h2=f"Nos interventions de plomberie {a}")
+            + services_section(h2=f"Nos interventions de plomberie {a}", commune=c["nom"])
             + confiance_section()
             + local + chapters_section()
             + faq_section(faq, h2=f"Questions sur le plombier {a}")
