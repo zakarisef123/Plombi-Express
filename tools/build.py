@@ -335,6 +335,7 @@ HEAD_CSS = """
   .qa__ico::before, .qa__ico::after { content: ""; position: absolute; left: 8px; right: 8px; top: 13px; height: 1.6px; background: currentColor; transition: transform .2s; }
   .qa__ico::after { transform: rotate(90deg); } .qa[open] .qa__ico::after { transform: rotate(0); }
   .qa p { padding-bottom: var(--s-5); color: var(--muted); max-width: 62ch; }
+  @media (max-width: 639px) { .hero__media:has(> .hero__video) { min-height: 300px; } .hero__media:has(> .hero__video) .ly-float { display: none; } }
   /* mosaïque des prestations */
   .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 260px; gap: 16px; }
   .tile { position: relative; overflow: hidden; border-radius: var(--r-lg); color: #fff; isolation: isolate; background: var(--p-ink); }
@@ -515,7 +516,11 @@ def footer(close_h, close_line, photo="sdb-vasque"):
 </html>
 """
 
-def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}", TEL), main=(MAIN, MAIN_HREF)):
+VIDEO = """<video class="hero__video" style="object-position: 50% 62%" autoplay muted loop playsinline preload="auto" poster="/assets/video/goutte.jpg" aria-hidden="true" tabindex="-1">
+          <source src="/assets/video/goutte.webm" type="video/webm"><source src="/assets/video/goutte.mp4" type="video/mp4"></video>
+        <script>matchMedia('(prefers-reduced-motion: reduce)').matches && document.currentScript.previousElementSibling.removeAttribute('autoplay')</script>"""
+
+def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}", TEL), main=(MAIN, MAIN_HREF), video=False):
     return f"""  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
@@ -528,7 +533,7 @@ def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}",
         </div>
       </div>
       <div class="hero__media span-6 start-7">
-        {img(photo, cls="", lazy=False, extra=' style="--ly-pos: 55% 50%"')}
+        {VIDEO if video else img(photo, cls="", lazy=False, extra=' style="--ly-pos: 55% 50%"')}
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Avant travaux</span></div>
           <div class="ly-float__title">{E(float_title)}</div>
@@ -1026,7 +1031,7 @@ def page_home():
             + nav() + '<main id="top">\n'
             + hero("Plombier à Nîmes et dans tout le Gard, 7 jours sur 7",
                    "Fuite d’eau, canalisation bouchée, chauffe-eau en panne : un seul numéro, et c’est le plombier de notre équipe le plus proche de chez vous qui intervient. Prix annoncé avant travaux.",
-                   "hero", "Devis gratuit, prix annoncé avant travaux")
+                   "hero", "Devis gratuit, prix annoncé avant travaux", video=True)
             + confiance_strip()
             + services_section(h2="De quoi avez-vous besoin ?")
             + chapters_section()
@@ -1237,7 +1242,7 @@ def page_commune(c):
             + nav("/zones-intervention/") + '<main id="top">\n'
             + hero(f"Plombier {a}, 7 jours sur 7",
                    f"Fuite d’eau, canalisation bouchée ou chauffe-eau en panne {a} : un seul numéro, et c’est le plombier de notre équipe le plus proche qui intervient. Prix annoncé avant travaux.",
-                   "hero", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs))
+                   "hero", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), video=True)
             + confiance_strip()
             + services_section(h2=f"De quoi avez-vous besoin {a} ?", commune=c["nom"])
             + chapters_section()
@@ -1291,7 +1296,8 @@ if __name__ == "__main__":
           ["Le responsable du traitement est SOS RENOV (Plombi Express), 22 rue Canteduc, 30000 Nîmes. Le formulaire de demande d’intervention recueille votre nom, votre téléphone, votre e-mail, votre commune et la description de la panne. Ces informations servent uniquement à vous rappeler et à préparer l’intervention. Elles ne sont ni vendues ni transmises à des tiers.",
            "Pour consulter ou effacer vos données, écrivez-nous par le formulaire du site."])
     legal("/credits/", f"Crédits photographiques | {BRAND}", "Crédits photographiques",
-          ["Les photos de chantiers (avant / après) sont celles de nos plombiers. Les logos des assureurs appartiennent à leurs propriétaires respectifs et illustrent des sinistres pris en charge sur nos factures.",
+          ["La vidéo de l’en-tête (goutte d’eau) provient de Mixkit, sous la <a href=\"https://mixkit.co/license/#videoFree\">licence Mixkit</a>, recadrée et teintée.",
+           "Les photos de chantiers (avant / après) sont celles de nos plombiers. Les logos des assureurs appartiennent à leurs propriétaires respectifs et illustrent des sinistres pris en charge sur nos factures.",
            "Les autres photographies proviennent d’Unsplash, sous la <a href=\"https://unsplash.com/license\">licence Unsplash</a>.",
            "<ul>" + "".join(f"<li>{E(alt)} ({f})</li>" for f, alt in PH.values()) + "</ul>",
            "Liste des communes : geo.api.gouv.fr (Licence Ouverte)."])

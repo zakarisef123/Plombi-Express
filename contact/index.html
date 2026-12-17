@@ -179,6 +179,7 @@
   .qa__ico::before, .qa__ico::after { content: ""; position: absolute; left: 8px; right: 8px; top: 13px; height: 1.6px; background: currentColor; transition: transform .2s; }
   .qa__ico::after { transform: rotate(90deg); } .qa[open] .qa__ico::after { transform: rotate(0); }
   .qa p { padding-bottom: var(--s-5); color: var(--muted); max-width: 62ch; }
+  @media (max-width: 639px) { .hero__media:has(> .hero__video) { min-height: 300px; } .hero__media:has(> .hero__video) .ly-float { display: none; } }
   /* mosaïque des prestations */
   .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 260px; gap: 16px; }
   .tile { position: relative; overflow: hidden; border-radius: var(--r-lg); color: #fff; isolation: isolate; background: var(--p-ink); }

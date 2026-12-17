@@ -179,6 +179,7 @@
   .qa__ico::before, .qa__ico::after { content: ""; position: absolute; left: 8px; right: 8px; top: 13px; height: 1.6px; background: currentColor; transition: transform .2s; }
   .qa__ico::after { transform: rotate(90deg); } .qa[open] .qa__ico::after { transform: rotate(0); }
   .qa p { padding-bottom: var(--s-5); color: var(--muted); max-width: 62ch; }
+  @media (max-width: 639px) { .hero__media:has(> .hero__video) { min-height: 300px; } .hero__media:has(> .hero__video) .ly-float { display: none; } }
   /* mosaïque des prestations */
   .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 260px; gap: 16px; }
   .tile { position: relative; overflow: hidden; border-radius: var(--r-lg); color: #fff; isolation: isolate; background: var(--p-ink); }
@@ -253,7 +254,9 @@
         </div>
       </div>
       <div class="hero__media span-6 start-7">
-        <img class="" src="/assets/img/hero.jpg" alt="Un plombier remplace le siphon en PVC sous un évier" fetchpriority="high" data-source="library" data-subject="Un plombier remplace le siphon en PVC sous un évier" style="--ly-pos: 55% 50%">
+        <video class="hero__video" style="object-position: 50% 62%" autoplay muted loop playsinline preload="auto" poster="/assets/video/goutte.jpg" aria-hidden="true" tabindex="-1">
+          <source src="/assets/video/goutte.webm" type="video/webm"><source src="/assets/video/goutte.mp4" type="video/mp4"></video>
+        <script>matchMedia('(prefers-reduced-motion: reduce)').matches && document.currentScript.previousElementSibling.removeAttribute('autoplay')</script>
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Avant travaux</span></div>
           <div class="ly-float__title">Devis gratuit, prix annoncé avant travaux</div>
