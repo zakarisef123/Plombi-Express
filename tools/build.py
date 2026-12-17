@@ -244,7 +244,7 @@ HEAD_CSS = """
   .chantier figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
   .ground-inverse .chantier figcaption { color: var(--p-inv-muted); }
   /* bandeau des assureurs */
-  main > section.band-assur { padding-block: clamp(56px, 7vw, 96px) !important; background: #fff; border-block: 1px solid var(--line); }
+  main > section.band-assur:not(.hero):not([data-moment]) { padding-block: clamp(56px, 7vw, 96px) !important; background: #fff; border-block: 1px solid var(--line); }
   .assur__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-4) var(--gut); align-items: end; margin-bottom: var(--s-7); }
   .assur__head p { color: var(--muted); max-width: 56ch; }
   .assur__rows { display: grid; gap: 12px; overflow: hidden;
@@ -262,6 +262,32 @@ HEAD_CSS = """
     .assur__logo[aria-hidden="true"] { display: none; } }
   @media (max-width: 767px) { .assur__head { grid-template-columns: 1fr; } .assur__logo { width: 132px; height: 64px; } .assur__logo img { max-height: 38px; } }
   .menu-col a { min-height: 44px; }
+  /* bandeau urgence : fond cuivre, puces vers les pages, appel en bleu pétrole */
+  main > section.alert-strip:not(.hero):not([data-moment]) { padding-block: var(--s-6) !important; background: var(--p-accent); color: #fff; }
+  .alert__layout { display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7); flex-wrap: wrap; }
+  .alert__title { display: flex; align-items: center; gap: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 var(--s-3); color: #fff; }
+  .alert__pulse { width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgb(255 255 255 / .7); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgb(255 255 255 / 0); } 100% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0); } }
+  .alert__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .alert__chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .45);
+    background: rgb(255 255 255 / .12); color: #fff; text-decoration: none; font-weight: 500; font-size: 15px; transition: background .2s; }
+  .alert__chip:hover { background: rgb(255 255 255 / .26); }
+  .alert__actions { display: flex; align-items: center; gap: var(--s-5); flex-wrap: wrap; }
+  .alert__link { color: #fff; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .alert__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .alert__call { background: var(--p-ink) !important; color: #fff !important; gap: 10px; padding-inline: var(--s-6) !important; height: 52px !important; font-size: 17px !important; }
+  .alert__call:hover { background: #1e363f !important; }
+  /* garanties : 8 engagements, icônes cuivre, filets pointillés */
+  main > section.gar-strip:not(.hero):not([data-moment]) { padding-block: var(--s-4) !important; background: #fff; border-bottom: 1px solid var(--line); }
+  .gar__grid { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gar__pt { display: flex; align-items: center; gap: 14px; padding: var(--s-4) var(--s-5); font-weight: 500; color: var(--ink); line-height: 1.4; }
+  .gar__pt svg { flex: none; color: var(--p-accent); }
+  .gar__pt:not(:nth-child(4n + 1)) { border-left: 1px dashed var(--line-strong, var(--line)); }
+  @media (max-width: 1023px) { .gar__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gar__pt:not(:nth-child(4n + 1)) { border-left: 0; } .gar__pt:nth-child(2n) { border-left: 1px dashed var(--line); } }
+  @media (max-width: 639px) { .gar__pt { padding: var(--s-3) var(--s-2); gap: 10px; font-size: 14px; } .alert__actions { width: 100%; justify-content: space-between; } .alert__call { flex: 1 0 100%; justify-content: center; } }
+  @media (prefers-reduced-motion: reduce) { .alert__pulse { animation: none; } }
+  main > section.band-assur { border-bottom: 0; }
 </style>"""
 
 MOMENT_HEAD = """<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -673,6 +699,39 @@ def assurances_band():
   </section>
 """
 
+
+GARANTIES = [('10 ans d’expérience en plomberie', '<circle cx="12" cy="8" r="6"></circle><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"></path>'), ('Assurance décennale & RC professionnelle', '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>'), ('Devis annoncé avant toute intervention', '<path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>'), ('Disponible 7j/7, y compris le week-end', '<circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>'), ('Entreprise assurée, plombiers expérimentés', '<rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>'), ('Devis gratuit, sans engagement', '<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle>'), ('Intervention à Nîmes et dans tout le Gard (30)', '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"></path>'), ('Facture détaillée pour votre assurance', '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path>')]
+PHONE_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>'
+
+def urgence_strip():
+    """Bandeau urgence (comme sur Teddy-ets) : les urgences courantes, que faire, appeler."""
+    chips = "".join(f'<a class="alert__chip" href="{u}">{E(t)}</a>' for t, u in [("Fuite d’eau", "/urgence-plombier/"), ("Dégât des eaux", "/degat-des-eaux/"),
+                                                                              ("WC bouché", "/debouchage-canalisation/"), ("Chauffe-eau qui fuit", "/chauffe-eau/")])
+    return f"""  <section class="alert-strip" aria-label="Urgence plomberie">
+    <div class="wrap alert__layout">
+      <div class="alert__text">
+        <p class="alert__title"><span class="alert__pulse" aria-hidden="true"></span>Une urgence plomberie ?</p>
+        <div class="alert__chips">{chips}</div>
+      </div>
+      <div class="alert__actions">
+        <a class="alert__link" href="/urgence-plombier/">Que faire maintenant{ARROW}</a>
+        <a class="btn alert__call" href="{TEL}">{PHONE_ICO} Appeler</a>
+      </div>
+    </div>
+  </section>
+"""
+
+def garanties_strip():
+    items = "".join(f'<div class="gar__pt"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{i}</svg><span>{E(t)}</span></div>'
+                    for t, i in GARANTIES)
+    return f"""  <section class="gar-strip" aria-label="Garanties et engagements">
+    <div class="wrap gar__grid">{items}</div>
+  </section>
+"""
+
+def confiance_strip(urgence=True):
+    return assurances_band() + (urgence_strip() if urgence else "") + garanties_strip()
+
 ICONS = {
     "exp": '<path d="M12 2l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 16.8 6.1 20l1.3-6.6L2.5 8.9l6.6-.8z"/>',
     "une": '<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/>',
@@ -807,7 +866,7 @@ def page_home():
             + hero("Plombier à Nîmes et dans tout le Gard, 7 jours sur 7",
                    "Fuite d’eau, canalisation bouchée, chauffe-eau en panne : un seul numéro, et c’est le plombier de notre équipe le plus proche de chez vous qui intervient. Prix annoncé avant travaux.",
                    "hero", "Devis gratuit, prix annoncé avant travaux")
-            + assurances_band()
+            + confiance_strip()
             + services_section(h2="Nos interventions de plomberie dans le Gard")
             + confiance_section()
             + chapters_section()
@@ -837,7 +896,7 @@ def page_service(s):
                  ld={"crumbs": crumbs, "faq": faq, "service": s["nom"]})
             + nav("/prestations/") + '<main id="top">\n'
             + hero(t["h1"], t["lead"], "svc-" + s["slug"], "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), main=("Demander un devis gratuit", "#demande"))
-            + assurances_band()
+            + confiance_strip()
             + prose_sections(t["sections"], photos, "s")
             + confiance_section()
             + faq_section(faq, h2="Vos questions fréquentes", line=f"{s['nom']} : les réponses courtes avant de nous appeler.")
@@ -853,7 +912,7 @@ def page_prestations():
             + hero("Prestations de plomberie dans le Gard",
                    "Sept métiers de la plomberie, du dépannage urgent à la salle de bain refaite. Chaque prestation a sa page : les signes à surveiller, comment intervient le plombier, le prix et l’assurance.",
                    "cles", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), second=("Voir les zones", "/zones-intervention/"))
-            + assurances_band()
+            + confiance_strip()
             + services_section(photo="robinet", h2="Nos sept prestations", all_link=False) + confiance_section() + chapters_section() + form_section()
             + "</main>\n" + footer(*CLOSE))
     write("/prestations/", body)
@@ -870,7 +929,7 @@ def page_urgence():
                    "fuite", "Prix annoncé, même en urgence", crumbs_html(crumbs))
             + prose_sections(secs, {"cycle": ["fuite", "tuyaux"]}, "u")
             + confiance_section(h2="Même en urgence, vous êtes protégé")
-            + assurances_band()
+            + assurances_band() + garanties_strip()
             + faq_section(faq, h2="Questions fréquentes sur les urgences", line="Délai, prix le week-end, robinet d’arrêt, assurance.")
             + form_section()
             + "</main>\n" + footer("Une urgence plomberie ?", f"Conseils immédiats au {PHONE}, puis le plombier le plus proche, partout dans le Gard."))
@@ -888,7 +947,7 @@ def page_entreprise():
                    "cles", "Une seule entreprise, sans sous-traitant", crumbs_html(crumbs))
             + prose_sections(secs, {"cycle": ["devis", "tuyaux", "cles"]}, "e")
             + confiance_section()
-            + assurances_band()
+            + confiance_strip()
             + faq_section(faq, h2="Vos questions sur l’entreprise", line="Qui intervient, sous-traitance, assurance, suivi.")
             + form_section()
             + "</main>\n" + footer(*CLOSE))
@@ -922,7 +981,7 @@ def page_realisations():
                    "sdb-grise", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs))
             + realisations_section(h2="Avant / après", ks=(0, 1, 2, 3, 4, 5), line="Six chantiers réalisés par nos plombiers.").replace(
                 '<a class="btn btn--secondary" href="/realisations/">Voir tous nos chantiers</a>', f'<a class="btn btn--secondary" href="{MAIN_HREF}">Demander un devis</a>')
-            + assurances_band() + form_section()
+            + confiance_strip() + form_section()
             + "</main>\n" + footer(*CLOSE))
     write("/realisations/", body)
 
@@ -995,7 +1054,7 @@ def page_commune(c):
             + hero(f"Plombier {a}, 7 jours sur 7",
                    f"Fuite d’eau, canalisation bouchée ou chauffe-eau en panne {a} : un seul numéro, et c’est le plombier de notre équipe le plus proche qui intervient. Prix annoncé avant travaux.",
                    "hero", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs))
-            + assurances_band()
+            + confiance_strip()
             + services_section(h2=f"Nos interventions de plomberie {a}", commune=c["nom"])
             + confiance_section()
             + local + chapters_section()

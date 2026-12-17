@@ -88,7 +88,7 @@
   .chantier figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
   .ground-inverse .chantier figcaption { color: var(--p-inv-muted); }
   /* bandeau des assureurs */
-  main > section.band-assur { padding-block: clamp(56px, 7vw, 96px) !important; background: #fff; border-block: 1px solid var(--line); }
+  main > section.band-assur:not(.hero):not([data-moment]) { padding-block: clamp(56px, 7vw, 96px) !important; background: #fff; border-block: 1px solid var(--line); }
   .assur__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-4) var(--gut); align-items: end; margin-bottom: var(--s-7); }
   .assur__head p { color: var(--muted); max-width: 56ch; }
   .assur__rows { display: grid; gap: 12px; overflow: hidden;
@@ -106,6 +106,32 @@
     .assur__logo[aria-hidden="true"] { display: none; } }
   @media (max-width: 767px) { .assur__head { grid-template-columns: 1fr; } .assur__logo { width: 132px; height: 64px; } .assur__logo img { max-height: 38px; } }
   .menu-col a { min-height: 44px; }
+  /* bandeau urgence : fond cuivre, puces vers les pages, appel en bleu pétrole */
+  main > section.alert-strip:not(.hero):not([data-moment]) { padding-block: var(--s-6) !important; background: var(--p-accent); color: #fff; }
+  .alert__layout { display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7); flex-wrap: wrap; }
+  .alert__title { display: flex; align-items: center; gap: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 var(--s-3); color: #fff; }
+  .alert__pulse { width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgb(255 255 255 / .7); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgb(255 255 255 / 0); } 100% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0); } }
+  .alert__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .alert__chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .45);
+    background: rgb(255 255 255 / .12); color: #fff; text-decoration: none; font-weight: 500; font-size: 15px; transition: background .2s; }
+  .alert__chip:hover { background: rgb(255 255 255 / .26); }
+  .alert__actions { display: flex; align-items: center; gap: var(--s-5); flex-wrap: wrap; }
+  .alert__link { color: #fff; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .alert__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .alert__call { background: var(--p-ink) !important; color: #fff !important; gap: 10px; padding-inline: var(--s-6) !important; height: 52px !important; font-size: 17px !important; }
+  .alert__call:hover { background: #1e363f !important; }
+  /* garanties : 8 engagements, icônes cuivre, filets pointillés */
+  main > section.gar-strip:not(.hero):not([data-moment]) { padding-block: var(--s-4) !important; background: #fff; border-bottom: 1px solid var(--line); }
+  .gar__grid { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gar__pt { display: flex; align-items: center; gap: 14px; padding: var(--s-4) var(--s-5); font-weight: 500; color: var(--ink); line-height: 1.4; }
+  .gar__pt svg { flex: none; color: var(--p-accent); }
+  .gar__pt:not(:nth-child(4n + 1)) { border-left: 1px dashed var(--line-strong, var(--line)); }
+  @media (max-width: 1023px) { .gar__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gar__pt:not(:nth-child(4n + 1)) { border-left: 0; } .gar__pt:nth-child(2n) { border-left: 1px dashed var(--line); } }
+  @media (max-width: 639px) { .gar__pt { padding: var(--s-3) var(--s-2); gap: 10px; font-size: 14px; } .alert__actions { width: 100%; justify-content: space-between; } .alert__call { flex: 1 0 100%; justify-content: center; } }
+  @media (prefers-reduced-motion: reduce) { .alert__pulse { animation: none; } }
+  main > section.band-assur { border-bottom: 0; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://plombi-express-gard.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Zones d’intervention", "item": "https://plombi-express-gard.netlify.app/zones-intervention/"}]}</script>
 
