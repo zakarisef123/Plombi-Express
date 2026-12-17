@@ -183,7 +183,7 @@ HEAD_CSS = """
 <style>
 :root {
   --p-bg: #f5f6f8; --p-surface: #e8eaef; --p-ink: #0d0f12; --p-muted: #4b5260;
-  --p-accent: #1559d6; --p-accent-ink: #ffffff; --p-action: #1559d6; --p-action-ink: #ffffff; --p-orange-text: #1559d6;
+  --p-accent: #1559d6; --p-accent-ink: #ffffff; --p-action: #1559d6; --p-action-ink: #ffffff; --p-orange-text: #1559d6; --p-urgence: #e8000d;
   --p-inv-bg: #0d0f12; --p-inv-surface: #1c2027; --p-inv-ink: #f5f6f8; --p-inv-muted: #9aa1ad;
   --p-inv-accent: #f5f6f8; --p-inv-accent-ink: #0d0f12; --p-inv-action: #f5f6f8; --p-inv-action-ink: #0d0f12;
   --font-display: "Schibsted Grotesk", system-ui, sans-serif;
@@ -226,12 +226,13 @@ HEAD_CSS = """
   .verif__link { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--p-orange-text); text-decoration: underline; text-underline-offset: 3px; }
   /* bouton urgence dans le menu */
   .btn-urg { display: inline-flex; align-items: center; gap: 8px; height: var(--btn-h); padding-inline: 16px; border-radius: var(--r-sm, 4px);
-    background: #c62828; color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; flex: none; }
-  .btn-urg:hover { background: #a91f1f; } .btn-urg:focus-visible { outline: 2px solid #c62828; outline-offset: 3px; }
+    background: var(--p-urgence); color: #fff; font-weight: 700; animation: urg-glow 2s infinite; font-size: 15px; text-decoration: none; white-space: nowrap; flex: none; }
+  .btn-urg:hover { background: #c4000b; } .btn-urg:focus-visible { outline: 2px solid var(--p-urgence); outline-offset: 3px; }
+  @keyframes urg-glow { 0% { box-shadow: 0 0 0 0 rgb(232 0 13 / .55); } 70% { box-shadow: 0 0 0 10px rgb(232 0 13 / 0); } 100% { box-shadow: 0 0 0 0 rgb(232 0 13 / 0); } }
   .btn-urg__dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.8s infinite; box-shadow: 0 0 0 0 rgb(255 255 255 / .7); }
   .btn-urg--m { display: none; }
   @media (max-width: 1023px) { .btn-urg--m { display: inline-flex; margin-left: auto; margin-right: 8px; height: 40px; padding-inline: 12px; font-size: 14px; } }
-  @media (prefers-reduced-motion: reduce) { .btn-urg__dot { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .btn-urg__dot, .btn-urg { animation: none; } }
   @media (max-width: 1279px) { .nav__actions > .nav__link { display: none; } }
   @media (min-width: 1024px) and (max-width: 1279px) { .nav__links > .nav__item:nth-child(5) { display: none; } }
   /* sections de contenu (textes repris de Teddy-ets) : hauteur libre */
@@ -286,7 +287,7 @@ HEAD_CSS = """
   @media (max-width: 767px) { .assur__head { grid-template-columns: 1fr; } .assur__logo { width: 132px; height: 64px; } .assur__logo img { max-height: 38px; } }
   .menu-col a { min-height: 44px; }
   /* bandeau urgence : fond cuivre, puces vers les pages, appel en bleu pétrole */
-  main > section.alert-strip:not(.hero):not([data-moment]) { padding-block: var(--s-6) !important; background: var(--p-accent); color: var(--p-accent-ink); }
+  main > section.alert-strip:not(.hero):not([data-moment]) { padding-block: var(--s-6) !important; background: var(--p-urgence); color: #fff; --p-accent-ink: #fff; }
   .alert__layout { display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7); flex-wrap: wrap; }
   .alert__title { display: flex; align-items: center; gap: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 var(--s-3); color: var(--p-accent-ink); }
   .alert__pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--p-accent-ink); box-shadow: 0 0 0 0 rgb(255 255 255 / .7); animation: pulse 1.8s infinite; }
