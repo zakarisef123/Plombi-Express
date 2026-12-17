@@ -54,7 +54,48 @@
     .links-cols li { padding-block: 0; } .links-cols a, .rows a.rows__name { display: flex; align-items: center; min-height: 44px; } }
   @media (min-width: 640px) and (max-width: 1279px) { #services { --h: 2; } }
   @media (max-width: 1279px) { .nav__actions > .nav__link { display: none; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { .nav__links > .nav__item:nth-child(5) { display: none; } }
+  /* sections de contenu (textes repris de Teddy-ets) : hauteur libre */
+  /* site de contenu (structure Teddy-ets) : chaque section prend la hauteur de son contenu, sauf le héros et le moment */
+  main > section:not(.hero):not([data-moment]), footer.closing { height: auto !important; min-height: 0 !important;
+    padding-block: clamp(64px, 8vw, 112px) !important; display: block !important; }
+  main > section:not(.hero):not([data-moment]) > .wrap, footer.closing > .wrap { height: auto !important; }
+  main > section:not(.hero):not([data-moment]) > .wrap > .fill { flex: none; }
+  #services .frame--fill { min-height: 420px; } #services .rows { margin-bottom: 0; }
+  @media (max-width: 1023px) { #services .frame--fill { display: none; } }
+  .prose h2 { margin-bottom: var(--s-4); } .prose p { max-width: 62ch; color: var(--muted); } .prose p + p { margin-top: var(--s-3); }
+  .section--prose .section-head { margin-bottom: var(--s-7); }
+  .rows--steps { counter-reset: st; } .rows--steps > li { counter-increment: st; padding-left: 48px; position: relative; }
+  .rows--steps > li::before { content: counter(st); position: absolute; left: 0; top: var(--s-4); width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--action); color: var(--p-action-ink); font-weight: 600; font-size: 14px; }
+  .rows--steps > li:first-child::before { top: 0; }
+  .cards-grid { row-gap: var(--gut); } .cards-grid .card h3, .trust h3 { font-size: 19px; }
+  .trust .ico { width: 28px; height: 28px; color: var(--action); margin-bottom: var(--s-4); }
+  .chantier { margin: 0; } .chantier img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); display: block; }
+  .chantier figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
+  .ground-inverse .chantier figcaption { color: var(--p-inv-muted); }
+  /* bandeau des assureurs */
+  main > section.band-assur { padding-block: clamp(56px, 7vw, 96px) !important; background: #fff; border-block: 1px solid var(--line); }
+  .assur__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-4) var(--gut); align-items: end; margin-bottom: var(--s-7); }
+  .assur__head p { color: var(--muted); max-width: 56ch; }
+  .assur__rows { display: grid; gap: 12px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .assur__row { overflow: hidden; }
+  .assur__move { display: flex; width: max-content; animation: assur 70s linear infinite; }
+  .assur__row--rev .assur__move { animation-direction: reverse; animation-duration: 78s; }
+  .assur__row:hover .assur__move { animation-play-state: paused; }
+  .assur__logo { flex: none; display: grid; place-items: center; width: 168px; height: 80px; margin-right: 12px; padding: 12px 20px;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .assur__logo img { max-width: 100%; max-height: 48px; width: auto; height: auto; object-fit: contain; }
+  .assur__note { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); }
+  @keyframes assur { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .assur__move { animation: none; flex-wrap: wrap; width: auto; justify-content: center; row-gap: 12px; }
+    .assur__logo[aria-hidden="true"] { display: none; } }
+  @media (max-width: 767px) { .assur__head { grid-template-columns: 1fr; } .assur__logo { width: 132px; height: 64px; } .assur__logo img { max-height: 38px; } }
+  .menu-col a { min-height: 44px; }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://plombi-express-gard.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://plombi-express-gard.netlify.app/contact/"}]}</script>
+
 
 </head>
 <body>
@@ -63,9 +104,10 @@
     <a class="skip-link" href="#top">Aller au contenu</a>
     <a class="nav__logo" href="/"><span class="mark" data-mark="arc" aria-hidden="true"></span>Plombi Express</a>
     <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item"><a class="nav__link" href="/prestations/">Prestations</a></div>
+      <div class="nav__item"><a class="nav__link" href="/prestations/">Prestations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav__menu"><div class="wrap grid"><div class="menu-col span-4"><p class="t-label">Dépannage</p><a href="/recherche-de-fuite/">Recherche &amp; réparation de fuite<span>Fuite cachée, compteur qui tourne</span></a><a href="/debouchage-canalisation/">Débouchage de canalisation<span>WC, évier, douche bouchés</span></a><a href="/chauffe-eau/">Chauffe-eau &amp; ballon<span>Plus d’eau chaude, ballon qui fuit</span></a><a href="/degat-des-eaux/">Dégât des eaux<span>Fuite soudaine, plafond qui coule</span></a></div><div class="menu-col span-4"><p class="t-label">Travaux</p><a href="/installation-sanitaire/">Installation sanitaire<span>WC, douche, lavabo, robinetterie</span></a><a href="/renovation-salle-de-bain/">Rénovation de salle de bain<span>Salle de bain refaite de A à Z</span></a><a href="/assainissement/">Assainissement<span>Fosse septique, curage, raccordement</span></a></div><div class="menu-col span-4"><p class="t-label">Plombi Express</p><a href="/urgence-plombier/">Urgence plomberie<span>Les gestes en attendant le plombier</span></a><a href="/realisations/">Nos chantiers<span>Avant / après dans le Gard</span></a><a href="/prestations/">Toutes les prestations<span>Les sept métiers en une page</span></a></div></div></div></div>
       <div class="nav__item"><a class="nav__link" href="/urgence-plombier/">Urgence</a></div>
       <div class="nav__item"><a class="nav__link" href="/zones-intervention/">Zones</a></div>
+      <div class="nav__item"><a class="nav__link" href="/notre-entreprise/">Entreprise</a></div>
       <div class="nav__item"><a class="nav__link" href="/faq/">Questions</a></div>
     </nav>
     <div class="nav__actions">
@@ -81,7 +123,7 @@
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <p class="hero__kicker">Dépannage 7 jours sur 7 dans tout le Gard</p>
+        <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> › <span aria-current="page">Contact</span></nav><p class="hero__kicker">Dépannage 7 jours sur 7 dans tout le Gard</p>
         <h1 id="hero-h">Contact et demande d’intervention</h1>
         <p class="hero__lead">Décrivez la panne, laissez un numéro et la commune : nous rappelons pour fixer l’heure de passage, partout dans le Gard.</p>
         <div class="btn-row">
@@ -166,14 +208,14 @@
           <p><a class="link" href="tel:+33754864939">07 54 86 49 39</a></p>
           <address>Rue Canteduc, Nîmes</address>
         </div>
-        <div class="span-3 footer__col"><h3>Prestations</h3><ul><li><a href="/recherche-de-fuite/">Fuites</a></li><li><a href="/debouchage-canalisation/">Débouchage</a></li><li><a href="/chauffe-eau/">Chauffe-eau</a></li><li><a href="/renovation-salle-de-bain/">Salles de bains</a></li><li><a href="/prestations/">Toutes les prestations</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Prestations</h3><ul><li><a href="/recherche-de-fuite/">Fuites</a></li><li><a href="/debouchage-canalisation/">Débouchage</a></li><li><a href="/chauffe-eau/">Chauffe-eau</a></li><li><a href="/degat-des-eaux/">Dégât des eaux</a></li><li><a href="/installation-sanitaire/">Sanitaires</a></li><li><a href="/renovation-salle-de-bain/">Salles de bain</a></li><li><a href="/assainissement/">Assainissement</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Secteurs</h3><ul><li><a href="/zones-intervention/#nimes">Nîmes</a></li><li><a href="/zones-intervention/#ales">Alès</a></li><li><a href="/zones-intervention/#uzes">Uzès</a></li><li><a href="/zones-intervention/#bagnols">Bagnols-sur-Cèze</a></li><li><a href="/zones-intervention/#camargue">Beaucaire</a></li><li><a href="/zones-intervention/#sommieres">Sommières</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>Entreprise</h3><ul><li><a href="/urgence-plombier/">Urgence</a></li><li><a href="/realisations/">Réalisations</a></li><li><a href="/faq/">Questions</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Entreprise</h3><ul><li><a href="/notre-entreprise/">Notre entreprise</a></li><li><a href="/urgence-plombier/">Urgence</a></li><li><a href="/realisations/">Réalisations</a></li><li><a href="/faq/">Questions</a></li><li><a href="/contact/">Contact</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Plombi Express &nbsp; <a href="/mentions-legales/">Mentions légales</a> &nbsp; <a href="/confidentialite/">Confidentialité</a></span>
         <div class="socials"></div>
-        <a class="credits" href="/credits/">Photographies via Unsplash</a>
+        <a class="credits" href="/credits/">Crédits photographiques</a>
       </div>
     </div>
   </div>

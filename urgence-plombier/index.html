@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plombier en urgence dans le Gard | Plombi Express</title>
-<meta name="description" content="Fuite d’eau, canalisation éclatée ou WC qui déborde dans le Gard : les gestes à faire et la demande d’intervention.">
+<title>Plombier en urgence à Nîmes et dans le Gard, 7j/7 | Plombi Express</title>
+<meta name="description" content="Fuite, canalisation éclatée, WC qui déborde, dégât des eaux : les gestes à faire tout de suite et un plombier de votre secteur, 7 jours sur 7 dans le Gard.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Plombier en urgence dans le Gard | Plombi Express">
-<meta property="og:description" content="Fuite d’eau, canalisation éclatée ou WC qui déborde dans le Gard : les gestes à faire et la demande d’intervention.">
+<meta property="og:title" content="Plombier en urgence à Nîmes et dans le Gard, 7j/7 | Plombi Express">
+<meta property="og:description" content="Fuite, canalisation éclatée, WC qui déborde, dégât des eaux : les gestes à faire tout de suite et un plombier de votre secteur, 7 jours sur 7 dans le Gard.">
 <meta property="og:image" content="https://plombi-express-gard.netlify.app/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -54,11 +54,50 @@
     .links-cols li { padding-block: 0; } .links-cols a, .rows a.rows__name { display: flex; align-items: center; min-height: 44px; } }
   @media (min-width: 640px) and (max-width: 1279px) { #services { --h: 2; } }
   @media (max-width: 1279px) { .nav__actions > .nav__link { display: none; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { .nav__links > .nav__item:nth-child(5) { display: none; } }
+  /* sections de contenu (textes repris de Teddy-ets) : hauteur libre */
+  /* site de contenu (structure Teddy-ets) : chaque section prend la hauteur de son contenu, sauf le héros et le moment */
+  main > section:not(.hero):not([data-moment]), footer.closing { height: auto !important; min-height: 0 !important;
+    padding-block: clamp(64px, 8vw, 112px) !important; display: block !important; }
+  main > section:not(.hero):not([data-moment]) > .wrap, footer.closing > .wrap { height: auto !important; }
+  main > section:not(.hero):not([data-moment]) > .wrap > .fill { flex: none; }
+  #services .frame--fill { min-height: 420px; } #services .rows { margin-bottom: 0; }
+  @media (max-width: 1023px) { #services .frame--fill { display: none; } }
+  .prose h2 { margin-bottom: var(--s-4); } .prose p { max-width: 62ch; color: var(--muted); } .prose p + p { margin-top: var(--s-3); }
+  .section--prose .section-head { margin-bottom: var(--s-7); }
+  .rows--steps { counter-reset: st; } .rows--steps > li { counter-increment: st; padding-left: 48px; position: relative; }
+  .rows--steps > li::before { content: counter(st); position: absolute; left: 0; top: var(--s-4); width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--action); color: var(--p-action-ink); font-weight: 600; font-size: 14px; }
+  .rows--steps > li:first-child::before { top: 0; }
+  .cards-grid { row-gap: var(--gut); } .cards-grid .card h3, .trust h3 { font-size: 19px; }
+  .trust .ico { width: 28px; height: 28px; color: var(--action); margin-bottom: var(--s-4); }
+  .chantier { margin: 0; } .chantier img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); display: block; }
+  .chantier figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
+  .ground-inverse .chantier figcaption { color: var(--p-inv-muted); }
+  /* bandeau des assureurs */
+  main > section.band-assur { padding-block: clamp(56px, 7vw, 96px) !important; background: #fff; border-block: 1px solid var(--line); }
+  .assur__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-4) var(--gut); align-items: end; margin-bottom: var(--s-7); }
+  .assur__head p { color: var(--muted); max-width: 56ch; }
+  .assur__rows { display: grid; gap: 12px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .assur__row { overflow: hidden; }
+  .assur__move { display: flex; width: max-content; animation: assur 70s linear infinite; }
+  .assur__row--rev .assur__move { animation-direction: reverse; animation-duration: 78s; }
+  .assur__row:hover .assur__move { animation-play-state: paused; }
+  .assur__logo { flex: none; display: grid; place-items: center; width: 168px; height: 80px; margin-right: 12px; padding: 12px 20px;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .assur__logo img { max-width: 100%; max-height: 48px; width: auto; height: auto; object-fit: contain; }
+  .assur__note { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); }
+  @keyframes assur { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .assur__move { animation: none; flex-wrap: wrap; width: auto; justify-content: center; row-gap: 12px; }
+    .assur__logo[aria-hidden="true"] { display: none; } }
+  @media (max-width: 767px) { .assur__head { grid-template-columns: 1fr; } .assur__logo { width: 132px; height: 64px; } .assur__logo img { max-height: 38px; } }
+  .menu-col a { min-height: 44px; }
 </style>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="/assets/moments/moments.js">
-<link rel="modulepreload" href="/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/moments/photo-chapters/moment.js">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://plombi-express-gard.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Urgence plomberie", "item": "https://plombi-express-gard.netlify.app/urgence-plombier/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "En combien de temps un plombier peut-il arriver ?", "acceptedAnswer": {"@type": "Answer", "text": "Cela dépend de votre commune et de l’heure de l’appel. Comme nos plombiers sont répartis dans tout le Gard, c’est un plombier de votre secteur qui se déplace : nous vous annonçons un délai réaliste dès l’appel."}}, {"@type": "Question", "name": "L’intervention d’urgence coûte-t-elle plus cher ?", "acceptedAnswer": {"@type": "Answer", "text": "Une intervention le soir ou le week-end peut comporter un supplément. Dans tous les cas, le prix complet vous est annoncé avant les travaux : vous décidez en connaissance de cause."}}, {"@type": "Question", "name": "Que faire si je ne trouve pas le robinet d’arrêt général ?", "acceptedAnswer": {"@type": "Answer", "text": "Il se trouve généralement près du compteur d’eau : placard technique, cave, garage, sous l’évier, ou dans un regard en limite de propriété pour une maison. En appartement, il peut aussi être sur le palier. Appelez-nous : nous vous aidons à le trouver."}}, {"@type": "Question", "name": "Mon assurance prend-elle en charge l’intervention ?", "acceptedAnswer": {"@type": "Answer", "text": "En cas de dégât des eaux, de nombreux contrats prennent en charge la recherche de fuite et une partie des réparations. Déclarez le sinistre rapidement ; notre facture détaillée vous servira de justificatif."}}, {"@type": "Question", "name": "Intervenez-vous le week-end ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, nous sommes joignables 7 jours sur 7, y compris le week-end."}}]}</script>
+
+
 </head>
 <body>
 <header class="nav nav--centre">
@@ -66,9 +105,10 @@
     <a class="skip-link" href="#top">Aller au contenu</a>
     <a class="nav__logo" href="/"><span class="mark" data-mark="arc" aria-hidden="true"></span>Plombi Express</a>
     <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item"><a class="nav__link" href="/prestations/">Prestations</a></div>
+      <div class="nav__item"><a class="nav__link" href="/prestations/">Prestations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav__menu"><div class="wrap grid"><div class="menu-col span-4"><p class="t-label">Dépannage</p><a href="/recherche-de-fuite/">Recherche &amp; réparation de fuite<span>Fuite cachée, compteur qui tourne</span></a><a href="/debouchage-canalisation/">Débouchage de canalisation<span>WC, évier, douche bouchés</span></a><a href="/chauffe-eau/">Chauffe-eau &amp; ballon<span>Plus d’eau chaude, ballon qui fuit</span></a><a href="/degat-des-eaux/">Dégât des eaux<span>Fuite soudaine, plafond qui coule</span></a></div><div class="menu-col span-4"><p class="t-label">Travaux</p><a href="/installation-sanitaire/">Installation sanitaire<span>WC, douche, lavabo, robinetterie</span></a><a href="/renovation-salle-de-bain/">Rénovation de salle de bain<span>Salle de bain refaite de A à Z</span></a><a href="/assainissement/">Assainissement<span>Fosse septique, curage, raccordement</span></a></div><div class="menu-col span-4"><p class="t-label">Plombi Express</p><a href="/urgence-plombier/">Urgence plomberie<span>Les gestes en attendant le plombier</span></a><a href="/realisations/">Nos chantiers<span>Avant / après dans le Gard</span></a><a href="/prestations/">Toutes les prestations<span>Les sept métiers en une page</span></a></div></div></div></div>
       <div class="nav__item"><a class="nav__link" href="/urgence-plombier/" aria-current="page">Urgence</a></div>
       <div class="nav__item"><a class="nav__link" href="/zones-intervention/">Zones</a></div>
+      <div class="nav__item"><a class="nav__link" href="/notre-entreprise/">Entreprise</a></div>
       <div class="nav__item"><a class="nav__link" href="/faq/">Questions</a></div>
     </nav>
     <div class="nav__actions">
@@ -84,77 +124,127 @@
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <p class="hero__kicker">Dépannage 7 jours sur 7 dans tout le Gard</p>
-        <h1 id="hero-h">Plombier en urgence dans le Gard</h1>
-        <p class="hero__lead">Une fuite qui ne s’arrête pas, une canalisation éclatée, un WC qui déborde : coupez l’eau, puis décrivez la panne. Nous rappelons pour fixer l’heure de passage.</p>
+        <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> › <span aria-current="page">Urgence plomberie</span></nav><p class="hero__kicker">Dépannage 7 jours sur 7 dans tout le Gard</p>
+        <h1 id="hero-h" style="font-size: clamp(34px, 4.2vw, 60px)">Plombier en urgence dans le Gard, 7 jours sur 7</h1>
+        <p class="hero__lead">Une fuite qui ne s’arrête pas, une canalisation éclatée, un WC qui déborde : coupez l’eau, puis appelez. Nous vous guidons au téléphone et envoyons le plombier le plus proche.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/contact/#demande">Demander une intervention<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="tel:+33754864939">Appeler le 07 54 86 49 39</a>
         </div>
       </div>
       <div class="hero__media span-6 start-7">
-        <img class="" src="/assets/img/hero.jpg" alt="Un plombier remplace le siphon en PVC sous un évier" fetchpriority="high" data-source="library" data-subject="Un plombier remplace le siphon en PVC sous un évier" style="--ly-pos: 55% 50%">
+        <img class="" src="/assets/img/fuite.jpg" alt="De l’eau jaillit d’un robinet de cuisine" fetchpriority="high" data-source="library" data-subject="De l’eau jaillit d’un robinet de cuisine" style="--ly-pos: 55% 50%">
         <div class="ly-float">
           <div class="ly-float__row"><span class="ly-live">Avant travaux</span></div>
-          <div class="ly-float__title">Devis gratuit, prix annoncé avant travaux</div>
+          <div class="ly-float__title">Prix annoncé, même en urgence</div>
         </div>
       </div>
     </div></div>
   </section>
-  <section class="section" id="gestes" aria-labelledby="gestes-h">
-    <div class="wrap grid grid--top fill">
-      <div class="span-5">
-        <div class="section-head"><h2 id="gestes-h">Cinq gestes en cas de fuite</h2><p>À faire avant notre arrivée pour limiter les dégâts.</p></div>
-        <ul class="rows">
-          <li><span class="rows__name">Fermez l’arrivée d’eau</span><p>Robinet d’arrêt général, près du compteur ou sous l’évier.</p></li>
-          <li><span class="rows__name">Coupez le courant</span><p>Si l’eau approche des prises, du tableau ou du chauffe-eau.</p></li>
-          <li><span class="rows__name">Épongez et protégez</span><p>Montez les meubles et les objets posés au sol.</p></li>
-          <li><span class="rows__name">Prenez des photos</span><p>Pour votre déclaration à l’assurance.</p></li>
-          <li><span class="rows__name">Décrivez la panne</span><p>Avec le formulaire : nous rappelons pour fixer l’heure.</p></li>
-        </ul>
+  <section class="section section--prose" id="u-1" aria-labelledby="u-1-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="u-1-h">En attendant le plombier : 4 gestes qui limitent les dégâts</h2><p>Ces gestes simples réduisent les dégâts et la facture. En cas de doute, appelez-nous : nous vous guidons par téléphone.</p></div>
+      <div class="grid cards-grid">
+        <div class="card span-3"><h3>Coupez l’eau</h3><p>Fermez le robinet d’arrêt général, souvent près du compteur (placard, garage, cave ou regard extérieur). Pour un seul appareil, fermez son robinet d’arrêt (sous l’évier, derrière le WC).</p></div>
+        <div class="card span-3"><h3>Coupez l’électricité</h3><p>Si l’eau approche des prises, des luminaires ou d’appareils électriques, coupez le disjoncteur général. Ne touchez pas un appareil électrique les pieds dans l’eau.</p></div>
+        <div class="card span-3"><h3>Limitez les dégâts</h3><p>Épongez, placez des seaux, mettez à l’abri meubles, papiers et objets de valeur. Si l’eau vient du dessus, prévenez le voisin ou le syndic.</p></div>
+        <div class="card span-3"><h3>Prenez des photos</h3><p>Photographiez les dégâts et l’origine de la fuite avant de nettoyer : elles serviront pour votre déclaration d’assurance.</p></div>
       </div>
-      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="/assets/img/fuite.jpg" alt="De l’eau jaillit d’un robinet de cuisine" loading="lazy" data-source="library" data-subject="De l’eau jaillit d’un robinet de cuisine"></div>
     </div>
   </section>
-  <section class="section" id="intervention" data-moment="photo-chapters" aria-labelledby="intervention-h">
-    <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="intervention-h">Déroulé d’une intervention de plomberie</h2><p>Quatre étapes, de votre message à la remise en eau.</p></div>
-      <ol class="mo-ph__list">
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img class="" src="/assets/img/fuite.jpg" alt="De l’eau jaillit d’un robinet de cuisine" fetchpriority="high" data-source="library" data-subject="De l’eau jaillit d’un robinet de cuisine"></figure>
-          <h3>Vous décrivez la panne</h3>
-          <p>Par le formulaire, avec une photo si possible. Nous rappelons pour fixer l’heure de passage.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img class="" src="/assets/img/tuyaux.jpg" alt="Canalisations et vannes grises fixées sur un mur de briques" fetchpriority="high" data-source="library" data-subject="Canalisations et vannes grises fixées sur un mur de briques"></figure>
-          <h3>Diagnostic sur place</h3>
-          <p>Le plombier trouve l’origine de la fuite ou du bouchon, puis vous explique ce qu’il faut changer.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img class="" src="/assets/img/devis.jpg" alt="Deux personnes signent un document sur une table" fetchpriority="high" data-source="library" data-subject="Deux personnes signent un document sur une table"></figure>
-          <h3>Devis écrit avant travaux</h3>
-          <p>Le devis est gratuit et le prix annoncé avant de commencer : vous décidez, puis nous signons.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img class="" src="/assets/img/robinet-bain.jpg" alt="Robinet chromé neuf au-dessus d’une baignoire" fetchpriority="high" data-source="library" data-subject="Robinet chromé neuf au-dessus d’une baignoire"></figure>
-          <h3>Réparation et remise en eau</h3>
-          <p>Raccords, essai d’étanchéité, puis nettoyage. Vous vérifiez avec nous avant la facture.</p>
-        </li>
+  <section class="section section--prose ground-surface" id="u-2" aria-labelledby="u-2-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="u-2-h">Quelle est votre urgence ?</h2><p>Pour chaque situation, ce qu’il faut faire tout de suite, et la page qui explique comment intervient notre plombier.</p></div>
+      <div class="grid cards-grid">
+        <div class="card span-4"><h3>Canalisation qui éclate, grosse fuite</h3><p>Un tuyau a cédé, l’eau jaillit ou coule abondamment.</p><p class="t-small muted"><strong>En attendant :</strong> Coupez immédiatement l’eau au robinet général, puis l’électricité si l’eau s’approche des installations électriques.</p></div>
+        <div class="card span-4"><h3>Dégât des eaux, eau qui coule du plafond</h3><p>De l’eau traverse un plafond, un mur ou un sol, chez vous ou depuis chez un voisin.</p><p class="t-small muted"><strong>En attendant :</strong> Coupez l’eau et l’électricité de la pièce, protégez vos biens, prévenez le voisin du dessus ou le syndic, prenez des photos.</p></div>
+        <div class="card span-4"><h3>WC bouché ou qui déborde</h3><p>Le WC ne se vide plus ou remonte, surtout gênant si c’est le seul du logement.</p><p class="t-small muted"><strong>En attendant :</strong> Ne tirez plus la chasse. Fermez le petit robinet d’arrivée d’eau derrière la cuvette. N’utilisez pas de produit chimique.</p></div>
+        <div class="card span-4"><h3>Refoulement des eaux usées</h3><p>Les eaux usées remontent par la douche, l’évier ou un regard : la canalisation principale est bouchée.</p><p class="t-small muted"><strong>En attendant :</strong> N’utilisez plus d’eau dans le logement (ni lave-linge, ni lave-vaisselle, ni douche) en attendant le plombier.</p></div>
+        <div class="card span-4"><h3>Chauffe-eau qui fuit</h3><p>De l’eau s’écoule sous le ballon ou le groupe de sécurité coule en continu.</p><p class="t-small muted"><strong>En attendant :</strong> Coupez l’alimentation électrique du chauffe-eau au tableau, puis fermez l’arrivée d’eau froide du ballon.</p></div>
+        <div class="card span-4"><h3>Plus d’eau chaude</h3><p>Le chauffe-eau ne chauffe plus, ou le disjoncteur saute dès qu’il se met en route.</p><p class="t-small muted"><strong>En attendant :</strong> Vérifiez le disjoncteur du chauffe-eau au tableau électrique. S’il saute à nouveau, laissez-le coupé et appelez-nous.</p></div>
+        <div class="card span-4"><h3>Robinet qui ne se ferme plus</h3><p>Un robinet, un mitigeur ou un flexible fuit en continu et ne se ferme plus.</p><p class="t-small muted"><strong>En attendant :</strong> Fermez le robinet d’arrêt de l’appareil (sous l’évier ou le lavabo) ou, à défaut, le robinet général.</p></div>
+        <div class="card span-4"><h3>Fuite cachée, compteur qui tourne</h3><p>Le compteur tourne alors que tout est fermé, une tache d’humidité s’étend.</p><p class="t-small muted"><strong>En attendant :</strong> Fermez le robinet général entre deux utilisations pour limiter les pertes et les dégâts, puis appelez-nous.</p></div>
+        <div class="card span-4"><h3>Tuyaux gelés ou éclatés par le gel</h3><p>Plus d’eau à un robinet en hiver, ou un tuyau fendu dans un garage, un vide sanitaire, à l’extérieur.</p><p class="t-small muted"><strong>En attendant :</strong> Coupez l’eau. Si le tuyau est seulement gelé, réchauffez doucement la pièce ; jamais de flamme sur une canalisation.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--prose" id="u-3" aria-labelledby="u-3-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head prose">
+        <h2 id="u-3-h">Comment se passe une intervention d’urgence</h2>
+        
+      </div>
+      <ol class="rows rows--steps span-6 start-7">
+          <li><span class="rows__name">Vous appelez le 07 54 86 49 39</span><p>Vous décrivez la situation ; nous vous indiquons immédiatement les gestes à faire pour limiter les dégâts.</p></li>
+          <li><span class="rows__name">Nous missionnons le plombier le plus proche</span><p>Nos plombiers étant répartis dans tout le Gard, c’est un plombier de votre secteur qui se déplace. Nous vous annonçons un délai réaliste, pas une promesse intenable.</p></li>
+          <li><span class="rows__name">Mise en sécurité</span><p>Sur place, le plombier arrête la fuite ou le débordement et sécurise l’installation.</p></li>
+          <li><span class="rows__name">Diagnostic et prix</span><p>Il identifie la cause et vous annonce le prix de la réparation avant de la réaliser.</p></li>
+          <li><span class="rows__name">Réparation et facture</span><p>Avec votre accord, il répare, contrôle le résultat et vous remet une facture détaillée pour votre assurance.</p></li>
       </ol>
     </div>
+  </section>
+  <section class="section section--prose ground-surface" id="u-4" aria-labelledby="u-4-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head prose">
+        <h2 id="u-4-h">Urgence ne veut pas dire prix abusif</h2>
+        <p>Une urgence est le moment où l’on est le plus vulnérable, et certains dépanneurs en profitent. Chez nous, les règles sont les mêmes qu’en temps normal :</p>
+      </div>
+      <ul class="rows span-6 start-7">
+          <li><p>Le prix est annoncé avant les travaux, y compris les éventuels frais de déplacement ou d’intervention le soir et le week-end ;</p></li>
+          <li><p>Au-delà de 150 € TTC, un devis écrit vous est remis avant de commencer, comme le prévoit la réglementation ;</p></li>
+          <li><span class="rows__name">Pas de travaux inutiles</span><p>En urgence, le plombier sécurise et répare ce qui doit l’être ; le reste peut attendre un devis à tête reposée ;</p></li>
+          <li><p>Une facture détaillée systématique, reconnue par les assurances habitation.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section section--prose" id="u-5" aria-labelledby="u-5-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head prose">
+        <h2 id="u-5-h">Partout dans le Gard</h2>
+        <p>Nos plombiers interviennent en urgence à Nîmes et dans tout le Gard :</p>
+      </div>
+      <ul class="rows span-6 start-7">
+          <li><span class="rows__name">Un prix annoncé avant travaux</span><p>Rien n’est commencé sans votre accord sur le montant.</p></li>
+          <li><span class="rows__name">Des plombiers qualifiés</span><p>Entreprise déclarée, assurance décennale et RC professionnelle.</p></li>
+          <li><span class="rows__name">Une facture détaillée</span><p>Acceptée par les assurances habitation.</p></li>
+          <li><span class="rows__name">Un interlocuteur unique</span><p>Après l’intervention, vous rappelez le même numéro.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section section--prose ground-surface" id="confiance" aria-labelledby="confiance-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="confiance-h">Même en urgence, vous êtes protégé</h2><p>Les mêmes engagements, quel que soit le plombier de notre équipe qui intervient chez vous.</p></div>
+      <div class="grid">
+        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 16.8 6.1 20l1.3-6.6L2.5 8.9l6.6-.8z"/></svg><h3>10 ans d’expérience</h3><p>Des plombiers de métier qui ont déjà rencontré à peu près toutes les pannes.</p></div>
+        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></svg><h3>Une seule entreprise</h3><p>Pas d’intermédiaire : ce sont nos propres plombiers qui interviennent, avec les mêmes méthodes partout.</p></div>
+        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><h3>Prix annoncé avant travaux</h3><p>Diagnostic d’abord, prix ensuite, intervention seulement avec votre accord.</p></div>
+        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><h3>Facture pour l’assurance</h3><p>Facture détaillée remise systématiquement, reconnue par les assureurs habitation.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band-assur" id="assurances" aria-labelledby="assurances-h">
+    <div class="wrap"><div class="assur__head">
+      <h2 id="assurances-h">Une facture reconnue par votre assureur</h2>
+      <p>En cas de sinistre (dégât des eaux, fuite...), nos factures détaillées ont déjà été prises en charge par les assureurs suivants :</p>
+    </div></div>
+    <div class="assur__rows">
+      <div class="assur__row"><div class="assur__move"><span class="assur__logo"><img src="/assets/img/assurances/euro-assurance.png" alt="Euro Assurance" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/mgen.png" alt="MGEN" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/allianz.png" alt="Allianz" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/sogessur.png" alt="Sogessur" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/assu-2000.png" alt="Assu 2000" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/april.png" alt="April" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/hiscox-assurances.png" alt="Hiscox Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/lolivier-assurance.png" alt="L’olivier Assurance" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/acheel.png" alt="Acheel" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/lovys.png" alt="Lovys" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/luko.png" alt="Luko" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/leocare.png" alt="Leocare" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/amaguiz.png" alt="Amaguiz" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/direct-assurance.png" alt="Direct Assurance" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/gan-assurances.png" alt="Gan Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/euro-assurance.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/mgen.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/allianz.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/sogessur.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/assu-2000.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/april.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/hiscox-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/lolivier-assurance.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/acheel.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/lovys.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/luko.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/leocare.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/amaguiz.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/direct-assurance.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/gan-assurances.png" alt="" loading="lazy" width="156" height="56"></span></div></div>
+      <div class="assur__row assur__row--rev"><div class="assur__move"><span class="assur__logo"><img src="/assets/img/assurances/macsf.png" alt="MACSF" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/la-mae.png" alt="La MAE" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/thelem-assurances.png" alt="Thélem assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/ag2r-la-mondiale.png" alt="AG2R La Mondiale" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/swiss-life.png" alt="Swiss Life" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/abeille-assurances.png" alt="Abeille Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/covea.png" alt="Covéa" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/banque-populaire.png" alt="Banque Populaire" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/caisse-epargne.png" alt="Caisse d’Épargne" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/la-banque-postale-assurances.png" alt="La Banque Postale Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/cic-assurances.png" alt="CIC Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/credit-mutuel.png" alt="Crédit Mutuel" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/lcl.png" alt="LCL" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/societe-generale-assurances.png" alt="Société Générale Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/bnp-paribas.png" alt="BNP Paribas" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/macsf.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/la-mae.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/thelem-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/ag2r-la-mondiale.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/swiss-life.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/abeille-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/covea.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/banque-populaire.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/caisse-epargne.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/la-banque-postale-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/cic-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/credit-mutuel.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/lcl.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/societe-generale-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/bnp-paribas.png" alt="" loading="lazy" width="156" height="56"></span></div></div>
+    </div>
+    <div class="wrap"><p class="assur__note">La prise en charge dépend de votre contrat : vérifiez vos garanties auprès de votre assureur.</p></div>
   </section>
   <section class="section" id="questions" aria-labelledby="questions-h">
     <div class="wrap grid grid--top">
       <div class="span-5 section-head">
-        <h2 id="questions-h">Questions sur le dépannage</h2>
-        <p>Les gestes à faire en attendant notre passage.</p>
+        <h2 id="questions-h">Questions fréquentes sur les urgences</h2>
+        <p>Délai, prix le week-end, robinet d’arrêt, assurance.</p>
       </div>
       <div class="faq span-6 start-7">
-        <div class="faq__item"><h3>Faut-il couper l’eau en attendant ?</h3><p>Oui, si l’eau coule. Fermez le robinet d’arrêt général, souvent près du compteur ou sous l’évier de la cuisine.</p></div>
-        <div class="faq__item"><h3>Que faire si le WC déborde ?</h3><p>Fermez le petit robinet sous le réservoir, ne tirez plus la chasse et épongez le sol. Nous venons avec un furet.</p></div>
-        <div class="faq__item"><h3>Le chauffe-eau fuit par le bas, est-ce grave ?</h3><p>Souvent la cuve est percée ou le groupe de sécurité est usé. Coupez le courant du ballon et l’arrivée d’eau froide.</p></div>
-        <div class="faq__item"><h3>Intervenez-vous le week-end ?</h3><p>Oui, 7 jours sur 7, week-ends compris. Appelez le 07 54 86 49 39.</p></div>
-        <div class="faq__item"><h3>Faut-il être présent pendant les travaux ?</h3><p>Au début pour signer le devis, à la fin pour vérifier le travail. Entre les deux, un voisin peut nous ouvrir.</p></div>
+        <div class="faq__item"><h3>En combien de temps un plombier peut-il arriver ?</h3><p>Cela dépend de votre commune et de l’heure de l’appel. Comme nos plombiers sont répartis dans tout le Gard, c’est un plombier de votre secteur qui se déplace : nous vous annonçons un délai réaliste dès l’appel.</p></div>
+        <div class="faq__item"><h3>L’intervention d’urgence coûte-t-elle plus cher ?</h3><p>Une intervention le soir ou le week-end peut comporter un supplément. Dans tous les cas, le prix complet vous est annoncé avant les travaux : vous décidez en connaissance de cause.</p></div>
+        <div class="faq__item"><h3>Que faire si je ne trouve pas le robinet d’arrêt général ?</h3><p>Il se trouve généralement près du compteur d’eau : placard technique, cave, garage, sous l’évier, ou dans un regard en limite de propriété pour une maison. En appartement, il peut aussi être sur le palier. Appelez-nous : nous vous aidons à le trouver.</p></div>
+        <div class="faq__item"><h3>Mon assurance prend-elle en charge l’intervention ?</h3><p>En cas de dégât des eaux, de nombreux contrats prennent en charge la recherche de fuite et une partie des réparations. Déclarez le sinistre rapidement ; notre facture détaillée vous servira de justificatif.</p></div>
+        <div class="faq__item"><h3>Intervenez-vous le week-end ?</h3><p>Oui, nous sommes joignables 7 jours sur 7, y compris le week-end.</p></div>
       </div>
     </div>
   </section>
@@ -198,7 +288,7 @@
   <div class="wrap">
     <div class="closing__cta close--photo">
       <div class="section-head--split">
-        <div><h2 id="close-h">Une fuite ou un WC bouché ?</h2><p class="t-lead">Devis gratuit, prix annoncé avant travaux. Plombiers joignables 7 jours sur 7 au 07 54 86 49 39.</p></div>
+        <div><h2 id="close-h">Une urgence plomberie ?</h2><p class="t-lead">Conseils immédiats au 07 54 86 49 39, puis le plombier le plus proche, partout dans le Gard.</p></div>
         <a class="btn btn--primary" href="/contact/#demande">Demander une intervention<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <div class="close__media"><img class="" src="/assets/img/sdb-vasque.jpg" alt="Salle de bains avec douche vitrée, double vasque et miroir en bois" loading="lazy" data-source="library" data-subject="Salle de bains avec douche vitrée, double vasque et miroir en bois"></div>
@@ -211,14 +301,14 @@
           <p><a class="link" href="tel:+33754864939">07 54 86 49 39</a></p>
           <address>Rue Canteduc, Nîmes</address>
         </div>
-        <div class="span-3 footer__col"><h3>Prestations</h3><ul><li><a href="/recherche-de-fuite/">Fuites</a></li><li><a href="/debouchage-canalisation/">Débouchage</a></li><li><a href="/chauffe-eau/">Chauffe-eau</a></li><li><a href="/renovation-salle-de-bain/">Salles de bains</a></li><li><a href="/prestations/">Toutes les prestations</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Prestations</h3><ul><li><a href="/recherche-de-fuite/">Fuites</a></li><li><a href="/debouchage-canalisation/">Débouchage</a></li><li><a href="/chauffe-eau/">Chauffe-eau</a></li><li><a href="/degat-des-eaux/">Dégât des eaux</a></li><li><a href="/installation-sanitaire/">Sanitaires</a></li><li><a href="/renovation-salle-de-bain/">Salles de bain</a></li><li><a href="/assainissement/">Assainissement</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Secteurs</h3><ul><li><a href="/zones-intervention/#nimes">Nîmes</a></li><li><a href="/zones-intervention/#ales">Alès</a></li><li><a href="/zones-intervention/#uzes">Uzès</a></li><li><a href="/zones-intervention/#bagnols">Bagnols-sur-Cèze</a></li><li><a href="/zones-intervention/#camargue">Beaucaire</a></li><li><a href="/zones-intervention/#sommieres">Sommières</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>Entreprise</h3><ul><li><a href="/urgence-plombier/">Urgence</a></li><li><a href="/realisations/">Réalisations</a></li><li><a href="/faq/">Questions</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Entreprise</h3><ul><li><a href="/notre-entreprise/">Notre entreprise</a></li><li><a href="/urgence-plombier/">Urgence</a></li><li><a href="/realisations/">Réalisations</a></li><li><a href="/faq/">Questions</a></li><li><a href="/contact/">Contact</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Plombi Express &nbsp; <a href="/mentions-legales/">Mentions légales</a> &nbsp; <a href="/confidentialite/">Confidentialité</a></span>
         <div class="socials"></div>
-        <a class="credits" href="/credits/">Photographies via Unsplash</a>
+        <a class="credits" href="/credits/">Crédits photographiques</a>
       </div>
     </div>
   </div>

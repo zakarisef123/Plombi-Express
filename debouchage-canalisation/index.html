@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Débouchage de WC et canalisations dans le Gard | Plombi Express</title>
-<meta name="description" content="Évier qui ne se vide plus, WC qui remonte, odeurs dans la salle de bains : nous débouchons au furet, sans verser de produit qui ronge les tuyaux.">
+<title>Débouchage de canalisation à Nîmes et dans le Gard | Plombi Express</title>
+<meta name="description" content="Évier qui se vide mal, WC qui déborde, odeurs qui remontent ? Un plombier de notre équipe débouche vos canalisations avec le bon outil, sans produit agressif, et vous explique comment éviter que ça recommence.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Débouchage de WC et canalisations dans le Gard | Plombi Express">
-<meta property="og:description" content="Évier qui ne se vide plus, WC qui remonte, odeurs dans la salle de bains : nous débouchons au furet, sans verser de produit qui ronge les tuyaux.">
+<meta property="og:title" content="Débouchage de canalisation à Nîmes et dans le Gard | Plombi Express">
+<meta property="og:description" content="Évier qui se vide mal, WC qui déborde, odeurs qui remontent ? Un plombier de notre équipe débouche vos canalisations avec le bon outil, sans produit agressif, et vous explique comment éviter que ça recommence.">
 <meta property="og:image" content="https://plombi-express-gard.netlify.app/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -54,11 +54,51 @@
     .links-cols li { padding-block: 0; } .links-cols a, .rows a.rows__name { display: flex; align-items: center; min-height: 44px; } }
   @media (min-width: 640px) and (max-width: 1279px) { #services { --h: 2; } }
   @media (max-width: 1279px) { .nav__actions > .nav__link { display: none; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { .nav__links > .nav__item:nth-child(5) { display: none; } }
+  /* sections de contenu (textes repris de Teddy-ets) : hauteur libre */
+  /* site de contenu (structure Teddy-ets) : chaque section prend la hauteur de son contenu, sauf le héros et le moment */
+  main > section:not(.hero):not([data-moment]), footer.closing { height: auto !important; min-height: 0 !important;
+    padding-block: clamp(64px, 8vw, 112px) !important; display: block !important; }
+  main > section:not(.hero):not([data-moment]) > .wrap, footer.closing > .wrap { height: auto !important; }
+  main > section:not(.hero):not([data-moment]) > .wrap > .fill { flex: none; }
+  #services .frame--fill { min-height: 420px; } #services .rows { margin-bottom: 0; }
+  @media (max-width: 1023px) { #services .frame--fill { display: none; } }
+  .prose h2 { margin-bottom: var(--s-4); } .prose p { max-width: 62ch; color: var(--muted); } .prose p + p { margin-top: var(--s-3); }
+  .section--prose .section-head { margin-bottom: var(--s-7); }
+  .rows--steps { counter-reset: st; } .rows--steps > li { counter-increment: st; padding-left: 48px; position: relative; }
+  .rows--steps > li::before { content: counter(st); position: absolute; left: 0; top: var(--s-4); width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--action); color: var(--p-action-ink); font-weight: 600; font-size: 14px; }
+  .rows--steps > li:first-child::before { top: 0; }
+  .cards-grid { row-gap: var(--gut); } .cards-grid .card h3, .trust h3 { font-size: 19px; }
+  .trust .ico { width: 28px; height: 28px; color: var(--action); margin-bottom: var(--s-4); }
+  .chantier { margin: 0; } .chantier img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); display: block; }
+  .chantier figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
+  .ground-inverse .chantier figcaption { color: var(--p-inv-muted); }
+  /* bandeau des assureurs */
+  main > section.band-assur { padding-block: clamp(56px, 7vw, 96px) !important; background: #fff; border-block: 1px solid var(--line); }
+  .assur__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-4) var(--gut); align-items: end; margin-bottom: var(--s-7); }
+  .assur__head p { color: var(--muted); max-width: 56ch; }
+  .assur__rows { display: grid; gap: 12px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .assur__row { overflow: hidden; }
+  .assur__move { display: flex; width: max-content; animation: assur 70s linear infinite; }
+  .assur__row--rev .assur__move { animation-direction: reverse; animation-duration: 78s; }
+  .assur__row:hover .assur__move { animation-play-state: paused; }
+  .assur__logo { flex: none; display: grid; place-items: center; width: 168px; height: 80px; margin-right: 12px; padding: 12px 20px;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .assur__logo img { max-width: 100%; max-height: 48px; width: auto; height: auto; object-fit: contain; }
+  .assur__note { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); }
+  @keyframes assur { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .assur__move { animation: none; flex-wrap: wrap; width: auto; justify-content: center; row-gap: 12px; }
+    .assur__logo[aria-hidden="true"] { display: none; } }
+  @media (max-width: 767px) { .assur__head { grid-template-columns: 1fr; } .assur__logo { width: 132px; height: 64px; } .assur__logo img { max-height: 38px; } }
+  .menu-col a { min-height: 44px; }
 </style>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="/assets/moments/moments.js">
-<link rel="modulepreload" href="/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/moments/photo-chapters/moment.js">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://plombi-express-gard.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Prestations", "item": "https://plombi-express-gard.netlify.app/prestations/"}, {"@type": "ListItem", "position": 3, "name": "Débouchage de canalisation", "item": "https://plombi-express-gard.netlify.app/debouchage-canalisation/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Utilisez-vous des produits chimiques ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Nous débouchons mécaniquement (pompe, furet, démontage du siphon) : c’est plus efficace et cela n’abîme pas vos canalisations, contrairement aux produits corrosifs."}}, {"@type": "Question", "name": "Intervenez-vous sur les canalisations extérieures et les regards ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Nos plombiers interviennent aussi bien sur les canalisations intérieures que sur les regards et les branchements extérieurs."}}, {"@type": "Question", "name": "Mon WC est bouché et c’est le seul de la maison, que faire en attendant ?", "acceptedAnswer": {"@type": "Answer", "text": "Ne tirez plus la chasse pour éviter un débordement. Coupez si possible l’arrivée d’eau du WC (petit robinet derrière la cuvette) et appelez-nous : un débouchage de WC est généralement rapide."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Débouchage de canalisation", "provider": {"@id": "https://plombi-express-gard.netlify.app/#entreprise"}, "areaServed": "Gard (30)"}</script>
+
+
 </head>
 <body>
 <header class="nav nav--centre">
@@ -66,9 +106,10 @@
     <a class="skip-link" href="#top">Aller au contenu</a>
     <a class="nav__logo" href="/"><span class="mark" data-mark="arc" aria-hidden="true"></span>Plombi Express</a>
     <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item"><a class="nav__link" href="/prestations/" aria-current="page">Prestations</a></div>
+      <div class="nav__item"><a class="nav__link" href="/prestations/" aria-current="page">Prestations<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="nav__menu"><div class="wrap grid"><div class="menu-col span-4"><p class="t-label">Dépannage</p><a href="/recherche-de-fuite/">Recherche &amp; réparation de fuite<span>Fuite cachée, compteur qui tourne</span></a><a href="/debouchage-canalisation/">Débouchage de canalisation<span>WC, évier, douche bouchés</span></a><a href="/chauffe-eau/">Chauffe-eau &amp; ballon<span>Plus d’eau chaude, ballon qui fuit</span></a><a href="/degat-des-eaux/">Dégât des eaux<span>Fuite soudaine, plafond qui coule</span></a></div><div class="menu-col span-4"><p class="t-label">Travaux</p><a href="/installation-sanitaire/">Installation sanitaire<span>WC, douche, lavabo, robinetterie</span></a><a href="/renovation-salle-de-bain/">Rénovation de salle de bain<span>Salle de bain refaite de A à Z</span></a><a href="/assainissement/">Assainissement<span>Fosse septique, curage, raccordement</span></a></div><div class="menu-col span-4"><p class="t-label">Plombi Express</p><a href="/urgence-plombier/">Urgence plomberie<span>Les gestes en attendant le plombier</span></a><a href="/realisations/">Nos chantiers<span>Avant / après dans le Gard</span></a><a href="/prestations/">Toutes les prestations<span>Les sept métiers en une page</span></a></div></div></div></div>
       <div class="nav__item"><a class="nav__link" href="/urgence-plombier/">Urgence</a></div>
       <div class="nav__item"><a class="nav__link" href="/zones-intervention/">Zones</a></div>
+      <div class="nav__item"><a class="nav__link" href="/notre-entreprise/">Entreprise</a></div>
       <div class="nav__item"><a class="nav__link" href="/faq/">Questions</a></div>
     </nav>
     <div class="nav__actions">
@@ -84,9 +125,9 @@
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <p class="crumbs"><a href="/">Accueil</a> › <a href="/prestations/">Prestations</a></p><p class="hero__kicker">Dépannage 7 jours sur 7 dans tout le Gard</p>
-        <h1 id="hero-h" style="font-size: clamp(34px, 4.2vw, 60px)">Débouchage de WC et canalisations dans le Gard</h1>
-        <p class="hero__lead">Évier qui ne se vide plus, WC qui remonte, odeurs dans la salle de bains : nous débouchons au furet, sans verser de produit qui ronge les tuyaux.</p>
+        <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> › <a href="/prestations/">Prestations</a> › <span aria-current="page">Débouchage de canalisation</span></nav><p class="hero__kicker">Dépannage 7 jours sur 7 dans tout le Gard</p>
+        <h1 id="hero-h" style="font-size: clamp(34px, 4.2vw, 60px)">Débouchage de canalisation, WC et évier à Nîmes et dans le Gard</h1>
+        <p class="hero__lead">Évier qui se vide mal, WC qui déborde, odeurs qui remontent ? Un plombier de notre équipe débouche vos canalisations avec le bon outil, sans produit agressif, et vous explique comment éviter que ça recommence.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/contact/#demande">Demander une intervention<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="tel:+33754864939">Appeler le 07 54 86 49 39</a>
@@ -101,67 +142,100 @@
       </div>
     </div></div>
   </section>
-  <section class="section" id="signes" aria-labelledby="signes-h">
-    <div class="wrap grid grid--top fill">
-      <div class="span-5">
-        <div class="section-head"><h2 id="signes-h">Les signes à surveiller</h2><p>Évier, douche, baignoire ou WC, au furet ou au déboucheur à pression.</p></div>
-        <ul class="rows">
-          <li><span class="rows__name">L’eau s’écoule lentement</span><p>Dans l’évier, la douche ou le lavabo.</p></li>
-          <li><span class="rows__name">Des glouglous</span><p>Quand vous videz l’évier ou tirez la chasse.</p></li>
-          <li><span class="rows__name">Le WC remonte</span><p>L’eau monte dans la cuvette au lieu de descendre.</p></li>
-          <li><span class="rows__name">Des odeurs d’égout</span><p>Qui reviennent par les siphons.</p></li>
-        </ul>
-      </div>
-      <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="/assets/img/devis.jpg" alt="Deux personnes signent un document sur une table" loading="lazy" data-source="library" data-subject="Deux personnes signent un document sur une table"></div>
+  <section class="band-assur" id="assurances" aria-labelledby="assurances-h">
+    <div class="wrap"><div class="assur__head">
+      <h2 id="assurances-h">Une facture reconnue par votre assureur</h2>
+      <p>En cas de sinistre (dégât des eaux, fuite...), nos factures détaillées ont déjà été prises en charge par les assureurs suivants :</p>
+    </div></div>
+    <div class="assur__rows">
+      <div class="assur__row"><div class="assur__move"><span class="assur__logo"><img src="/assets/img/assurances/euro-assurance.png" alt="Euro Assurance" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/mgen.png" alt="MGEN" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/allianz.png" alt="Allianz" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/sogessur.png" alt="Sogessur" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/assu-2000.png" alt="Assu 2000" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/april.png" alt="April" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/hiscox-assurances.png" alt="Hiscox Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/lolivier-assurance.png" alt="L’olivier Assurance" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/acheel.png" alt="Acheel" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/lovys.png" alt="Lovys" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/luko.png" alt="Luko" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/leocare.png" alt="Leocare" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/amaguiz.png" alt="Amaguiz" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/direct-assurance.png" alt="Direct Assurance" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/gan-assurances.png" alt="Gan Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/euro-assurance.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/mgen.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/allianz.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/sogessur.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/assu-2000.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/april.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/hiscox-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/lolivier-assurance.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/acheel.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/lovys.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/luko.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/leocare.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/amaguiz.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/direct-assurance.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/gan-assurances.png" alt="" loading="lazy" width="156" height="56"></span></div></div>
+      <div class="assur__row assur__row--rev"><div class="assur__move"><span class="assur__logo"><img src="/assets/img/assurances/macsf.png" alt="MACSF" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/la-mae.png" alt="La MAE" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/thelem-assurances.png" alt="Thélem assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/ag2r-la-mondiale.png" alt="AG2R La Mondiale" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/swiss-life.png" alt="Swiss Life" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/abeille-assurances.png" alt="Abeille Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/covea.png" alt="Covéa" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/banque-populaire.png" alt="Banque Populaire" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/caisse-epargne.png" alt="Caisse d’Épargne" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/la-banque-postale-assurances.png" alt="La Banque Postale Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/cic-assurances.png" alt="CIC Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/credit-mutuel.png" alt="Crédit Mutuel" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/lcl.png" alt="LCL" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/societe-generale-assurances.png" alt="Société Générale Assurances" loading="lazy" width="156" height="56"></span><span class="assur__logo"><img src="/assets/img/assurances/bnp-paribas.png" alt="BNP Paribas" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/macsf.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/la-mae.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/thelem-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/ag2r-la-mondiale.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/swiss-life.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/abeille-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/covea.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/banque-populaire.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/caisse-epargne.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/la-banque-postale-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/cic-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/credit-mutuel.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/lcl.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/societe-generale-assurances.png" alt="" loading="lazy" width="156" height="56"></span><span class="assur__logo" aria-hidden="true"><img src="/assets/img/assurances/bnp-paribas.png" alt="" loading="lazy" width="156" height="56"></span></div></div>
+    </div>
+    <div class="wrap"><p class="assur__note">La prise en charge dépend de votre contrat : vérifiez vos garanties auprès de votre assureur.</p></div>
+  </section>
+  <section class="section section--prose" id="s-1" aria-labelledby="s-1-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 prose"><h2 id="s-1-h">Un bouchon ne disparaît (presque) jamais tout seul</h2><p>Graisses de cuisine, cheveux, calcaire, lingettes, résidus de savon : les canalisations s’encrassent petit à petit, jusqu’au jour où l’eau ne passe plus. Les produits chimiques vendus en magasin soulagent parfois quelques jours, mais ils attaquent les tuyaux et ne retirent pas le bouchon en profondeur. Un débouchage mécanique, fait correctement, règle le problème à la source.</p></div>
+      <figure class="pl-photo span-5 start-8" style="--pl-r: 0.8"><img class="" src="/assets/img/tuyaux.jpg" alt="Canalisations et vannes grises fixées sur un mur de briques" loading="lazy" data-source="library" data-subject="Canalisations et vannes grises fixées sur un mur de briques"></figure>
     </div>
   </section>
-  <section class="section" id="intervention" data-moment="photo-chapters" aria-labelledby="intervention-h">
-    <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="intervention-h">Déroulé d’une intervention de plomberie</h2><p>Quatre étapes, de votre message à la remise en eau.</p></div>
-      <ol class="mo-ph__list">
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img class="" src="/assets/img/fuite.jpg" alt="De l’eau jaillit d’un robinet de cuisine" fetchpriority="high" data-source="library" data-subject="De l’eau jaillit d’un robinet de cuisine"></figure>
-          <h3>Vous décrivez la panne</h3>
-          <p>Par le formulaire, avec une photo si possible. Nous rappelons pour fixer l’heure de passage.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img class="" src="/assets/img/tuyaux.jpg" alt="Canalisations et vannes grises fixées sur un mur de briques" fetchpriority="high" data-source="library" data-subject="Canalisations et vannes grises fixées sur un mur de briques"></figure>
-          <h3>Diagnostic sur place</h3>
-          <p>Le plombier trouve l’origine de la fuite ou du bouchon, puis vous explique ce qu’il faut changer.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img class="" src="/assets/img/devis.jpg" alt="Deux personnes signent un document sur une table" fetchpriority="high" data-source="library" data-subject="Deux personnes signent un document sur une table"></figure>
-          <h3>Devis écrit avant travaux</h3>
-          <p>Le devis est gratuit et le prix annoncé avant de commencer : vous décidez, puis nous signons.</p>
-        </li>
-        <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img class="" src="/assets/img/robinet-bain.jpg" alt="Robinet chromé neuf au-dessus d’une baignoire" fetchpriority="high" data-source="library" data-subject="Robinet chromé neuf au-dessus d’une baignoire"></figure>
-          <h3>Réparation et remise en eau</h3>
-          <p>Raccords, essai d’étanchéité, puis nettoyage. Vous vérifiez avec nous avant la facture.</p>
-        </li>
+  <section class="section section--prose ground-surface" id="s-2" aria-labelledby="s-2-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head prose">
+        <h2 id="s-2-h">Les signes d’une canalisation qui se bouche</h2>
+        
+      </div>
+      <ul class="rows span-6 start-7">
+          <li><p>L’évier, la douche ou la baignoire se vide de plus en plus lentement ;</p></li>
+          <li><p>Le WC remonte ou déborde quand on tire la chasse ;</p></li>
+          <li><p>Des gargouillements dans les tuyaux ou dans un autre appareil quand l’eau s’écoule ;</p></li>
+          <li><p>Des mauvaises odeurs qui remontent des siphons ;</p></li>
+          <li><p>De l’eau qui ressort par un regard extérieur.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section section--prose" id="s-3" aria-labelledby="s-3-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head prose">
+        <h2 id="s-3-h">Comment intervient notre plombier</h2>
+        
+      </div>
+      <ol class="rows rows--steps span-6 start-7">
+          <li><span class="rows__name">Localisation du bouchon</span><p>Un seul appareil touché ou toute la maison ? Cela indique si le bouchon est proche (siphon, branchement) ou sur la canalisation principale.</p></li>
+          <li><span class="rows__name">Le bon outil</span><p>Pompe à pression, furet manuel ou motorisé, démontage du siphon, selon l’emplacement et la nature du bouchon.</p></li>
+          <li><span class="rows__name">Vérification</span><p>Si les bouchons reviennent souvent, une inspection caméra permet de vérifier l’état du conduit (contre-pente, racines, tuyau écrasé).</p></li>
+          <li><span class="rows__name">Conseils</span><p>Le plombier vous indique ce qui a causé le bouchon et comment éviter qu’il se reforme.</p></li>
       </ol>
+    </div>
+  </section>
+  <section class="section section--prose ground-surface" id="s-4" aria-labelledby="s-4-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 prose"><h2 id="s-4-h">Combien ça coûte ?</h2><p>Le prix dépend de la panne, de l’accès à l’installation et des pièces à remplacer : c’est pourquoi nous ne donnons pas de tarif « au hasard » au téléphone. En revanche, nous vous expliquons dès l’appel comment se compose le prix, et le plombier vous annonce le montant exact sur place, avant de commencer. Vous acceptez ou non : rien n’est fait sans votre accord.</p><p>Pour les travaux plus importants, un devis écrit et détaillé vous est remis. À la fin, vous recevez une facture détaillée, utile si votre assurance habitation prend en charge le sinistre.</p></div>
+      <figure class="pl-photo span-5 start-8" style="--pl-r: 0.8"><img class="" src="/assets/img/cles.jpg" alt="Des pinces et des clés à molette rangées dans une sacoche de plombier" loading="lazy" data-source="library" data-subject="Des pinces et des clés à molette rangées dans une sacoche de plombier"></figure>
+    </div>
+  </section>
+  <section class="section section--prose" id="s-5" aria-labelledby="s-5-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head prose">
+        <h2 id="s-5-h">Nos conseils pour éviter les bouchons</h2>
+        
+      </div>
+      <ul class="rows span-6 start-7">
+          <li><span class="rows__name">Ne jetez ni graisse de cuisson ni huile dans l’évier</span><p>Laissez-les figer et jetez-les à la poubelle ;</p></li>
+          <li><p>Ne jetez jamais de lingettes dans les WC, même « biodégradables » ;</p></li>
+          <li><p>Installez une grille sur les bondes de douche et de baignoire pour retenir les cheveux ;</p></li>
+          <li><p>Versez régulièrement de l’eau très chaude dans l’évier de cuisine.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section section--prose ground-surface" id="confiance" aria-labelledby="confiance-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="confiance-h">Pourquoi nous faire confiance</h2><p>Les mêmes engagements, quel que soit le plombier de notre équipe qui intervient chez vous.</p></div>
+      <div class="grid">
+        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 16.8 6.1 20l1.3-6.6L2.5 8.9l6.6-.8z"/></svg><h3>10 ans d’expérience</h3><p>Des plombiers de métier qui ont déjà rencontré à peu près toutes les pannes.</p></div>
+        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></svg><h3>Une seule entreprise</h3><p>Pas d’intermédiaire : ce sont nos propres plombiers qui interviennent, avec les mêmes méthodes partout.</p></div>
+        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><h3>Prix annoncé avant travaux</h3><p>Diagnostic d’abord, prix ensuite, intervention seulement avec votre accord.</p></div>
+        <div class="card trust span-3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><h3>Facture pour l’assurance</h3><p>Facture détaillée remise systématiquement, reconnue par les assureurs habitation.</p></div>
+      </div>
     </div>
   </section>
   <section class="section" id="questions" aria-labelledby="questions-h">
     <div class="wrap grid grid--top">
       <div class="span-5 section-head">
-        <h2 id="questions-h">Questions fréquentes sur débouchage de WC et canalisations</h2>
-        <p>Les réponses courtes avant de nous appeler.</p>
+        <h2 id="questions-h">Vos questions fréquentes</h2>
+        <p>Débouchage de canalisation : les réponses courtes avant de nous appeler.</p>
       </div>
       <div class="faq span-6 start-7">
-        <div class="faq__item"><h3>Puis-je utiliser un produit déboucheur ?</h3><p>Mieux vaut éviter : les produits à la soude abîment les joints et les tuyaux en PVC, et ne dissolvent pas un bouchon de lingettes.</p></div>
-        <div class="faq__item"><h3>Que faire si le WC déborde ?</h3><p>Fermez le petit robinet sous le réservoir, ne tirez plus la chasse et épongez le sol.</p></div>
-        <div class="faq__item"><h3>Intervenez-vous le week-end ?</h3><p>Oui, 7 jours sur 7, week-ends compris. Appelez le 07 54 86 49 39.</p></div>
+        <div class="faq__item"><h3>Utilisez-vous des produits chimiques ?</h3><p>Non. Nous débouchons mécaniquement (pompe, furet, démontage du siphon) : c’est plus efficace et cela n’abîme pas vos canalisations, contrairement aux produits corrosifs.</p></div>
+        <div class="faq__item"><h3>Intervenez-vous sur les canalisations extérieures et les regards ?</h3><p>Oui. Nos plombiers interviennent aussi bien sur les canalisations intérieures que sur les regards et les branchements extérieurs.</p></div>
+        <div class="faq__item"><h3>Mon WC est bouché et c’est le seul de la maison, que faire en attendant ?</h3><p>Ne tirez plus la chasse pour éviter un débordement. Coupez si possible l’arrivée d’eau du WC (petit robinet derrière la cuvette) et appelez-nous : un débouchage de WC est généralement rapide.</p></div>
       </div>
     </div>
   </section>
-  <section class="section ground-surface" id="autres" aria-labelledby="autres-h">
-    <div class="wrap grid grid--top fill">
-      <div class="span-5">
-        <div class="section-head"><h2 id="autres-h">Nos autres prestations de plomberie</h2><p>Le même plombier peut traiter plusieurs problèmes lors d’un seul passage.</p></div>
-        <ul class="links-cols" style="columns: 1"><li><a href="/recherche-de-fuite/">Recherche et réparation de fuite</a></li><li><a href="/chauffe-eau/">Chauffe-eau et ballon</a></li><li><a href="/installation-sanitaire/">Robinetterie et sanitaires</a></li><li><a href="/degat-des-eaux/">Dégât des eaux</a></li><li><a href="/renovation-salle-de-bain/">Rénovation de salle de bains</a></li><li><a href="/assainissement/">Assainissement et évacuations</a></li></ul>
-      </div>
-      <figure class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="/assets/img/sdb-bois.jpg" alt="Salle de bains claire avec baignoire encastrée, WC suspendu et lambris en bois" loading="lazy" data-source="library" data-subject="Salle de bains claire avec baignoire encastrée, WC suspendu et lambris en bois"></figure>
+  <section class="section section--prose" id="autres" aria-labelledby="autres-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head"><h2 id="autres-h">Nous pouvons aussi vous aider pour</h2><p>Le même plombier peut traiter plusieurs problèmes lors d’un seul passage.</p></div>
+      <ul class="links-cols span-6 start-7" style="columns: 2 220px"><li><a href="/recherche-de-fuite/">Recherche &amp; réparation de fuite</a></li><li><a href="/chauffe-eau/">Chauffe-eau &amp; ballon</a></li><li><a href="/installation-sanitaire/">Installation sanitaire</a></li><li><a href="/degat-des-eaux/">Dégât des eaux</a></li><li><a href="/renovation-salle-de-bain/">Rénovation de salle de bain</a></li><li><a href="/assainissement/">Assainissement</a></li></ul>
     </div>
   </section>
   <section class="section" id="demande" style="--hm: 2" aria-labelledby="demande-h">
@@ -217,14 +291,14 @@
           <p><a class="link" href="tel:+33754864939">07 54 86 49 39</a></p>
           <address>Rue Canteduc, Nîmes</address>
         </div>
-        <div class="span-3 footer__col"><h3>Prestations</h3><ul><li><a href="/recherche-de-fuite/">Fuites</a></li><li><a href="/debouchage-canalisation/">Débouchage</a></li><li><a href="/chauffe-eau/">Chauffe-eau</a></li><li><a href="/renovation-salle-de-bain/">Salles de bains</a></li><li><a href="/prestations/">Toutes les prestations</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Prestations</h3><ul><li><a href="/recherche-de-fuite/">Fuites</a></li><li><a href="/debouchage-canalisation/">Débouchage</a></li><li><a href="/chauffe-eau/">Chauffe-eau</a></li><li><a href="/degat-des-eaux/">Dégât des eaux</a></li><li><a href="/installation-sanitaire/">Sanitaires</a></li><li><a href="/renovation-salle-de-bain/">Salles de bain</a></li><li><a href="/assainissement/">Assainissement</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Secteurs</h3><ul><li><a href="/zones-intervention/#nimes">Nîmes</a></li><li><a href="/zones-intervention/#ales">Alès</a></li><li><a href="/zones-intervention/#uzes">Uzès</a></li><li><a href="/zones-intervention/#bagnols">Bagnols-sur-Cèze</a></li><li><a href="/zones-intervention/#camargue">Beaucaire</a></li><li><a href="/zones-intervention/#sommieres">Sommières</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>Entreprise</h3><ul><li><a href="/urgence-plombier/">Urgence</a></li><li><a href="/realisations/">Réalisations</a></li><li><a href="/faq/">Questions</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Entreprise</h3><ul><li><a href="/notre-entreprise/">Notre entreprise</a></li><li><a href="/urgence-plombier/">Urgence</a></li><li><a href="/realisations/">Réalisations</a></li><li><a href="/faq/">Questions</a></li><li><a href="/contact/">Contact</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Plombi Express &nbsp; <a href="/mentions-legales/">Mentions légales</a> &nbsp; <a href="/confidentialite/">Confidentialité</a></span>
         <div class="socials"></div>
-        <a class="credits" href="/credits/">Photographies via Unsplash</a>
+        <a class="credits" href="/credits/">Crédits photographiques</a>
       </div>
     </div>
   </div>

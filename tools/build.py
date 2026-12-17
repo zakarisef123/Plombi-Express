@@ -203,6 +203,45 @@ HEAD_CSS = """
     .links-cols li { padding-block: 0; } .links-cols a, .rows a.rows__name { display: flex; align-items: center; min-height: 44px; } }
   @media (min-width: 640px) and (max-width: 1279px) { #services { --h: 2; } }
   @media (max-width: 1279px) { .nav__actions > .nav__link { display: none; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { .nav__links > .nav__item:nth-child(5) { display: none; } }
+  /* sections de contenu (textes repris de Teddy-ets) : hauteur libre */
+  /* site de contenu (structure Teddy-ets) : chaque section prend la hauteur de son contenu, sauf le héros et le moment */
+  main > section:not(.hero):not([data-moment]), footer.closing { height: auto !important; min-height: 0 !important;
+    padding-block: clamp(64px, 8vw, 112px) !important; display: block !important; }
+  main > section:not(.hero):not([data-moment]) > .wrap, footer.closing > .wrap { height: auto !important; }
+  main > section:not(.hero):not([data-moment]) > .wrap > .fill { flex: none; }
+  #services .frame--fill { min-height: 420px; } #services .rows { margin-bottom: 0; }
+  @media (max-width: 1023px) { #services .frame--fill { display: none; } }
+  .prose h2 { margin-bottom: var(--s-4); } .prose p { max-width: 62ch; color: var(--muted); } .prose p + p { margin-top: var(--s-3); }
+  .section--prose .section-head { margin-bottom: var(--s-7); }
+  .rows--steps { counter-reset: st; } .rows--steps > li { counter-increment: st; padding-left: 48px; position: relative; }
+  .rows--steps > li::before { content: counter(st); position: absolute; left: 0; top: var(--s-4); width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--action); color: var(--p-action-ink); font-weight: 600; font-size: 14px; }
+  .rows--steps > li:first-child::before { top: 0; }
+  .cards-grid { row-gap: var(--gut); } .cards-grid .card h3, .trust h3 { font-size: 19px; }
+  .trust .ico { width: 28px; height: 28px; color: var(--action); margin-bottom: var(--s-4); }
+  .chantier { margin: 0; } .chantier img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-lg); display: block; }
+  .chantier figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
+  .ground-inverse .chantier figcaption { color: var(--p-inv-muted); }
+  /* bandeau des assureurs */
+  main > section.band-assur { padding-block: clamp(56px, 7vw, 96px) !important; background: #fff; border-block: 1px solid var(--line); }
+  .assur__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-4) var(--gut); align-items: end; margin-bottom: var(--s-7); }
+  .assur__head p { color: var(--muted); max-width: 56ch; }
+  .assur__rows { display: grid; gap: 12px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .assur__row { overflow: hidden; }
+  .assur__move { display: flex; width: max-content; animation: assur 70s linear infinite; }
+  .assur__row--rev .assur__move { animation-direction: reverse; animation-duration: 78s; }
+  .assur__row:hover .assur__move { animation-play-state: paused; }
+  .assur__logo { flex: none; display: grid; place-items: center; width: 168px; height: 80px; margin-right: 12px; padding: 12px 20px;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .assur__logo img { max-width: 100%; max-height: 48px; width: auto; height: auto; object-fit: contain; }
+  .assur__note { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); }
+  @keyframes assur { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .assur__move { animation: none; flex-wrap: wrap; width: auto; justify-content: center; row-gap: 12px; }
+    .assur__logo[aria-hidden="true"] { display: none; } }
+  @media (max-width: 767px) { .assur__head { grid-template-columns: 1fr; } .assur__logo { width: 132px; height: 64px; } .assur__logo img { max-height: 38px; } }
+  .menu-col a { min-height: 44px; }
 </style>"""
 
 MOMENT_HEAD = """<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -210,7 +249,8 @@ MOMENT_HEAD = """<script>document.documentElement.classList.add('mo-js');setTime
 <link rel="modulepreload" href="/assets/moments/lib.js">
 <link rel="modulepreload" href="/assets/moments/photo-chapters/moment.js">"""
 
-def head(title, desc, path, moment=False):
+def head(title, desc, path, moment=False, ld=None):
+    LAST["ground"] = ""
     return f"""<!doctype html>
 <html lang="fr" data-type="service" data-radius="soft" data-buttons="block" data-motion>
 <head>
@@ -228,17 +268,65 @@ def head(title, desc, path, moment=False):
 <link rel="canonical" href="https://plombi-express-gard.netlify.app{path}">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">{HEAD_CSS}
+{jsonld(path, title, ld)}
 {MOMENT_HEAD if moment else ""}
 </head>
 <body>
 """
 
+ORG = {"@type": "Plumber", "@id": "https://plombi-express-gard.netlify.app/#entreprise", "name": BRAND,
+       "legalName": "SOS RENOV", "telephone": "+33754864939", "url": "https://plombi-express-gard.netlify.app/",
+       "image": "https://plombi-express-gard.netlify.app/share.jpg", "priceRange": "Devis gratuit",
+       "address": {"@type": "PostalAddress", "streetAddress": "22 rue Canteduc", "postalCode": "30000", "addressLocality": "Nîmes", "addressCountry": "FR"},
+       "areaServed": {"@type": "AdministrativeArea", "name": "Gard (30)"},
+       "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}}
+
+def jsonld(path, title, ld):
+    """Données structurées : l'entreprise, le fil d'Ariane, et les questions de la page."""
+    g = [dict(ORG, **{"@context": "https://schema.org"})] if path == "/" else []
+    if ld and ld.get("crumbs"):
+        items = [("Accueil", "/")] + ld["crumbs"]
+        g.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": f"https://plombi-express-gard.netlify.app{u}"} for i, (n, u) in enumerate(items)]})
+    if ld and ld.get("faq"):
+        g.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in ld["faq"]]})
+    if ld and ld.get("service"):
+        g.append({"@context": "https://schema.org", "@type": "Service", "name": ld["service"], "provider": {"@id": ORG["@id"]},
+                  "areaServed": ld.get("area", "Gard (30)")})
+    return "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in g)
+
+def crumbs_html(items):
+    """Fil d'Ariane visible : [(nom, url), ...] sans l'accueil ; le dernier est la page courante."""
+    parts = ['<a href="/">Accueil</a>'] + [f'<a href="{u}">{E(n)}</a>' for n, u in items[:-1]] + [f'<span aria-current="page">{E(items[-1][0])}</span>']
+    return f'<nav class="crumbs" aria-label="Fil d’Ariane">{" › ".join(parts)}</nav>'
+
 NAV_ITEMS = [("/prestations/", "Prestations"), ("/urgence-plombier/", "Urgence"), ("/zones-intervention/", "Zones"),
-             ("/faq/", "Questions")]
+             ("/notre-entreprise/", "Entreprise"), ("/faq/", "Questions")]
+CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+MENU_LINE = {"recherche-de-fuite": "Fuite cachée, compteur qui tourne", "debouchage-canalisation": "WC, évier, douche bouchés",
+             "chauffe-eau": "Plus d’eau chaude, ballon qui fuit", "degat-des-eaux": "Fuite soudaine, plafond qui coule",
+             "installation-sanitaire": "WC, douche, lavabo, robinetterie", "renovation-salle-de-bain": "Salle de bain refaite de A à Z",
+             "assainissement": "Fosse septique, curage, raccordement"}
+
+def menu_prestations():
+    def col(title, slugs):
+        by = {s["slug"]: s for s in SERVICES}
+        links = "".join(f'<a href="/{sl}/">{E(by[sl]["nom"])}<span>{E(MENU_LINE[sl])}</span></a>' for sl in slugs)
+        return f'<div class="menu-col span-4"><p class="t-label">{title}</p>{links}</div>'
+    return (f'<div class="nav__menu"><div class="wrap grid">'
+            + col("Dépannage", ["recherche-de-fuite", "debouchage-canalisation", "chauffe-eau", "degat-des-eaux"])
+            + col("Travaux", ["installation-sanitaire", "renovation-salle-de-bain", "assainissement"])
+            + '<div class="menu-col span-4"><p class="t-label">Plombi Express</p>'
+              '<a href="/urgence-plombier/">Urgence plomberie<span>Les gestes en attendant le plombier</span></a>'
+              '<a href="/realisations/">Nos chantiers<span>Avant / après dans le Gard</span></a>'
+              '<a href="/prestations/">Toutes les prestations<span>Les sept métiers en une page</span></a></div>'
+            + '</div></div>')
 
 def nav(current=None):
     items = "\n".join(
-        f'      <div class="nav__item"><a class="nav__link" href="{h}"{" aria-current=\"page\"" if h == current else ""}>{w}</a></div>'
+        f'      <div class="nav__item"><a class="nav__link" href="{h}"{" aria-current=\"page\"" if h == current else ""}>{w}{CHEV if h == "/prestations/" else ""}</a>{menu_prestations() if h == "/prestations/" else ""}</div>'
         for h, w in NAV_ITEMS)
     return f"""<header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -259,7 +347,7 @@ def nav(current=None):
 """
 
 def footer(close_h, close_line, photo="sdb-vasque"):
-    serv = "".join(f'<li><a href="/{sl}/">{n}</a></li>' for sl, n in [("recherche-de-fuite", "Fuites"), ("debouchage-canalisation", "Débouchage"), ("chauffe-eau", "Chauffe-eau"), ("renovation-salle-de-bain", "Salles de bains"), ("prestations", "Toutes les prestations")])
+    serv = "".join(f'<li><a href="/{sl}/">{n}</a></li>' for sl, n in [("recherche-de-fuite", "Fuites"), ("debouchage-canalisation", "Débouchage"), ("chauffe-eau", "Chauffe-eau"), ("degat-des-eaux", "Dégât des eaux"), ("installation-sanitaire", "Sanitaires"), ("renovation-salle-de-bain", "Salles de bain"), ("assainissement", "Assainissement")])
     sect = "".join(f'<li><a href="/zones-intervention/#{s["id"]}">{E(s["court"])}</a></li>' for s in SECTEURS)
     return f"""<footer class="footer closing" id="contact" style="--hm: 2" aria-labelledby="close-h">
   <div class="wrap">
@@ -280,12 +368,12 @@ def footer(close_h, close_line, photo="sdb-vasque"):
         </div>
         <div class="span-3 footer__col"><h3>Prestations</h3><ul>{serv}</ul></div>
         <div class="span-3 footer__col"><h3>Secteurs</h3><ul>{sect}</ul></div>
-        <div class="span-3 footer__col"><h3>Entreprise</h3><ul><li><a href="/urgence-plombier/">Urgence</a></li><li><a href="/realisations/">Réalisations</a></li><li><a href="/faq/">Questions</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Entreprise</h3><ul><li><a href="/notre-entreprise/">Notre entreprise</a></li><li><a href="/urgence-plombier/">Urgence</a></li><li><a href="/realisations/">Réalisations</a></li><li><a href="/faq/">Questions</a></li><li><a href="/contact/">Contact</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; {YEAR} {BRAND} &nbsp; <a href="/mentions-legales/">Mentions légales</a> &nbsp; <a href="/confidentialite/">Confidentialité</a></span>
         <div class="socials"></div>
-        <a class="credits" href="/credits/">Photographies via Unsplash</a>
+        <a class="credits" href="/credits/">Crédits photographiques</a>
       </div>
     </div>
   </div>
@@ -345,16 +433,16 @@ def services_section(where="", photo="cles", h2="Prestations de plomberie"):
   </section>
 """
 
-def realisations_section(h2="Salles de bains rénovées dans le Gard"):
-    figs = "\n".join(f'        <figure class="frame frame--photo frame--fill span-4">{img(k)}</figure>'
-                     for k in ("sdb-sombre", "sdb-grise", "sdb-bois"))
-    return f"""  <section class="section ground-inverse" id="realisations" style="--hm: 2" aria-labelledby="realisations-h">
+def realisations_section(h2="Nos chantiers en images", ks=(0, 1, 2), line="Avant / après : quelques interventions réalisées par nos plombiers dans le Gard."):
+    figs = "\n".join(f'        <figure class="chantier span-{12 // min(3, len(ks))}"><img src="/assets/img/chantiers/{CHANTIERS[k][0]}" alt="{E(CHANTIERS[k][1])}" loading="lazy"><figcaption>{E(CHANTIERS[k][1])}</figcaption></figure>'
+                     for k in ks)
+    return f"""  <section class="section section--prose ground-inverse" id="realisations" aria-labelledby="realisations-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="realisations-h">{E(h2)}</h2>
-        <p>Nous reprenons toute la plomberie : arrivées d’eau, évacuations, receveur, WC suspendu et robinetterie.</p>
+      <div class="section-head section-head--split">
+        <div><h2 id="realisations-h">{E(h2)}</h2><p>{E(line)}</p></div>
+        <a class="btn btn--secondary" href="/realisations/">Voir tous nos chantiers</a>
       </div>
-      <div class="grid fill">
+      <div class="grid cards-grid">
 {figs}
       </div>
     </div>
@@ -362,18 +450,16 @@ def realisations_section(h2="Salles de bains rénovées dans le Gard"):
 """
 
 def chapters_section():
-    ch = [("fuite", "Vous décrivez la panne", "Par le formulaire, avec une photo si possible. Nous rappelons pour fixer l’heure de passage."),
-          ("tuyaux", "Diagnostic sur place", "Le plombier trouve l’origine de la fuite ou du bouchon, puis vous explique ce qu’il faut changer."),
-          ("devis", "Devis écrit avant travaux", "Le devis est gratuit et le prix annoncé avant de commencer : vous décidez, puis nous signons."),
-          ("robinet", "Réparation et remise en eau", "Raccords, essai d’étanchéité, puis nettoyage. Vous vérifiez avec nous avant la facture.")]
+    src = tp("home", "Du premier appel")
+    ch = list(zip(("devis", "tuyaux", "fuite", "robinet"), src["h3"]))
     items = "\n".join(f"""        <li class="mo-ph__ch">
           <figure class="mo-ph__pic">{img(k, cls="", lazy=False)}</figure>
           <h3>{E(t)}</h3>
           <p>{E(p)}</p>
-        </li>""" for k, t, p in ch)
+        </li>""" for k, (t, p) in ch)
     return f"""  <section class="section" id="intervention" data-moment="photo-chapters" aria-labelledby="intervention-h">
     <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="intervention-h">Déroulé d’une intervention de plomberie</h2><p>Quatre étapes, de votre message à la remise en eau.</p></div>
+      <div class="mo-ph__head"><h2 id="intervention-h">{E(src["h2"])}</h2><p>{E(src["p"][0])}</p></div>
       <ol class="mo-ph__list">
 {items}
       </ol>
@@ -436,18 +522,38 @@ def form_section(commune="", photo="sdb-blanche", h2="Demande d’intervention")
 """
 
 def zones_teaser():
-    links = "".join(f'<li><a href="/zones-intervention/#{s["id"]}">{E(s["nom"])}</a></li>' for s in SECTEURS)
-    return f"""  <section class="section ground-surface" id="zones" style="--hm: 2" aria-labelledby="zones-h">
-    <div class="wrap grid grid--top fill">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="zones-h">Plomberie dans les 350 communes du Gard</h2>
-          <p>Six secteurs, de la Camargue gardoise aux Cévennes. Chaque commune a sa page.</p>
-        </div>
-        <ul class="links-cols" style="columns: 1">{links}</ul>
-        <p style="margin-top: var(--s-5)"><a class="link" href="/zones-intervention/">Voir toutes les communes</a></p>
+    src = tp("home", "Plombier à Nîmes")
+    cards = "\n".join(f'        <a class="card zone-card span-4" href="/zones-intervention/#{s["id"]}"><h3>{E(t)}</h3><p>{E(p)}</p></a>'
+                      for s, (t, p) in zip(SECTEURS, src["h3"]))
+    return f"""  <section class="section section--prose ground-surface" id="zones" aria-labelledby="zones-h">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div><h2 id="zones-h">Plombier dans les 350 communes du Gard</h2><p>{E(src["p"][0])}</p></div>
+        <a class="btn btn--secondary" href="/zones-intervention/">Trouver ma commune</a>
       </div>
-      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.25">{img("sdb-bois", cls="")}</figure>
+      <div class="grid cards-grid">
+{cards}
+      </div>
+    </div>
+  </section>
+"""
+
+def entreprise_teaser():
+    src = tp("home", "Une entreprise de plomberie")
+    rows = "\n".join("          " + li_row(t) for t in src["li"])
+    return f"""  <section class="section section--prose" id="entreprise" aria-labelledby="entreprise-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 prose">
+        <h2 id="entreprise-h">{E(src["h2"])}</h2>
+        {"".join(f"<p>{E(p)}</p>" for p in src["p"])}
+        <p><a class="link" href="/notre-entreprise/">Découvrir notre entreprise</a></p>
+      </div>
+      <div class="span-5 start-8">
+        <h3 class="t-label" style="margin-bottom: var(--s-4)">Nos engagements</h3>
+        <ul class="rows">
+{rows}
+        </ul>
+      </div>
     </div>
   </section>
 """
@@ -458,159 +564,406 @@ def write(path, content):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(content, encoding="utf-8")
 
+# ---------------------------------------------------------------- contenu Teddy-ets (même entreprise : SOS RENOV)
+def _typo(x):
+    """Apostrophes typographiques dans les textes repris."""
+    if isinstance(x, str): return x.replace("'", "’")
+    if isinstance(x, list): return [_typo(v) for v in x]
+    if isinstance(x, dict): return {k: _typo(v) for k, v in x.items()}
+    return x
+TS = _typo(json.load(open(ROOT / "data/services-teddy.json")))
+TP = _typo(json.load(open(ROOT / "data/pages-teddy.json")))
+LAST = {"ground": ""}
+LINKS = {"notre page dégât des eaux": "/degat-des-eaux/", "comment fonctionne notre entreprise": "/notre-entreprise/",
+         "toutes nos prestations": "/prestations/", "voyez toutes nos prestations": "/prestations/"}
+def P(t):
+    h = E(t)
+    for k, u in LINKS.items():
+        if k in h: h = h.replace(k, f'<a class="link" href="{u}">{k}</a>', 1)
+    return h
+def tp(page, h2start):
+    return next(s for s in TP[page] if s["h2"].startswith(h2start))
+
+# noms et lignes de la page d'accueil de Teddy
+for s, (nom, ligne) in zip(SERVICES, tp("home", "Nos interventions")["h3"]):
+    s["nom"], s["ligne"] = nom, ligne
+    s["h1"], s["lead"] = TS[s["slug"]]["h1"], TS[s["slug"]]["lead"]
+
+CHANTIERS = [
+    ("douche-italienne-avant-apres.jpg", "Douche à l’italienne : avant / après"),
+    ("salle-de-bain-renovation-complete.jpg", "Salle de bain rénovée de A à Z : avant / après"),
+    ("wc-avant-apres.jpg", "WC et lave-mains : avant / après"),
+    ("chauffe-eau-avant-apres.jpg", "Remplacement d’un chauffe-eau : avant / après"),
+    ("douche-panneaux-avant-apres.jpg", "Douche modernisée : avant / après"),
+    ("salle-de-bain-double-vasque.jpg", "Salle de bain avec double vasque"),
+]
+CHANTIERS_PAR_SERVICE = {"chauffe-eau": [3], "installation-sanitaire": [2, 4], "renovation-salle-de-bain": [0, 1, 5]}
+
+ASSUREURS = [
+    [("euro-assurance", "Euro Assurance"), ("mgen", "MGEN"), ("allianz", "Allianz"), ("sogessur", "Sogessur"), ("assu-2000", "Assu 2000"),
+     ("april", "April"), ("hiscox-assurances", "Hiscox Assurances"), ("lolivier-assurance", "L’olivier Assurance"), ("acheel", "Acheel"),
+     ("lovys", "Lovys"), ("luko", "Luko"), ("leocare", "Leocare"), ("amaguiz", "Amaguiz"), ("direct-assurance", "Direct Assurance"), ("gan-assurances", "Gan Assurances")],
+    [("macsf", "MACSF"), ("la-mae", "La MAE"), ("thelem-assurances", "Thélem assurances"), ("ag2r-la-mondiale", "AG2R La Mondiale"), ("swiss-life", "Swiss Life"),
+     ("abeille-assurances", "Abeille Assurances"), ("covea", "Covéa"), ("banque-populaire", "Banque Populaire"), ("caisse-epargne", "Caisse d’Épargne"),
+     ("la-banque-postale-assurances", "La Banque Postale Assurances"), ("cic-assurances", "CIC Assurances"), ("credit-mutuel", "Crédit Mutuel"),
+     ("lcl", "LCL"), ("societe-generale-assurances", "Société Générale Assurances"), ("bnp-paribas", "BNP Paribas")],
+]
+
+def assurances_band():
+    """Bandeau des assureurs : deux rangées de logos qui défilent en sens contraire (arrêt au survol, figées si mouvement réduit)."""
+    def row(items, rev):
+        logos = "".join(f'<span class="assur__logo"{" aria-hidden=\"true\"" if dup else ""}><img src="/assets/img/assurances/{f}.png" alt="{"" if dup else E(n)}" loading="lazy" width="156" height="56"></span>'
+                        for dup in (False, True) for f, n in items)
+        return f'<div class="assur__row{" assur__row--rev" if rev else ""}"><div class="assur__move">{logos}</div></div>'
+    intro = tp("home", "Une facture reconnue")["p"]
+    return f"""  <section class="band-assur" id="assurances" aria-labelledby="assurances-h">
+    <div class="wrap"><div class="assur__head">
+      <h2 id="assurances-h">Une facture reconnue par votre assureur</h2>
+      <p>{E(intro[0])}</p>
+    </div></div>
+    <div class="assur__rows">
+      {row(ASSUREURS[0], False)}
+      {row(ASSUREURS[1], True)}
+    </div>
+    <div class="wrap"><p class="assur__note">{E(intro[1])}</p></div>
+  </section>
+"""
+
+ICONS = {
+    "exp": '<path d="M12 2l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 16.8 6.1 20l1.3-6.6L2.5 8.9l6.6-.8z"/>',
+    "une": '<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/>',
+    "prix": '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+    "facture": '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+}
+def icon(k):
+    return f'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[k]}</svg>'
+
+def confiance_section(sid="confiance", ground=None, h2="Pourquoi nous faire confiance"):
+    if ground is None:
+        ground = "" if LAST["ground"] == "ground-surface" else "ground-surface"
+    LAST["ground"] = ""
+    src = tp("entreprise", "Pourquoi nous faire confiance")
+    cards = "\n".join(f'        <div class="card trust span-3">{icon(k)}<h3>{E(t)}</h3><p>{E(p)}</p></div>'
+                      for k, (t, p) in zip(("exp", "une", "prix", "facture"), src["h3"]))
+    return f"""  <section class="section section--prose {ground}" id="{sid}" aria-labelledby="{sid}-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="{sid}-h">{E(h2)}</h2><p>{E(src["p"][0])}</p></div>
+      <div class="grid">
+{cards}
+      </div>
+    </div>
+  </section>
+"""
+
+def li_row(t):
+    if " : " in t:
+        a, b = t.split(" : ", 1)
+        if len(a) < 70:
+            return f'<li><span class="rows__name">{E(a[0].upper() + a[1:])}</span><p>{E(b[0].upper() + b[1:])}</p></li>'
+    if ". " in t[:80] and t.index(". ") < 70:
+        a, b = t.split(". ", 1)
+        return f'<li><span class="rows__name">{E(a)}</span><p>{E(b)}</p></li>'
+    return f'<li><p>{E(t[0].upper() + t[1:])}</p></li>'
+
+SKIP = ("Pourquoi nous faire confiance", "Même en urgence", "Vos questions", "Questions fréquentes", "Nous pouvons aussi", "Une fuite, une panne",
+        "Une facture reconnue", "Une urgence plomberie", "Vous avez une autre question")
+CTA_LINES = ("Un seul numéro pour Nîmes", "7j/7 · Devis", "Voir tous nos chantiers", "Découvrez aussi", "Appelez-nous : conseils immédiats")
+
+def prose_sections(secs, photos, prefix):
+    """Sections de contenu reprises de Teddy : liste à droite, texte seul en deux colonnes, cartes h3, photos de chantiers."""
+    secs = [s for s in secs if not s["h2"].startswith(SKIP)]
+    out, i, n, ph = [], 0, 0, 0
+    while i < len(secs):
+        s = secs[i]
+        ground = " ground-surface" if n % 2 else ""
+        sid = f"{prefix}-{n + 1}"
+        ps = [p for p in s["p"] if not p.startswith(CTA_LINES)]
+        if s.get("h3"):
+            body_ps = [p for p in ps if p not in [b for _, b in s["h3"]] and not p.startswith("En attendant")]
+            extra = [p[len("En attendant"):] for p in ps if p.startswith("En attendant")]
+            cards = "\n".join(f'        <div class="card span-{4 if len(s["h3"]) % 3 == 0 else 3}"><h3>{E(t)}</h3><p>{E(p)}</p>'
+                              + (f'<p class="t-small muted"><strong>En attendant :</strong> {E(extra[k])}</p>' if k < len(extra) else "") + '</div>'
+                              for k, (t, p) in enumerate(s["h3"]))
+            out.append(f"""  <section class="section section--prose{ground}" id="{sid}" aria-labelledby="{sid}-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="{sid}-h">{E(s["h2"])}</h2>{"".join(f"<p>{E(p)}</p>" for p in body_ps[:1])}</div>
+      <div class="grid cards-grid">
+{cards}
+      </div>
+    </div>
+  </section>
+""")
+        elif "chantiers" in s["h2"].lower():
+            figs = "".join(f'<figure class="chantier span-{12 // max(2, len(photos.get("chantiers", [])))}"><img src="/assets/img/chantiers/{CHANTIERS[k][0]}" alt="{E(CHANTIERS[k][1])}" loading="lazy"><figcaption>{E(CHANTIERS[k][1])}</figcaption></figure>'
+                           for k in photos.get("chantiers", []))
+            out.append(f"""  <section class="section section--prose{ground}" id="{sid}" aria-labelledby="{sid}-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="{sid}-h">{E(s["h2"])}</h2><p>Des interventions de ce type réalisées par nos plombiers. <a class="link" href="/realisations/">Voir tous nos chantiers</a></p></div>
+      <div class="grid">{figs}</div>
+    </div>
+  </section>
+""")
+        elif s["li"]:
+            tag = "ol" if s["h2"].startswith(("Comment", "Le déroulé")) or "déroule" in s["h2"] else "ul"
+            rows = "\n".join("          " + li_row(t) for t in s["li"])
+            out.append(f"""  <section class="section section--prose{ground}" id="{sid}" aria-labelledby="{sid}-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head prose">
+        <h2 id="{sid}-h">{E(s["h2"])}</h2>
+        {"".join(f"<p>{P(p)}</p>" for p in ps)}
+      </div>
+      <{tag} class="rows{" rows--steps" if tag == "ol" else ""} span-6 start-7">
+{rows}
+      </{tag}>
+    </div>
+  </section>
+""")
+        else:
+            nxt = secs[i + 1] if i + 1 < len(secs) else None
+            if nxt and not (nxt["li"] or nxt.get("h3") or "chantiers" in nxt["h2"].lower()):
+                ps2 = [p for p in nxt["p"] if not p.startswith(CTA_LINES)]
+                out.append(f"""  <section class="section section--prose{ground}" id="{sid}" aria-labelledby="{sid}-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 prose"><h2 id="{sid}-h">{E(s["h2"])}</h2>{"".join(f"<p>{P(p)}</p>" for p in ps)}</div>
+      <div class="span-6 prose"><h2>{E(nxt["h2"])}</h2>{"".join(f"<p>{P(p)}</p>" for p in ps2)}</div>
+    </div>
+  </section>
+""")
+                i += 1
+            else:
+                k = photos["cycle"][ph % len(photos["cycle"])]; ph += 1
+                out.append(f"""  <section class="section section--prose{ground}" id="{sid}" aria-labelledby="{sid}-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 prose"><h2 id="{sid}-h">{E(s["h2"])}</h2>{"".join(f"<p>{P(p)}</p>" for p in ps)}</div>
+      <figure class="pl-photo span-5 start-8" style="--pl-r: 0.8">{img(k, cls="")}</figure>
+    </div>
+  </section>
+""")
+        LAST["ground"] = ground.strip()
+        i += 1; n += 1
+    return "".join(out)
+
+def faq_of(secs):
+    return [tuple(q) for s in secs for q in s["faq"]]
+
 # ---------------------------------------------------------------- pages
 CLOSE = ("Une fuite ou un WC bouché ?", f"Devis gratuit, prix annoncé avant travaux. Plombiers joignables {HOURS} au {PHONE}.")
 
+HOME_FAQ = [tuple(q) for q in tp("home", "Avant d")["faq"]]
+SVC_PHOTOS = {"recherche-de-fuite": ["fuite", "tuyaux", "devis"], "debouchage-canalisation": ["hero", "tuyaux", "cles"],
+              "chauffe-eau": ["robinet", "devis", "tuyaux"], "installation-sanitaire": ["sdb-vasque", "robinet", "cles"],
+              "degat-des-eaux": ["fuite", "devis", "tuyaux"], "renovation-salle-de-bain": ["sdb-grise", "sdb-bois", "devis"],
+              "assainissement": ["tuyaux", "cles", "devis"]}
+
 def page_home():
-    body = (head(f"{BRAND} : plombier dépanneur dans le Gard",
-                 "Fuites, WC bouchés, chauffe-eau et salles de bains dans les 350 communes du Gard, avec un devis écrit signé avant chaque intervention.",
-                 "/", moment=True)
+    body = (head(f"{BRAND} : plombier à Nîmes et dans tout le Gard, 7j/7",
+                 "Plombier à Nîmes et dans les 350 communes du Gard : fuite, débouchage, chauffe-eau, dégât des eaux, salle de bain, assainissement. Prix annoncé avant travaux, facture pour l’assurance.",
+                 "/", moment=True, ld={"faq": HOME_FAQ})
             + nav() + '<main id="top">\n'
-            + hero("Dépannage de plomberie dans le Gard",
-                   "Fuite, WC bouché ou chauffe-eau en panne, de Nîmes à Alès : nous rappelons, venons avec les pièces courantes et remettons un devis écrit avant de commencer.",
+            + hero("Plombier à Nîmes et dans tout le Gard, 7 jours sur 7",
+                   "Fuite d’eau, canalisation bouchée, chauffe-eau en panne : un seul numéro, et c’est le plombier de notre équipe le plus proche de chez vous qui intervient. Prix annoncé avant travaux.",
                    "hero", "Devis gratuit, prix annoncé avant travaux")
-            + services_section() + realisations_section() + chapters_section()
-            + faq_section(FAQ_GEN) + zones_teaser() + form_section()
+            + assurances_band()
+            + services_section(h2="Nos interventions de plomberie dans le Gard")
+            + confiance_section()
+            + chapters_section()
+            + entreprise_teaser()
+            + realisations_section()
+            + zones_teaser()
+            + faq_section(HOME_FAQ, h2="Avant d’appeler", line="Les questions qu’on nous pose le plus souvent.")
+            + form_section()
             + "</main>\n" + footer(*CLOSE))
     write("/", body)
 
 def page_service(s):
+    t = TS[s["slug"]]
     others = [o for o in SERVICES if o is not s]
-    rows = "\n".join(f'          <li><span class="rows__name">{E(t)}</span><p>{E(p)}</p></li>' for t, p in s["signes"])
     links = "".join(f'<li><a href="/{o["slug"]}/">{E(o["nom"])}</a></li>' for o in others)
-    signes_title = "Gestes à faire tout de suite" if s["slug"] == "degat-des-eaux" else "Les signes à surveiller"
-    signes = f"""  <section class="section" id="signes" aria-labelledby="signes-h">
-    <div class="wrap grid grid--top fill">
-      <div class="span-5">
-        <div class="section-head"><h2 id="signes-h">{signes_title}</h2><p>{E(s["ligne"])}</p></div>
-        <ul class="rows">
-{rows}
-        </ul>
-      </div>
-      <div class="frame frame--photo frame--fill span-6 start-7">{img("devis" if s["photo"] != "devis" else "cles")}</div>
+    autres = f"""  <section class="section section--prose" id="autres" aria-labelledby="autres-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head"><h2 id="autres-h">Nous pouvons aussi vous aider pour</h2><p>Le même plombier peut traiter plusieurs problèmes lors d’un seul passage.</p></div>
+      <ul class="links-cols span-6 start-7" style="columns: 2 220px">{links}</ul>
     </div>
   </section>
 """
-    autres = f"""  <section class="section ground-surface" id="autres" aria-labelledby="autres-h">
-    <div class="wrap grid grid--top fill">
-      <div class="span-5">
-        <div class="section-head"><h2 id="autres-h">Nos autres prestations de plomberie</h2><p>Le même plombier peut traiter plusieurs problèmes lors d’un seul passage.</p></div>
-        <ul class="links-cols" style="columns: 1">{links}</ul>
-      </div>
-      <figure class="frame frame--photo frame--fill span-6 start-7">{img("sdb-bois")}</figure>
-    </div>
-  </section>
-"""
-    crumbs = f'<p class="crumbs"><a href="/">Accueil</a> › <a href="/prestations/">Prestations</a></p>'
-    body = (head(f"{s['h1']} | {BRAND}", s["lead"], f"/{s['slug']}/", moment=True) + nav("/prestations/") + '<main id="top">\n'
-            + hero(s["h1"], s["lead"], s["photo"], "Devis gratuit, prix annoncé avant travaux", crumbs)
-            + signes + chapters_section()
-            + faq_section(s["faq"] + FAQ_GEN[3:4], h2=f"Questions fréquentes sur {s['nom'][0].lower() + s['nom'][1:]}", line="Les réponses courtes avant de nous appeler.")
+    faq = faq_of(t["sections"])
+    crumbs = [("Prestations", "/prestations/"), (s["nom"], f"/{s['slug']}/")]
+    photos = {"cycle": [k for k in SVC_PHOTOS[s["slug"]] if k != s["photo"]], "chantiers": CHANTIERS_PAR_SERVICE.get(s["slug"], [])}
+    body = (head(f"{s['nom']} à Nîmes et dans le Gard | {BRAND}", t["lead"], f"/{s['slug']}/", moment=False,
+                 ld={"crumbs": crumbs, "faq": faq, "service": s["nom"]})
+            + nav("/prestations/") + '<main id="top">\n'
+            + hero(t["h1"], t["lead"], s["photo"], "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs))
+            + assurances_band()
+            + prose_sections(t["sections"], photos, "s")
+            + confiance_section()
+            + faq_section(faq, h2="Vos questions fréquentes", line=f"{s['nom']} : les réponses courtes avant de nous appeler.")
             + autres + form_section()
             + "</main>\n" + footer(*CLOSE))
     write(f"/{s['slug']}/", body)
 
 def page_prestations():
-    body = (head(f"Prestations de plomberie dans le Gard | {BRAND}",
-                 "Fuites, débouchage, chauffe-eau, sanitaires, dégât des eaux, salles de bains et assainissement dans tout le Gard.",
-                 "/prestations/", moment=True) + nav("/prestations/") + '<main id="top">\n'
+    crumbs = [("Prestations", "/prestations/")]
+    body = (head(f"Prestations de plomberie à Nîmes et dans le Gard | {BRAND}",
+                 "Recherche de fuite, débouchage, chauffe-eau, installation sanitaire, dégât des eaux, rénovation de salle de bain et assainissement dans tout le Gard.",
+                 "/prestations/", moment=True, ld={"crumbs": crumbs}) + nav("/prestations/") + '<main id="top">\n'
             + hero("Prestations de plomberie dans le Gard",
-                   "Sept métiers de la plomberie, du dépannage urgent à la salle de bains refaite. Chaque prestation a sa page avec les signes à surveiller et les questions fréquentes.",
-                   "cles", "Devis gratuit, prix annoncé avant travaux", second=("Voir les zones", "/zones-intervention/"))
-            + services_section(photo="robinet") + chapters_section() + form_section()
+                   "Sept métiers de la plomberie, du dépannage urgent à la salle de bain refaite. Chaque prestation a sa page : les signes à surveiller, comment intervient le plombier, le prix et l’assurance.",
+                   "cles", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), second=("Voir les zones", "/zones-intervention/"))
+            + assurances_band()
+            + services_section(photo="robinet", h2="Nos sept prestations") + confiance_section() + chapters_section() + form_section()
             + "</main>\n" + footer(*CLOSE))
     write("/prestations/", body)
 
 def page_urgence():
-    gestes = [("Fermez l’arrivée d’eau", "Robinet d’arrêt général, près du compteur ou sous l’évier."),
-              ("Coupez le courant", "Si l’eau approche des prises, du tableau ou du chauffe-eau."),
-              ("Épongez et protégez", "Montez les meubles et les objets posés au sol."),
-              ("Prenez des photos", "Pour votre déclaration à l’assurance."),
-              ("Décrivez la panne", "Avec le formulaire : nous rappelons pour fixer l’heure.")]
-    rows = "\n".join(f'          <li><span class="rows__name">{E(t)}</span><p>{E(p)}</p></li>' for t, p in gestes)
-    sec = f"""  <section class="section" id="gestes" aria-labelledby="gestes-h">
-    <div class="wrap grid grid--top fill">
-      <div class="span-5">
-        <div class="section-head"><h2 id="gestes-h">Cinq gestes en cas de fuite</h2><p>À faire avant notre arrivée pour limiter les dégâts.</p></div>
-        <ul class="rows">
-{rows}
-        </ul>
-      </div>
-      <div class="frame frame--photo frame--fill span-6 start-7">{img("fuite")}</div>
-    </div>
-  </section>
-"""
-    body = (head(f"Plombier en urgence dans le Gard | {BRAND}",
-                 "Fuite d’eau, canalisation éclatée ou WC qui déborde dans le Gard : les gestes à faire et la demande d’intervention.",
-                 "/urgence-plombier/", moment=True) + nav("/urgence-plombier/") + '<main id="top">\n'
-            + hero("Plombier en urgence dans le Gard",
-                   "Une fuite qui ne s’arrête pas, une canalisation éclatée, un WC qui déborde : coupez l’eau, puis décrivez la panne. Nous rappelons pour fixer l’heure de passage.",
-                   "hero", "Devis gratuit, prix annoncé avant travaux")
-            + sec + chapters_section() + faq_section(FAQ_GEN) + form_section()
-            + "</main>\n" + footer(*CLOSE))
+    secs = TP["urgence"]
+    faq = faq_of(secs)
+    crumbs = [("Urgence plomberie", "/urgence-plombier/")]
+    body = (head(f"Plombier en urgence à Nîmes et dans le Gard, 7j/7 | {BRAND}",
+                 "Fuite, canalisation éclatée, WC qui déborde, dégât des eaux : les gestes à faire tout de suite et un plombier de votre secteur, 7 jours sur 7 dans le Gard.",
+                 "/urgence-plombier/", moment=False, ld={"crumbs": crumbs, "faq": faq}) + nav("/urgence-plombier/") + '<main id="top">\n'
+            + hero("Plombier en urgence dans le Gard, 7 jours sur 7",
+                   "Une fuite qui ne s’arrête pas, une canalisation éclatée, un WC qui déborde : coupez l’eau, puis appelez. Nous vous guidons au téléphone et envoyons le plombier le plus proche.",
+                   "fuite", "Prix annoncé, même en urgence", crumbs_html(crumbs))
+            + prose_sections(secs, {"cycle": ["fuite", "tuyaux"]}, "u")
+            + confiance_section(h2="Même en urgence, vous êtes protégé")
+            + assurances_band()
+            + faq_section(faq, h2="Questions fréquentes sur les urgences", line="Délai, prix le week-end, robinet d’arrêt, assurance.")
+            + form_section()
+            + "</main>\n" + footer("Une urgence plomberie ?", f"Conseils immédiats au {PHONE}, puis le plombier le plus proche, partout dans le Gard."))
     write("/urgence-plombier/", body)
+
+def page_entreprise():
+    secs = TP["entreprise"]
+    faq = faq_of(secs)
+    crumbs = [("Notre entreprise", "/notre-entreprise/")]
+    body = (head(f"Notre entreprise de plomberie à Nîmes et dans le Gard | {BRAND}",
+                 "Plombi Express (SOS RENOV) : une seule entreprise de plomberie à Nîmes, ses propres plombiers dans tout le Gard, 10 ans d’expérience, prix annoncé avant travaux.",
+                 "/notre-entreprise/", ld={"crumbs": crumbs, "faq": faq}) + nav("/notre-entreprise/") + '<main id="top">\n'
+            + hero("Une entreprise de plomberie à Nîmes et dans tout le Gard",
+                   "Un seul numéro, et c’est le plombier de notre équipe le plus proche de chez vous qui intervient. 10 ans d’expérience, une entreprise assurée, les mêmes engagements partout dans le Gard.",
+                   "cles", "Une seule entreprise, sans sous-traitant", crumbs_html(crumbs))
+            + prose_sections(secs, {"cycle": ["devis", "tuyaux", "cles"]}, "e")
+            + confiance_section()
+            + assurances_band()
+            + faq_section(faq, h2="Vos questions sur l’entreprise", line="Qui intervient, sous-traitance, assurance, suivi.")
+            + form_section()
+            + "</main>\n" + footer(*CLOSE))
+    write("/notre-entreprise/", body)
+
+def page_faq():
+    secs = [x for x in TP["faq"] if x["faq"]]
+    allq = faq_of(secs)
+    crumbs = [("Questions fréquentes", "/faq/")]
+    parts = "".join(faq_section([tuple(q) for q in x["faq"]], h2=x["h2"], line=line, sid=f"q-{i + 1}")
+                    for i, (x, line) in enumerate(zip(secs, ["Combien, quand, et comment le prix est annoncé.", "Délais, gestes d’urgence, travaux sans casse.",
+                                                             "Qui intervient chez vous, et qui rappeler ensuite.", "Facture, prise en charge et responsabilités.",
+                                                             "Chauffe-eau, débouchage, matériel fourni."])))
+    body = (head(f"Questions fréquentes sur le plombier et le dépannage | {BRAND}",
+                 "Prix, devis, urgences, assurance et dégât des eaux, chauffe-eau, débouchage : les réponses de nos plombiers du Gard.",
+                 "/faq/", ld={"crumbs": crumbs, "faq": allq}) + nav("/faq/") + '<main id="top">\n'
+            + hero("Questions fréquentes sur la plomberie",
+                   "Prix et devis, urgences, assurance, chauffe-eau, débouchage : les réponses de nos plombiers. Une autre question ? Un conseil au téléphone est gratuit, 7 jours sur 7.",
+                   "robinet", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs))
+            + parts + confiance_section() + form_section()
+            + "</main>\n" + footer(*CLOSE))
+    write("/faq/", body)
+
+def page_realisations():
+    crumbs = [("Réalisations", "/realisations/")]
+    body = (head(f"Nos chantiers de plomberie dans le Gard : avant / après | {BRAND}",
+                 "Douches à l’italienne, salles de bain rénovées, WC, chauffe-eau : des chantiers réalisés par nos plombiers dans le Gard.",
+                 "/realisations/", ld={"crumbs": crumbs}) + nav() + '<main id="top">\n'
+            + hero("Nos chantiers de plomberie dans le Gard",
+                   "Salles de bain rénovées de A à Z, douches à l’italienne, WC et lave-mains, chauffe-eau remplacés : avant / après, des interventions réalisées par nos plombiers.",
+                   "sdb-grise", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs))
+            + realisations_section(h2="Avant / après", ks=(0, 1, 2, 3, 4, 5), line="Six chantiers réalisés par nos plombiers.").replace(
+                '<a class="btn btn--secondary" href="/realisations/">Voir tous nos chantiers</a>', f'<a class="btn btn--secondary" href="{MAIN_HREF}">Demander un devis</a>')
+            + assurances_band() + form_section()
+            + "</main>\n" + footer(*CLOSE))
+    write("/realisations/", body)
 
 def page_zones():
     secs = []
-    for s in SECTEURS:
-        cs = sorted((c for c in COMMUNES if c["secteur"] is s), key=lambda c: c["nom"])
+    desc = dict(zip([x["id"] for x in SECTEURS], [p for _, p in tp("home", "Plombier à Nîmes")["h3"]]))
+    for i, sct in enumerate(SECTEURS):
+        cs = sorted((c for c in COMMUNES if c["secteur"] is sct), key=lambda c: c["nom"])
         links = "".join(f'<li><a href="/plombier/{c["slug"]}/">{E(c["nom"])}</a></li>' for c in cs)
-        secs.append(f"""  <section class="section section--auto" id="{s['id']}" aria-labelledby="{s['id']}-h">
+        secs.append(f"""  <section class="section section--prose{" ground-surface" if i % 2 else ""} zone-sect" id="{sct['id']}" aria-labelledby="{sct['id']}-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="{s['id']}-h">Plombier secteur {E(s['nom'])}</h2><p>{len(cs)} communes, chacune avec sa page.</p></div>
+      <div class="section-head"><h2 id="{sct['id']}-h">Plombier secteur {E(sct['nom'])}</h2><p>{E(desc[sct["id"]])} {len(cs)} communes, chacune avec sa page.</p></div>
       <ul class="links-cols" style="columns: 4 200px">{links}</ul>
     </div>
   </section>
 """)
+    crumbs = [("Zones d’intervention", "/zones-intervention/")]
+    jump = "".join(f'<a class="btn btn--secondary" href="#{x["id"]}">{E(x["court"])}</a>' for x in SECTEURS)
+    finder = f"""  <section class="section section--prose" id="trouver" aria-labelledby="trouver-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head"><h2 id="trouver-h">Trouver ma commune</h2><p>Tapez le nom de votre commune, ou choisissez un secteur.</p></div>
+      <div class="span-6 start-7 stack-4">
+        <div class="field"><label for="q-commune">Commune du Gard</label>
+          <input id="q-commune" type="search" list="communes-list" autocomplete="off" placeholder="Ex. Vauvert, Anduze, Pont-Saint-Esprit"></div>
+        <datalist id="communes-list">{"".join(f'<option value="{E(c["nom"])}">' for c in sorted(COMMUNES, key=lambda c: c["nom"]))}</datalist>
+        <div class="btn-row" style="flex-wrap: wrap">{jump}</div>
+      </div>
+    </div>
+    <script>
+      (() => {{ const m = {json.dumps({c["nom"]: c["slug"] for c in COMMUNES}, ensure_ascii=False)};
+        const q = document.getElementById('q-commune');
+        const go = () => {{ const s = m[q.value.trim()]; if (s) location.href = '/plombier/' + s + '/'; }};
+        q.addEventListener('change', go); q.addEventListener('keydown', e => {{ if (e.key === 'Enter') go(); }}); }})();
+    </script>
+  </section>
+"""
     body = (head(f"Zones d’intervention : plombier dans tout le Gard | {BRAND}",
-                 "Les 350 communes du Gard où Plombi Express intervient, réparties en six secteurs.",
-                 "/zones-intervention/") + nav("/zones-intervention/") + '<main id="top">\n'
+                 "Les 350 communes du Gard où Plombi Express intervient, réparties en six secteurs : Nîmes, Alès, Uzès, Bagnols-sur-Cèze, Beaucaire, Sommières.",
+                 "/zones-intervention/", ld={"crumbs": crumbs}) + nav("/zones-intervention/") + '<main id="top">\n'
             + hero("Plombier dans les 350 communes du Gard",
-                   "Six secteurs, de Nîmes aux Cévennes et de la Camargue gardoise au Gard rhodanien. Trouvez votre commune ci-dessous.",
-                   "tuyaux", "Devis gratuit, prix annoncé avant travaux", second=("Voir les secteurs", "#nimes"))
-            + "".join(secs) + form_section()
+                   "Six secteurs, de Nîmes aux Cévennes et de la Camargue gardoise au Gard rhodanien. C’est un plombier de votre secteur qui se déplace.",
+                   "tuyaux", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs), second=("Trouver ma commune", "#trouver"))
+            + finder + "".join(secs) + form_section()
             + "</main>\n" + footer(*CLOSE))
     write("/zones-intervention/", body)
 
 def page_commune(c):
     s = c["secteur"]
     a = article(c["nom"])
-    hero_photo = "hero"
     pop = f"{c['population']:,}".replace(",", " ") if c["population"] else None
     voisines = "".join(f'<li><a href="/plombier/{o["slug"]}/">{E(o["nom"])}</a></li>' for o in c["voisines"])
     pop_line = f"{E(c['nom'])} compte {pop} habitants. " if pop else ""
-    local = f"""  <section class="section ground-surface" id="secteur" aria-labelledby="secteur-h">
-    <div class="wrap grid grid--top fill">
-      <div class="span-5">
-        <div class="section-head">
-          <h2 id="secteur-h">Communes voisines {E(de(c['nom']))}</h2>
-          <p>{pop_line}La commune fait partie de notre secteur {E(s['nom'])}. Nous intervenons aussi dans les communes autour.</p>
-        </div>
-        <ul class="links-cols" style="columns: 2">{voisines}</ul>
-        <p style="margin-top: var(--s-5)"><a class="link" href="/zones-intervention/#{s['id']}">Voir tout le secteur</a></p>
+    local = f"""  <section class="section section--prose" id="secteur" aria-labelledby="secteur-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head">
+        <h2 id="secteur-h">Plombier {E(a)} et dans les communes voisines</h2>
+        <p>{pop_line}La commune fait partie de notre secteur {E(s['nom'])} : c’est un plombier de ce secteur qui se déplace, pas un dépanneur de l’autre bout du département.</p>
+        <p style="margin-top: var(--s-5)"><a class="link" href="/zones-intervention/#{s['id']}">Voir tout le secteur {E(s['court'])}</a></p>
       </div>
-      <figure class="frame frame--photo frame--fill span-6 start-7">{img("sdb-bois" if hero_photo != "sdb-bois" else "sdb-sombre")}</figure>
+      <ul class="links-cols span-6 start-7" style="columns: 2">{voisines}</ul>
     </div>
   </section>
 """
-    faq = [(f"Intervenez-vous {a} le week-end ?", f"Oui, {HOURS}, week-ends compris. Appelez le {PHONE}.")] + FAQ_GEN[:3] + FAQ_GEN[4:]
-    crumbs = f'<p class="crumbs"><a href="/">Accueil</a> › <a href="/zones-intervention/#{s["id"]}">{E(s["court"])}</a></p>'
-    body = (head(f"Plombier {c['nom']} : dépannage et travaux | {BRAND}",
-                 f"Plombier {a} (Gard) : fuites, WC bouchés, chauffe-eau et salles de bains, devis écrit avant chaque intervention.",
-                 f"/plombier/{c['slug']}/", moment=True) + nav("/zones-intervention/") + '<main id="top">\n'
-            + hero(f"Dépannage de plomberie {a}",
-                   f"Fuite, WC bouché ou chauffe-eau en panne {a} : nous rappelons, venons avec les pièces courantes et remettons un devis écrit avant de commencer.",
-                   hero_photo, "Devis gratuit, prix annoncé avant travaux", crumbs)
-            + services_section()
+    faq = [(f"Intervenez-vous {a} le week-end ?", f"Oui, nous sommes joignables {HOURS}, y compris le week-end et le soir. Appelez le {PHONE} : nous vous annonçons un délai réaliste.")] + HOME_FAQ[:3] + HOME_FAQ[4:7]
+    crumbs = [("Zones d’intervention", "/zones-intervention/"), (s["court"] if s["court"] != c["nom"] else s["nom"], f"/zones-intervention/#{s['id']}"), (c["nom"], f"/plombier/{c['slug']}/")]
+    body = (head(f"Plombier {c['nom']} (30) : dépannage 7j/7 | {BRAND}",
+                 f"Plombier {a} (Gard) : fuite, débouchage, chauffe-eau, dégât des eaux, salle de bain. Plombier de votre secteur, prix annoncé avant travaux, facture pour l’assurance.",
+                 f"/plombier/{c['slug']}/", moment=True, ld={"crumbs": crumbs, "faq": faq, "service": "Plomberie et dépannage", "area": f"{c['nom']} (Gard)"})
+            + nav("/zones-intervention/") + '<main id="top">\n'
+            + hero(f"Plombier {a}, 7 jours sur 7",
+                   f"Fuite d’eau, canalisation bouchée ou chauffe-eau en panne {a} : un seul numéro, et c’est le plombier de notre équipe le plus proche qui intervient. Prix annoncé avant travaux.",
+                   "hero", "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs))
+            + assurances_band()
+            + services_section(h2=f"Nos interventions de plomberie {a}")
+            + confiance_section()
             + local + chapters_section()
-            + faq_section(faq, h2=f"Questions sur le dépannage {a}")
+            + faq_section(faq, h2=f"Questions sur le plombier {a}")
             + form_section(commune=c["nom"], h2=f"Demande d’intervention {a}")
             + "</main>\n" + footer(f"Une fuite {a} ?", CLOSE[1]))
     write(f"/plombier/{c['slug']}/", body)
 
 def page_simple(path, title, desc, h1, lead, photo, sections, current=None, moment=False):
-    body = (head(title, desc, path, moment) + nav(current) + '<main id="top">\n'
-            + hero(h1, lead, photo, "Devis gratuit, prix annoncé avant travaux") + sections
+    crumbs = [(h1.split(" et ")[0], path)]
+    body = (head(title, desc, path, moment, ld={"crumbs": crumbs}) + nav(current) + '<main id="top">\n'
+            + hero(h1, lead, photo, "Devis gratuit, prix annoncé avant travaux", crumbs_html(crumbs)) + sections
             + "</main>\n" + footer(*CLOSE))
     write(path, body)
 
@@ -625,7 +978,7 @@ def legal(path, title, h1, paras):
 """)
 
 def sitemap():
-    urls = ["/", "/urgence-plombier/", "/prestations/", "/zones-intervention/", "/realisations/", "/faq/", "/contact/"]
+    urls = ["/", "/urgence-plombier/", "/prestations/", "/zones-intervention/", "/notre-entreprise/", "/realisations/", "/faq/", "/contact/"]
     urls += [f"/{s['slug']}/" for s in SERVICES] + [f"/plombier/{c['slug']}/" for c in COMMUNES]
     # domaine à remplacer quand il est connu
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -639,16 +992,9 @@ if __name__ == "__main__":
     for s in SERVICES: page_service(s)
     page_zones()
     for c in COMMUNES: page_commune(c)
-    page_simple("/realisations/", f"Réalisations : salles de bains rénovées dans le Gard | {BRAND}",
-                "Salles de bains rénovées et travaux de plomberie dans le Gard.",
-                "Réalisations de plomberie dans le Gard",
-                "Salles de bains refaites, douches à l’italienne, WC suspendus et robinetterie : la plomberie complète de la pièce, de la dépose à la mise en eau.",
-                "sdb-grise", realisations_section(h2="Salles de bains rénovées") + form_section(photo="sdb-blanche"), "/realisations/")
-    page_simple("/faq/", f"Questions fréquentes sur le dépannage de plomberie | {BRAND}",
-                "Les gestes à faire en cas de fuite, de WC bouché ou de chauffe-eau qui fuit, en attendant le plombier.",
-                "Questions fréquentes sur la plomberie",
-                "Couper l’eau, arrêter un WC qui déborde, réagir à un chauffe-eau qui fuit : les réponses courtes avant notre passage.",
-                "robinet", faq_section(FAQ_GEN) + faq_section(SERVICES[0]["faq"] + SERVICES[1]["faq"] + SERVICES[4]["faq"], h2="Questions sur les fuites et les débouchages", line="Fuite cachée, produits déboucheurs, assurance.", sid="questions-fuites") + form_section(), "/faq/")
+    page_realisations()
+    page_faq()
+    page_entreprise()
     page_simple("/contact/", f"Contact et demande d’intervention | {BRAND}",
                 "Formulaire de demande d’intervention de plomberie dans le Gard : nous rappelons pour fixer l’heure de passage.",
                 "Contact et demande d’intervention",
@@ -658,7 +1004,8 @@ if __name__ == "__main__":
           ["Le responsable du traitement est SOS RENOV (Plombi Express), 22 rue Canteduc, 30000 Nîmes. Le formulaire de demande d’intervention recueille votre nom, votre téléphone, votre e-mail, votre commune et la description de la panne. Ces informations servent uniquement à vous rappeler et à préparer l’intervention. Elles ne sont ni vendues ni transmises à des tiers.",
            "Pour consulter ou effacer vos données, écrivez-nous par le formulaire du site."])
     legal("/credits/", f"Crédits photographiques | {BRAND}", "Crédits photographiques",
-          ["Les photographies proviennent d’Unsplash, sous la <a href=\"https://unsplash.com/license\">licence Unsplash</a>.",
+          ["Les photos de chantiers (avant / après) sont celles de nos plombiers. Les logos des assureurs appartiennent à leurs propriétaires respectifs et illustrent des sinistres pris en charge sur nos factures.",
+           "Les autres photographies proviennent d’Unsplash, sous la <a href=\"https://unsplash.com/license\">licence Unsplash</a>.",
            "<ul>" + "".join(f"<li>{E(alt)} ({f})</li>" for f, alt in PH.values()) + "</ul>",
            "Liste des communes : geo.api.gouv.fr (Licence Ouverte)."])
     legal("/mentions-legales/", f"Mentions légales | {BRAND}", "Mentions légales", [
