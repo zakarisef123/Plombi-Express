@@ -178,12 +178,12 @@ HEAD_CSS = """
 <link rel="stylesheet" href="/assets/ui/cards.css">
 <link rel="stylesheet" href="/assets/motion/motion.css">
 <link rel="stylesheet" href="/assets/layout/layout.css">
-<!-- palette plomberie : cuivre des tuyaux (#b4531c, boutons et liens), bleu pétrole de l'eau (#0f2a33, texte et
+<!-- palette plomberie : orange mandarine (#f06418, boutons ; #c4470d pour le texte orange), bleu pétrole de l'eau (#0f2a33, texte et
      bande sombre), gris chromé (#f3f6f7 / #e2eaed, fonds) ; structure d'après design-md-library stripe.md ; typo schibsted -->
 <style>
 :root {
   --p-bg: #f3f6f7; --p-surface: #e2eaed; --p-ink: #0f2a33; --p-muted: #4a5f67;
-  --p-accent: #b4531c; --p-accent-ink: #f3f6f7; --p-action: #b4531c; --p-action-ink: #f3f6f7;
+  --p-accent: #f06418; --p-accent-ink: #0f2a33; --p-action: #f06418; --p-action-ink: #0f2a33; --p-orange-text: #c4470d;
   --p-inv-bg: #0f2a33; --p-inv-surface: #1e363f; --p-inv-ink: #f3f6f7; --p-inv-muted: #95a2a7;
   --p-inv-accent: #f3f6f7; --p-inv-accent-ink: #0f2a33; --p-inv-action: #f3f6f7; --p-inv-action-ink: #0f2a33;
   --font-display: "Schibsted Grotesk", system-ui, sans-serif;
@@ -200,15 +200,16 @@ HEAD_CSS = """
   .links-cols { columns: 3 220px; column-gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
   .links-cols li { break-inside: avoid; padding-block: var(--s-2); border-bottom: 1px solid var(--line); }
   .links-cols a { display: block; min-height: 28px; text-decoration: none; color: var(--ink); }
-  .links-cols a:hover { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+  .links-cols a:hover { color: var(--p-orange-text); text-decoration: underline; text-underline-offset: 3px; }
   .rows a.rows__name { color: var(--ink); text-decoration: none; }
-  .rows a.rows__name:hover { color: var(--action); text-decoration: underline; text-underline-offset: 3px; }
+  .rows a.rows__name:hover { color: var(--p-orange-text); text-decoration: underline; text-underline-offset: 3px; }
   main > section.section--auto { height: auto; min-height: 100svh; }
   .crumbs { font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s-4); }
   .crumbs a { color: var(--muted); }
   @media (max-width: 639px) { .form-panel { padding: var(--s-5); }
     .links-cols li { padding-block: 0; } .links-cols a, .rows a.rows__name { display: flex; align-items: center; min-height: 44px; } }
   @media (min-width: 640px) and (max-width: 1279px) { #services { --h: 2; } }
+  .btn--primary:hover { background: #f37d3d; }
   /* bouton urgence dans le menu */
   .btn-urg { display: inline-flex; align-items: center; gap: 8px; height: var(--btn-h); padding-inline: 16px; border-radius: var(--r-sm, 4px);
     background: #c62828; color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; flex: none; }
@@ -231,7 +232,7 @@ HEAD_CSS = """
   .svc__pic img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s var(--ease); }
   .svc:hover .svc__pic img { transform: scale(1.03); }
   .svc h3 { font-size: 19px; margin-bottom: var(--s-2); } .svc h3 a { color: var(--ink); text-decoration: none; }
-  .svc h3 a:hover { color: var(--action); }
+  .svc h3 a:hover { color: var(--p-orange-text); }
   .svc p { color: var(--muted); font-size: var(--t-small); margin-bottom: var(--s-4); }
   .svc__btns { margin-top: auto; display: grid; grid-template-columns: 1fr auto; gap: var(--s-2); }
   .svc__btns .btn { height: 44px; padding-inline: var(--s-4); font-size: 15px; justify-content: center; }
@@ -271,17 +272,18 @@ HEAD_CSS = """
   @media (max-width: 767px) { .assur__head { grid-template-columns: 1fr; } .assur__logo { width: 132px; height: 64px; } .assur__logo img { max-height: 38px; } }
   .menu-col a { min-height: 44px; }
   /* bandeau urgence : fond cuivre, puces vers les pages, appel en bleu pétrole */
-  main > section.alert-strip:not(.hero):not([data-moment]) { padding-block: var(--s-6) !important; background: var(--p-accent); color: #fff; }
+  main > section.alert-strip:not(.hero):not([data-moment]) { padding-block: var(--s-6) !important; background: var(--p-accent); color: var(--p-ink); }
   .alert__layout { display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7); flex-wrap: wrap; }
-  .alert__title { display: flex; align-items: center; gap: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 var(--s-3); color: #fff; }
-  .alert__pulse { width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgb(255 255 255 / .7); animation: pulse 1.8s infinite; }
+  .alert__title { display: flex; align-items: center; gap: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 var(--s-3); color: var(--p-ink); }
+  .alert__pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--p-ink); box-shadow: 0 0 0 0 rgb(15 42 51 / .5); animation: pulse-ink 1.8s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgb(255 255 255 / 0); } 100% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0); } }
+  @keyframes pulse-ink { 70% { box-shadow: 0 0 0 10px rgb(15 42 51 / 0); } 100% { box-shadow: 0 0 0 0 rgb(15 42 51 / 0); } }
   .alert__chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .alert__chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .45);
-    background: rgb(255 255 255 / .12); color: #fff; text-decoration: none; font-weight: 500; font-size: 15px; transition: background .2s; }
-  .alert__chip:hover { background: rgb(255 255 255 / .26); }
+  .alert__chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgb(15 42 51 / .3);
+    background: rgb(255 255 255 / .3); color: var(--p-ink); text-decoration: none; font-weight: 500; font-size: 15px; transition: background .2s; }
+  .alert__chip:hover { background: rgb(255 255 255 / .55); }
   .alert__actions { display: flex; align-items: center; gap: var(--s-5); flex-wrap: wrap; }
-  .alert__link { color: #fff; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .alert__link { color: var(--p-ink); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
   .alert__link:hover { text-decoration: underline; text-underline-offset: 4px; }
   .alert__call { background: var(--p-ink) !important; color: #fff !important; gap: 10px; padding-inline: var(--s-6) !important; height: 52px !important; font-size: 17px !important; }
   .alert__call:hover { background: #1e363f !important; }
@@ -298,7 +300,7 @@ HEAD_CSS = """
   main > section.band-assur { border-bottom: 0; }
   /* engagements écrits */
   .promesse__head { max-width: 760px; } .promesse__head p { font-size: var(--t-lead, 19px); }
-  .promesse__label { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--p-accent); margin-bottom: var(--s-4); font-weight: 600; }
+  .promesse__label { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--p-orange-text); margin-bottom: var(--s-4); font-weight: 600; }
   .promesse__oui .rows__name { font-size: 18px; }
   .promesse__non-box { background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: var(--r-lg); padding: var(--s-7) var(--s-6); }
   .promesse__non-box .promesse__label { color: #e9a47c; }
@@ -319,7 +321,7 @@ HEAD_CSS = """
   .page-index__links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
   .page-index__links a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px;
     color: var(--ink); text-decoration: none; font-size: 15px; border: 1px solid var(--line); background: #fff; }
-  .page-index__links a:hover { border-color: var(--p-accent); color: var(--p-accent); }
+  .page-index__links a:hover { border-color: var(--p-orange-text); color: var(--p-orange-text); }
   @media (max-width: 639px) { .page-index span { display: none; } }
   html { scroll-padding-top: 140px; }
   /* étapes : bandeau vidéo large */
@@ -354,18 +356,18 @@ HEAD_CSS = """
   .step { padding: 0 0 var(--s-5); overflow: hidden; position: relative; } .step > :not(.step__pic) { margin-inline: var(--s-5); }
   .step__pic { margin: 0 0 var(--s-5); } .step__pic img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
   .step__n { position: absolute; top: var(--s-4); left: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--p-accent); color: #fff; font-weight: 700; }
+    background: var(--p-accent); color: var(--p-ink); font-weight: 700; }
   .step h3 { font-size: 19px; margin-bottom: var(--s-2); } .step p { color: var(--muted); font-size: var(--t-small); }
   @media (min-width: 640px) and (max-width: 1023px) { .steps .step { grid-column: span 6; } }
   /* prix */
-  .svc .svc__prix { color: var(--ink); font-size: 15px; margin-bottom: var(--s-2); } .svc__prix strong { color: var(--p-accent); font-size: 18px; }
+  .svc .svc__prix { color: var(--ink); font-size: 15px; margin-bottom: var(--s-2); } .svc__prix strong { color: var(--p-orange-text); font-size: 18px; }
   .prix-note { margin-top: var(--s-5); font-size: var(--t-small); color: var(--muted); }
-  .rows--prix .rows__value { font-weight: 700; color: var(--p-accent); white-space: nowrap; }
+  .rows--prix .rows__value { font-weight: 700; color: var(--p-orange-text); white-space: nowrap; }
   /* questions en accordéon */
   .qa { border-bottom: 1px solid var(--line); } .qa:first-child summary { padding-top: 0; }
   .qa summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding-block: var(--s-4); min-height: 56px; }
   .qa summary::-webkit-details-marker { display: none; }
-  .qa summary h3 { font-size: 18px; margin: 0; } .qa summary:hover h3 { color: var(--p-accent); }
+  .qa summary h3 { font-size: 18px; margin: 0; } .qa summary:hover h3 { color: var(--p-orange-text); }
   .qa__ico { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); position: relative; }
   .qa__ico::before, .qa__ico::after { content: ""; position: absolute; left: 8px; right: 8px; top: 13px; height: 1.6px; background: currentColor; transition: transform .2s; }
   .qa__ico::after { transform: rotate(90deg); } .qa[open] .qa__ico::after { transform: rotate(0); }
@@ -400,7 +402,7 @@ HEAD_CSS = """
   .tile__cat { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px;
     background: rgb(15 42 51 / .55); backdrop-filter: blur(6px); }
   .tile__prix { font-size: 14px; padding: 6px 12px; border-radius: 999px; background: #fff; color: var(--p-ink); white-space: nowrap; }
-  .tile__prix strong { color: var(--p-accent); font-size: 16px; }
+  .tile__prix strong { color: var(--p-orange-text); font-size: 16px; }
   .tile__body { position: absolute; left: 0; right: 0; bottom: 0; padding: 20px; }
   .tile h3 { font-size: 22px; line-height: 1.2; margin: 0 0 4px; color: #fff; } .t-big h3 { font-size: clamp(26px, 2.4vw, 34px); }
   .tile__link { color: inherit; text-decoration: none; }
@@ -1333,7 +1335,7 @@ def legal(path, title, h1, paras):
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(h1)} du site {BRAND}.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>body{{font:16px/1.6 system-ui,sans-serif;color:#0f2a33;background:#f3f6f7;max-width:62ch;margin:64px auto;padding:0 24px}}a{{color:#b4531c}}li{{margin:6px 0}}</style></head>
+<style>body{{font:16px/1.6 system-ui,sans-serif;color:#0f2a33;background:#f3f6f7;max-width:62ch;margin:64px auto;padding:0 24px}}a{{color:#c4470d}}li{{margin:6px 0}}</style></head>
 <body><h1>{E(h1)}</h1>{ps}<p><a href="/">Retour au site</a></p></body></html>
 """)
 
