@@ -226,9 +226,10 @@ HEAD_CSS = """
   .verif__link { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--p-orange-text); text-decoration: underline; text-underline-offset: 3px; }
   /* bouton urgence dans le menu */
   .btn-urg { display: inline-flex; align-items: center; gap: 8px; height: var(--btn-h); padding-inline: 16px; border-radius: var(--r-sm, 4px);
-    background: var(--p-urgence); color: #fff; font-weight: 700; animation: urg-glow 2s infinite; font-size: 15px; text-decoration: none; white-space: nowrap; flex: none; }
+    background: var(--p-urgence); color: #fff; font-weight: 700; animation: urg-glow 1.6s ease-out infinite, urg-beat 1.6s ease-in-out infinite; font-size: 15px; text-decoration: none; white-space: nowrap; flex: none; }
   .btn-urg:hover { background: #c4000b; } .btn-urg:focus-visible { outline: 2px solid var(--p-urgence); outline-offset: 3px; }
-  @keyframes urg-glow { 0% { box-shadow: 0 0 0 0 rgb(232 0 13 / .55); } 70% { box-shadow: 0 0 0 10px rgb(232 0 13 / 0); } 100% { box-shadow: 0 0 0 0 rgb(232 0 13 / 0); } }
+  @keyframes urg-glow { 0% { box-shadow: 0 0 0 0 rgb(232 0 13 / .7); } 70% { box-shadow: 0 0 0 14px rgb(232 0 13 / 0); } 100% { box-shadow: 0 0 0 0 rgb(232 0 13 / 0); } }
+  @keyframes urg-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.07); } 30% { transform: scale(1); } 45% { transform: scale(1.04); } }
   .btn-urg__dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.8s infinite; box-shadow: 0 0 0 0 rgb(255 255 255 / .7); }
   .btn-urg--m { display: none; }
   @media (max-width: 1023px) { .btn-urg--m { display: inline-flex; margin-left: auto; margin-right: 8px; height: 40px; padding-inline: 12px; font-size: 14px; } }
