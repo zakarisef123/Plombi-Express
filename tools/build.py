@@ -183,7 +183,7 @@ HEAD_CSS = """
 <style>
 :root {
   --p-bg: #f5f6f8; --p-surface: #e8eaef; --p-ink: #0d0f12; --p-muted: #4b5260;
-  --p-accent: #1559d6; --p-accent-ink: #ffffff; --p-action: #1559d6; --p-action-ink: #ffffff; --p-orange-text: #1559d6;
+  --p-accent: #1559d6; --p-accent-ink: #ffffff; --p-action: #1559d6; --p-action-ink: #ffffff; --p-orange-text: #1559d6; --p-urgence: #e8000d;
   --p-inv-bg: #0d0f12; --p-inv-surface: #1c2027; --p-inv-ink: #f5f6f8; --p-inv-muted: #9aa1ad;
   --p-inv-accent: #f5f6f8; --p-inv-accent-ink: #0d0f12; --p-inv-action: #f5f6f8; --p-inv-action-ink: #0d0f12;
   --font-display: "Schibsted Grotesk", system-ui, sans-serif;
@@ -223,14 +223,17 @@ HEAD_CSS = """
   .chantier img { transition: transform 1s cubic-bezier(.2, .7, .2, 1), filter .6s; } .chantier:hover img { transform: scale(1.02); }
   .nav { transition: box-shadow .3s, background-color .3s; } .nav.is-scrolled { box-shadow: 0 8px 24px -18px rgb(13 15 18 / .5); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } @view-transition { navigation: none; } }
+  .verif__link { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--p-orange-text); text-decoration: underline; text-underline-offset: 3px; }
   /* bouton urgence dans le menu */
   .btn-urg { display: inline-flex; align-items: center; gap: 8px; height: var(--btn-h); padding-inline: 16px; border-radius: var(--r-sm, 4px);
-    background: #c62828; color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap; flex: none; }
-  .btn-urg:hover { background: #a91f1f; } .btn-urg:focus-visible { outline: 2px solid #c62828; outline-offset: 3px; }
+    background: var(--p-urgence); color: #fff; font-weight: 700; animation: urg-glow 1.6s ease-out infinite, urg-beat 1.6s ease-in-out infinite; font-size: 15px; text-decoration: none; white-space: nowrap; flex: none; }
+  .btn-urg:hover { background: #c4000b; } .btn-urg:focus-visible { outline: 2px solid var(--p-urgence); outline-offset: 3px; }
+  @keyframes urg-glow { 0% { box-shadow: 0 0 0 0 rgb(232 0 13 / .7); } 70% { box-shadow: 0 0 0 14px rgb(232 0 13 / 0); } 100% { box-shadow: 0 0 0 0 rgb(232 0 13 / 0); } }
+  @keyframes urg-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.07); } 30% { transform: scale(1); } 45% { transform: scale(1.04); } }
   .btn-urg__dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.8s infinite; box-shadow: 0 0 0 0 rgb(255 255 255 / .7); }
   .btn-urg--m { display: none; }
   @media (max-width: 1023px) { .btn-urg--m { display: inline-flex; margin-left: auto; margin-right: 8px; height: 40px; padding-inline: 12px; font-size: 14px; } }
-  @media (prefers-reduced-motion: reduce) { .btn-urg__dot { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .btn-urg__dot, .btn-urg { animation: none; } }
   @media (max-width: 1279px) { .nav__actions > .nav__link { display: none; } }
   @media (min-width: 1024px) and (max-width: 1279px) { .nav__links > .nav__item:nth-child(5) { display: none; } }
   /* sections de contenu (textes repris de Teddy-ets) : hauteur libre */
@@ -285,7 +288,7 @@ HEAD_CSS = """
   @media (max-width: 767px) { .assur__head { grid-template-columns: 1fr; } .assur__logo { width: 132px; height: 64px; } .assur__logo img { max-height: 38px; } }
   .menu-col a { min-height: 44px; }
   /* bandeau urgence : fond cuivre, puces vers les pages, appel en bleu pétrole */
-  main > section.alert-strip:not(.hero):not([data-moment]) { padding-block: var(--s-6) !important; background: var(--p-accent); color: var(--p-accent-ink); }
+  main > section.alert-strip:not(.hero):not([data-moment]) { padding-block: var(--s-6) !important; background: var(--p-urgence); color: #fff; --p-accent-ink: #fff; }
   .alert__layout { display: flex !important; flex-direction: row !important; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7); flex-wrap: wrap; }
   .alert__title { display: flex; align-items: center; gap: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; margin: 0 0 var(--s-3); color: var(--p-accent-ink); }
   .alert__pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--p-accent-ink); box-shadow: 0 0 0 0 rgb(255 255 255 / .7); animation: pulse 1.8s infinite; }
@@ -316,10 +319,10 @@ HEAD_CSS = """
   .promesse__label { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--p-orange-text); margin-bottom: var(--s-4); font-weight: 600; }
   .promesse__oui .rows__name { font-size: 18px; }
   .promesse__non-box { background: var(--p-inv-bg); color: var(--p-inv-ink); border-radius: var(--r-lg); padding: var(--s-7) var(--s-6); }
-  .promesse__non-box .promesse__label { color: #e9a47c; }
+  .promesse__non-box .promesse__label { color: #8db8ff; }
   .promesse__non { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
   .promesse__non li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; line-height: 1.45; }
-  .promesse__non svg { color: #e9a47c; margin-top: 3px; }
+  .promesse__non svg { color: #8db8ff; margin-top: 3px; }
   .promesse__sign { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid rgb(255 255 255 / .15); color: var(--p-inv-muted); font-size: var(--t-small); }
   .promesse__id { margin-top: var(--s-7); display: flex; gap: var(--s-4); align-items: flex-start; padding: var(--s-5) var(--s-6);
     border: 1px solid var(--line); border-radius: var(--r-lg); background: #fff; }
@@ -989,6 +992,54 @@ def promesse_section(sid="promesse"):
   </section>
 """
 
+VERIF = [
+    ("Notre immatriculation", "SOS RENOV, SIREN 102\u00a0042\u00a0009 : notre fiche est publique sur l’Annuaire des entreprises de l’État, avec notre date de création et notre activité.",
+     ("Voir la fiche officielle", "https://annuaire-entreprises.data.gouv.fr/entreprise/102042009")),
+    ("Notre adresse", "22 rue Canteduc, 30000 Nîmes. Une vraie adresse dans le Gard, pas une boîte postale ni un standard à l’autre bout de la France.", None),
+    ("Notre assurance", "Décennale et responsabilité civile professionnelle. Les références figurent sur nos devis et nos factures, comme la loi le demande. Demandez l’attestation, nous vous l’envoyons.", None),
+    ("Le prix, par écrit", "Au téléphone, une fourchette honnête. Sur place, le devis écrit avant les travaux : vous pouvez le comparer, le refuser ou prendre le temps d’y réfléchir.", None),
+    ("Vos garanties", "Selon les travaux, vous êtes couvert par les garanties prévues par la loi : parfait achèvement, biennale, décennale. Gardez la facture, c’est votre preuve.", None),
+]
+DOUTEUX = [
+    "Un prospectus « numéros d’urgence » dans la boîte aux lettres, aux couleurs de la mairie ou d’un service public.",
+    "Aucun prix au téléphone, seulement un « on verra sur place ».",
+    "Pas de devis écrit, ou un devis à signer tout de suite « pour bloquer le créneau ».",
+    "Un paiement demandé avant les travaux, souvent en espèces.",
+    "Une pièce « introuvable » qui oblige à tout remplacer, aujourd’hui même.",
+    "Ni adresse, ni numéro SIRET sur le devis ou la facture.",
+]
+WARN_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>'
+
+def verifier_section(sid="verifier"):
+    """Écrit de confiance : ce que le client peut vérifier lui-même, et les signes d’un dépanneur douteux."""
+    rows = "\n".join(f'''          <li><span class="rows__name">{E(t)}</span><p>{E(p)}{f' <a class="verif__link" href="{l[1]}" rel="noopener">{E(l[0])}</a>' if l else ""}</p></li>''' for t, p, l in VERIF)
+    bad = "\n".join(f'          <li>{WARN_ICO}<span>{E(x)}</span></li>' for x in DOUTEUX)
+    LAST["ground"] = ""
+    return f"""  <section class="section section--prose" id="{sid}" aria-labelledby="{sid}-h">
+    <div class="wrap">
+      <div class="section-head promesse__head">
+        <h2 id="{sid}-h">Ne nous croyez pas sur parole : vérifiez</h2>
+        <p>Un plombier sérieux n’a rien à cacher. Avant même d’appeler, vous pouvez contrôler qui nous sommes. Et si un autre dépanneur sonne chez vous, voici comment repérer ceux qu’il vaut mieux laisser à la porte.</p>
+      </div>
+      <div class="grid grid--top promesse__grid">
+        <div class="span-7">
+          <h3 class="promesse__label">Ce que vous pouvez vérifier vous-même</h3>
+          <ul class="rows promesse__oui">
+{rows}
+          </ul>
+        </div>
+        <div class="span-5 promesse__non-box">
+          <h3 class="promesse__label">Les signes d’un dépanneur douteux</h3>
+          <ul class="promesse__non verif__bad">
+{bad}
+          </ul>
+          <p class="promesse__sign">Le bon réflexe : ne rien signer sur le pas de la porte. Un vrai professionnel accepte que vous preniez le temps de comparer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+"""
+
 def confiance_section(sid="confiance", ground=None, h2="Pourquoi nous faire confiance"):
     if ground is None:
         ground = "" if LAST["ground"] == "ground-surface" else "ground-surface"
@@ -1136,6 +1187,7 @@ def page_home():
             + chapters_section()
             + promesse_section()
             + realisations_section()
+            + verifier_section()
             + zones_teaser()
             + faq_section(HOME_FAQ[:6], h2="Avant d’appeler", line="Les questions qu’on nous pose le plus souvent.", more=True)
             + form_section()
@@ -1168,6 +1220,7 @@ def page_service(s):
             + prose
             + promesse_section()
             + faq_section(faq, h2="Vos questions fréquentes", line=f"{s['nom']} : les réponses courtes avant de nous appeler.")
+            + verifier_section()
             + form_section(service=s["slug"], h2="Demande de devis gratuit") + autres
             + "</main>\n" + footer(*CLOSE))
     write(f"/{s['slug']}/", body)
@@ -1218,6 +1271,7 @@ def page_urgence():
             + promesse_section()
             + assurances_band() + garanties_strip()
             + faq_section(faq, h2="Questions fréquentes sur les urgences", line="Délai, prix le week-end, robinet d’arrêt, assurance.")
+            + verifier_section()
             + form_section()
             + "</main>\n" + footer("Une urgence plomberie ?", f"Conseils immédiats au {PHONE}, puis le plombier le plus proche, partout dans le Gard."))
     write("/urgence-plombier/", body)
@@ -1236,6 +1290,7 @@ def page_entreprise():
             + confiance_strip()
             + promesse_section()
             + faq_section(faq, h2="Vos questions sur l’entreprise", line="Qui intervient, sous-traitance, assurance, suivi.")
+            + verifier_section()
             + form_section()
             + "</main>\n" + footer(*CLOSE))
     write("/notre-entreprise/", body)
