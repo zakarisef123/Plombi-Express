@@ -541,7 +541,7 @@ def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}",
       </div>
       <div class="hero__media span-6 start-7">
         {img(photo, cls="", lazy=False, extra=' style="--ly-pos: 55% 50%"')}
-        <div class="ly-float">
+        <div class="ly-float ly-float--br">
           <div class="ly-float__row"><span class="ly-live">Avant travaux</span></div>
           <div class="ly-float__title">{E(float_title)}</div>
         </div>
