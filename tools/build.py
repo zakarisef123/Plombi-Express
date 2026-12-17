@@ -80,7 +80,7 @@ SVC_ALT = {"recherche-de-fuite": "Caméra thermique et humidimètre utilisés po
            "chauffe-eau": "Chauffe-eau électrique installé dans un placard, avec groupe de sécurité", "installation-sanitaire": "Un plombier pose un lavabo à côté d’un WC neuf",
            "degat-des-eaux": "Sol inondé dans un couloir après une fuite", "renovation-salle-de-bain": "Salle de bain rénovée en marbre blanc avec douche vitrée, lavabo et WC suspendu",
            "assainissement": "Un technicien débouche une canalisation d’égout avec un furet motorisé"}
-for _k, _a in SVC_ALT.items(): PH["svc-" + _k] = ("services/" + _k + ".jpg", _a)
+for _k, _a in SVC_ALT.items(): PH["svc-" + _k] = ("services/" + _k + "-v2.jpg", _a)
 # Point d’intérêt de chaque photo de prestation (cadrage dans les tuiles larges et l’en-tête)
 FOCUS = {"svc-chauffe-eau": "50% 28%", "svc-debouchage-canalisation": "50% 78%", "svc-degat-des-eaux": "50% 96%",
          "svc-installation-sanitaire": "50% 58%", "svc-renovation-salle-de-bain": "50% 62%", "svc-assainissement": "45% 55%"}
