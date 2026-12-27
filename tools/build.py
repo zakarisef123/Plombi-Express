@@ -787,6 +787,9 @@ def faq_section(items, h2="Questions sur le dépannage", line="Les gestes à fai
   </section>
 """
 
+# Les demandes de devis sont envoyées par FormSubmit à la boîte de l’entreprise
+FORM_EMAIL = "expressplombi@gmail.com"
+SITE = "https://plombi-express-gard.netlify.app"
 def form_section(commune="", photo="sdb-blanche", h2="Demande d’intervention", service=""):
     val = f' value="{E(commune)}"' if commune else ""
     opts = "".join(f'<option value="{E(x["nom"])}" data-slug="{x["slug"]}"{" selected" if x["slug"] == service else ""}>{E(x["nom"])}</option>' for x in SERVICES)
@@ -800,9 +803,13 @@ def form_section(commune="", photo="sdb-blanche", h2="Demande d’intervention",
         <figure class="pl-photo" style="--pl-r: 1.1">{img(photo, cls="")}</figure>
       </div>
       <div class="card form-panel span-6 start-7">
-        <form class="form" name="demande" action="/merci/" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-sent="Votre demande d’intervention est envoyée. Nous vous rappelons pour fixer l’heure." novalidate>
-          <input type="hidden" name="form-name" value="demande">
-          <p hidden><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <form class="form" name="demande" action="https://formsubmit.co/{FORM_EMAIL}" method="POST" data-sent="Votre demande d’intervention est envoyée. Nous vous rappelons pour fixer l’heure." novalidate>
+          <input type="hidden" name="_subject" value="Nouvelle demande de devis {E(BRAND)}{(" – " + E(commune)) if commune else ""}">
+          <input type="hidden" name="_next" value="{SITE}/merci/">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="source" value="{E(commune) or "Site Plombi Express"}">
+          <p hidden><label>Ne pas remplir <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
           <div class="field"><label for="f-name">Nom</label>
             <input id="f-name" name="nom" type="text" autocomplete="name" required aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>Écrivez votre nom.</p></div>
@@ -1549,7 +1556,7 @@ if __name__ == "__main__":
                 "Décrivez la panne, laissez un numéro et la commune : nous rappelons pour fixer l’heure de passage, partout dans le Gard.",
                 "devis", form_section(photo="sdb-blanche") + faq_section(FAQ_GEN))
     legal("/confidentialite/", f"Confidentialité | {BRAND}", "Confidentialité",
-          ["Le responsable du traitement est SOS RENOV (Plombi Express), 22 rue Canteduc, 30000 Nîmes. Le formulaire de demande d’intervention recueille votre nom, votre téléphone, votre e-mail, votre commune et la description de la panne. Ces informations servent uniquement à vous rappeler et à préparer l’intervention. Elles ne sont ni vendues ni transmises à des tiers.",
+          ["Le responsable du traitement est SOS RENOV (Plombi Express), 22 rue Canteduc, 30000 Nîmes. Le formulaire de demande d’intervention recueille votre nom, votre téléphone, votre e-mail, votre commune et la description de la panne. Ces informations servent uniquement à vous rappeler et à préparer l’intervention. Elles sont acheminées par le service FormSubmit (formsubmit.co), qui transmet votre demande par e-mail à l’entreprise ; elles ne sont ni vendues ni cédées à des tiers.",
            "Pour consulter ou effacer vos données, écrivez-nous par le formulaire du site."])
     legal("/credits/", f"Crédits photographiques | {BRAND}", "Crédits photographiques",
           ["Les vidéos des en-têtes (goutte d’eau, robinets, douches, évacuations, plombier au travail) proviennent de Mixkit, sous la <a href=\"https://mixkit.co/license/#videoFree\">licence Mixkit</a>, recadrée et teintée.",
