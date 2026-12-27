@@ -641,7 +641,7 @@ def footer(close_h, close_line, photo="sdb-vasque"):
 </html>
 """
 
-def VIDEO(v="goutte"): return f"""<video class="hero__video" autoplay muted loop playsinline preload="auto" poster="/assets/video/{v}.jpg" aria-hidden="true" tabindex="-1">
+def VIDEO(v="goutte-v2"): return f"""<video class="hero__video" autoplay muted loop playsinline preload="auto" poster="/assets/video/{v}.jpg" aria-hidden="true" tabindex="-1">
           <source src="/assets/video/{v}.webm" type="video/webm"><source src="/assets/video/{v}.mp4" type="video/mp4"></video>
         <script>matchMedia('(prefers-reduced-motion: reduce)').matches && document.currentScript.previousElementSibling.removeAttribute('autoplay')</script>"""
 
@@ -649,7 +649,7 @@ def VIDEO(v="goutte"): return f"""<video class="hero__video" autoplay muted loop
 VID_SVC = {"recherche-de-fuite": "fuite", "debouchage-canalisation": "debouchage", "chauffe-eau": "chauffe-eau",
            "installation-sanitaire": "sanitaire", "degat-des-eaux": "degat", "renovation-salle-de-bain": "douche",
            "assainissement": "chasse"}
-def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}", TEL), main=(MAIN, MAIN_HREF), video="goutte", proof=False):
+def hero(h1, lead, photo, float_title, crumbs="", second=(f"Appeler le {PHONE}", TEL), main=(MAIN, MAIN_HREF), video="goutte-v2", proof=False):
     bg = f'<div class="hero__bg">{VIDEO(video)}</div>\n    '
     return f"""  <section class="hero hero--split hero--video{" hero--straddle" if proof else ""}" data-enter aria-labelledby="hero-h">
     {bg}<div class="wrap"><div class="hero-text grid hero__grid">
