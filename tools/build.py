@@ -509,7 +509,6 @@ def head(title, desc, path, moment=False, ld=None):
 ORG = {"@type": "Plumber", "@id": "https://plombi-express-gard.netlify.app/#entreprise", "name": BRAND,
        "legalName": "SOS RENOV", "telephone": "+33754864939", "url": "https://plombi-express-gard.netlify.app/",
        "image": "https://plombi-express-gard.netlify.app/share.jpg", "priceRange": "Devis gratuit",
-       "address": {"@type": "PostalAddress", "postalCode": "30000", "addressLocality": "Nîmes", "addressCountry": "FR"},
        "areaServed": {"@type": "AdministrativeArea", "name": "Gard (30)"},
        "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}}
 
@@ -1056,7 +1055,7 @@ DOUTEUX = [
     "Pas de devis écrit, ou un devis à signer tout de suite « pour bloquer le créneau ».",
     "Un paiement demandé avant les travaux, souvent en espèces.",
     "Une pièce « introuvable » qui oblige à tout remplacer, aujourd’hui même.",
-    "Ni adresse, ni numéro SIRET sur le devis ou la facture.",
+    "Aucun numéro SIRET sur le devis ou la facture.",
 ]
 WARN_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>'
 
@@ -1556,7 +1555,7 @@ if __name__ == "__main__":
                 "Décrivez la panne, laissez un numéro et la commune : nous rappelons pour fixer l’heure de passage, partout dans le Gard.",
                 "devis", form_section(photo="sdb-blanche") + faq_section(FAQ_GEN))
     legal("/confidentialite/", f"Confidentialité | {BRAND}", "Confidentialité",
-          ["Le responsable du traitement est SOS RENOV (Plombi Express), 22 rue Canteduc, 30000 Nîmes. Le formulaire de demande d’intervention recueille votre nom, votre téléphone, votre e-mail, votre commune et la description de la panne. Ces informations servent uniquement à vous rappeler et à préparer l’intervention. Elles sont acheminées par le service FormSubmit (formsubmit.co), qui transmet votre demande par e-mail à l’entreprise ; elles ne sont ni vendues ni cédées à des tiers.",
+          ["Le responsable du traitement est SOS RENOV (Plombi Express). Le formulaire de demande d’intervention recueille votre nom, votre téléphone, votre e-mail, votre commune et la description de la panne. Ces informations servent uniquement à vous rappeler et à préparer l’intervention. Elles sont acheminées par le service FormSubmit (formsubmit.co), qui transmet votre demande par e-mail à l’entreprise ; elles ne sont ni vendues ni cédées à des tiers.",
            "Pour consulter ou effacer vos données, écrivez-nous par le formulaire du site."])
     legal("/credits/", f"Crédits photographiques | {BRAND}", "Crédits photographiques",
           ["Les vidéos des en-têtes (goutte d’eau, robinets, douches, évacuations, plombier au travail) proviennent de Mixkit, sous la <a href=\"https://mixkit.co/license/#videoFree\">licence Mixkit</a>, recadrée et teintée.",
@@ -1567,7 +1566,7 @@ if __name__ == "__main__":
            "Liste des communes : geo.api.gouv.fr (Licence Ouverte)."])
     legal("/mentions-legales/", f"Mentions légales | {BRAND}", "Mentions légales", [
         "<strong>Éditeur du site.</strong> SOS RENOV, qui exerce sous les noms commerciaux Plombi Express et Teddy-ets. SASU (société par actions simplifiée unipersonnelle) au capital de 1 000 €.",
-        "Siège : 22 rue Canteduc, 30000 Nîmes, France. SIREN 102 042 009, SIRET (siège) 102 042 009 00013. Immatriculation au Registre national des entreprises le 06/03/2026, code APE 4399C.",
+        "SIREN 102 042 009, SIRET (siège) 102 042 009 00013. Immatriculation au Registre national des entreprises le 06/03/2026, code APE 4399C.",
         f"Téléphone : <a href=\"{TEL}\">{PHONE}</a>. Contact écrit : <a href=\"/contact/\">formulaire de contact</a>.",
         "Directeur de la publication : Mickaël Morelli, Président.",
         "<strong>Interventions.</strong> Les interventions sont réalisées par les plombiers de SOS RENOV dans tout le département du Gard. Les devis et les factures sont établis par SOS RENOV.",
