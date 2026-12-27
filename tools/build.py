@@ -20,7 +20,6 @@ MAIN_HREF = "/contact/#demande"
 HOURS = "7 jours sur 7"
 PHONE = "07 54 86 49 39"
 TEL = "tel:+33754864939"
-STREET = "Rue Canteduc, Nîmes"   # rue et ville seulement ; l’adresse complète est dans les mentions légales
 ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
 
 # ---------------------------------------------------------------- données
@@ -510,7 +509,7 @@ def head(title, desc, path, moment=False, ld=None):
 ORG = {"@type": "Plumber", "@id": "https://plombi-express-gard.netlify.app/#entreprise", "name": BRAND,
        "legalName": "SOS RENOV", "telephone": "+33754864939", "url": "https://plombi-express-gard.netlify.app/",
        "image": "https://plombi-express-gard.netlify.app/share.jpg", "priceRange": "Devis gratuit",
-       "address": {"@type": "PostalAddress", "streetAddress": "22 rue Canteduc", "postalCode": "30000", "addressLocality": "Nîmes", "addressCountry": "FR"},
+       "address": {"@type": "PostalAddress", "postalCode": "30000", "addressLocality": "Nîmes", "addressCountry": "FR"},
        "areaServed": {"@type": "AdministrativeArea", "name": "Gard (30)"},
        "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}}
 
@@ -599,7 +598,6 @@ def footer(close_h, close_line, photo="sdb-vasque"):
           <a class="nav__logo" href="/"><span class="mark" data-mark="arc" aria-hidden="true"></span>{BRAND}</a>
           <p class="footer__lede">Plomberie et dépannage dans le Gard.</p>
           <p><a class="link" href="{TEL}">{PHONE}</a></p>
-          <address>{STREET}</address>
         </div>
         <div class="span-3 footer__col"><h3>Prestations</h3><ul>{serv}</ul></div>
         <div class="span-3 footer__col"><h3>Secteurs</h3><ul>{sect}</ul></div>
@@ -1032,7 +1030,7 @@ def promesse_section(sid="promesse"):
       </div>
       <div class="promesse__id">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-        <p><strong>Une entreprise que vous pouvez vérifier.</strong> {BRAND} est le nom commercial de SOS RENOV, SASU immatriculée au Registre national des entreprises, SIRET 102 042 009 00013, siège 22 rue Canteduc à Nîmes. Assurance décennale et responsabilité civile professionnelle. <a class="link" href="/mentions-legales/">Mentions légales</a></p>
+        <p><strong>Une entreprise que vous pouvez vérifier.</strong> {BRAND} est le nom commercial de SOS RENOV, SASU immatriculée au Registre national des entreprises, SIRET 102 042 009 00013. Assurance décennale et responsabilité civile professionnelle. <a class="link" href="/mentions-legales/">Mentions légales</a></p>
       </div>
     </div>
   </section>
@@ -1041,7 +1039,6 @@ def promesse_section(sid="promesse"):
 VERIF = [
     ("Notre immatriculation", "SOS RENOV, SIREN 102\u00a0042\u00a0009 : notre fiche est publique sur l’Annuaire des entreprises de l’État, avec notre date de création et notre activité.",
      ("Voir la fiche officielle", "https://annuaire-entreprises.data.gouv.fr/entreprise/102042009")),
-    ("Notre adresse", "22 rue Canteduc, 30000 Nîmes. Une vraie adresse dans le Gard, pas une boîte postale ni un standard à l’autre bout de la France.", None),
     ("Notre assurance", "Décennale et responsabilité civile professionnelle. Les références figurent sur nos devis et nos factures, comme la loi le demande. Demandez l’attestation, nous vous l’envoyons.", None),
     ("Le prix, par écrit", "Au téléphone, une fourchette honnête. Sur place, le devis écrit avant les travaux : vous pouvez le comparer, le refuser ou prendre le temps d’y réfléchir.", None),
     ("Vos garanties", "Selon les travaux, vous êtes couvert par les garanties prévues par la loi : parfait achèvement, biennale, décennale. Gardez la facture, c’est votre preuve.", None),
@@ -1099,7 +1096,7 @@ def confiance_block(sid="confiance", douteux=False, assur=True):
     x = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
     non = "\n".join(f'          <li>{x}<span>{E(t)}</span></li>' for t in PROMESSE_NON)
     verif = "\n".join(f"""          <div class="verif__card"><h4>{E(t)}</h4><p>{E(p)}</p>{f'<a class="verif__link" href="{l[1]}" rel="noopener">{E(l[0])}</a>' if l else ""}</div>"""
-                      for t, p, l in (VERIF[1], VERIF[2], VERIF[4]))
+                      for t, p, l in (VERIF[0], VERIF[1], VERIF[3]))
     bad = ""
     if douteux:
         items = "\n".join(f'            <li>{WARN_ICO}<span>{E(t)}</span></li>' for t in DOUTEUX)
