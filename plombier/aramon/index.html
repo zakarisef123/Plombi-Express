@@ -557,9 +557,13 @@
         <figure class="pl-photo" style="--pl-r: 1.1"><img class="" src="/assets/img/sdb-blanche.jpg" alt="Salle de bains blanche avec baignoire îlot et vasque posée" loading="lazy" data-source="library" data-subject="Salle de bains blanche avec baignoire îlot et vasque posée"></figure>
       </div>
       <div class="card form-panel span-6 start-7">
-        <form class="form" name="demande" action="/merci/" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-sent="Votre demande d’intervention est envoyée. Nous vous rappelons pour fixer l’heure." novalidate>
-          <input type="hidden" name="form-name" value="demande">
-          <p hidden><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <form class="form" name="demande" action="https://formsubmit.co/expressplombi@gmail.com" method="POST" data-sent="Votre demande d’intervention est envoyée. Nous vous rappelons pour fixer l’heure." novalidate>
+          <input type="hidden" name="_subject" value="Nouvelle demande de devis Plombi Express – Aramon">
+          <input type="hidden" name="_next" value="https://plombi-express-gard.netlify.app/merci/">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="source" value="Aramon">
+          <p hidden><label>Ne pas remplir <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
           <div class="field"><label for="f-name">Nom</label>
             <input id="f-name" name="nom" type="text" autocomplete="name" required aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>Écrivez votre nom.</p></div>
